@@ -1,84 +1,93 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
-import { getPromociones } from '@/lib/sanity/queries'
+import { getModelos, getPromociones } from '@/lib/sanity/queries'
+import PromocionesBloque, { type PromocionVista } from '@/components/promociones/PromocionesBloque'
 import Button from '@/components/ui/Button'
 import type { Promocion } from '@/types'
 
+// PROPUESTA (16 nov 2026), sin subir a git. Estructura de la página de Xalapa: la imagen de la promoción y un
+// formulario, sin hero grande (la imagen es la protagonista y el formulario queda a la vista al abrir la
+// página). Recibe tráfico de anuncios de Meta y la promoción cambia cada mes, así que se muestra UNA: la activa
+// más reciente cuya vigencia no ha terminado. Sin promoción vigente, un mensaje breve (no se anuncia una oferta
+// vencida). No hay otro medio de contacto en la página, a propósito: se busca que llenen el formulario.
+
 export const metadata: Metadata = {
   title: 'Promociones',
-  description: 'Aprovecha las mejores ofertas y promociones en Toyota Cuautitlán Izcalli. Enganche especial, tasa preferencial y más.',
+  description:
+    'Conoce la promoción vigente de Toyota Cuautitlán y déjanos tus datos para que un asesor te contacte.',
 }
 
+const contenedor = 'max-w-7xl mx-auto px-6 max-desktop:px-4'
+
+// Muestra para ver el diseño mientras Sanity no tenga promociones. Quitar (USAR_MUESTRA = false) al cargar la primera.
+const USAR_MUESTRA = true
+const MUESTRA: PromocionVista = {
+  id: 'muestra',
+  titulo: 'Promoción de muestra',
+  slug: 'muestra',
+  imagenUrl: '/images/promociones/muestra-promocion.webp',
+  vigenciaHasta: '2026-11-30',
+}
+
+// Fecha de hoy en México (AAAA-MM-DD), para no mostrar promociones vencidas.
+const hoyMx = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date())
+
 export default async function PromocionesPage() {
-  const promociones: Promocion[] = await getPromociones()
+  const [promos, modelosSanity]: [Promocion[], { nombre: string }[]] = await Promise.all([
+    getPromociones(),
+    getModelos(),
+  ])
+
+  const hoy = hoyMx()
+  // getPromociones() viene ordenada de la más reciente a la más antigua.
+  const vigente = promos.find((p) => p.imagen?.asset?.url && p.vigenciaHasta && p.vigenciaHasta >= hoy)
+  const promo: PromocionVista | undefined = vigente
+    ? {
+        id: vigente._id,
+        titulo: vigente.titulo,
+        slug: vigente.slug.current,
+        imagenUrl: vigente.imagen!.asset.url,
+        lqip: vigente.imagen!.asset.metadata?.lqip,
+        vigenciaHasta: vigente.vigenciaHasta!,
+        modelo: vigente.modelo?.nombre,
+      }
+    : USAR_MUESTRA && promos.length === 0
+      ? MUESTRA
+      : undefined
+
+  // Lista alfabética de modelos (decisión de Raúl para todos los formularios).
+  const modelos = modelosSanity.map((m) => m.nombre).sort((a, b) => a.localeCompare(b, 'es'))
 
   return (
-    <div className="bg-[#F5F5F5] min-h-screen">
-      <div className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <h1 className="text-3xl font-semibold text-foreground">Promociones</h1>
-          <p className="mt-2 text-gray-500">Ofertas vigentes en Toyota Cuautitlán</p>
+    <div className="bg-background text-foreground antialiased">
+      <section id="encabezado" className="bg-white pt-12 pb-8 max-desktop:pt-8 max-desktop:pb-6">
+        <div className={contenedor}>
+          <h1 className="text-[clamp(32px,4.5vw,56px)] font-black tracking-[-.02em] leading-none text-black uppercase">
+            Promociones
+          </h1>
+          {promo && (
+            <p className="mt-3 text-[clamp(16px,1.2vw,18px)] text-[#555] leading-[1.7]">
+              Aprovecha la oferta vigente en Toyota Cuautitlán.
+            </p>
+          )}
         </div>
-      </div>
+      </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        {promociones.length === 0 ? (
-          <div className="text-center py-20">
-            <p className="text-gray-400 text-lg">No hay promociones activas en este momento.</p>
-            <p className="mt-2 text-gray-400 text-sm">Llámanos al <a href="tel:5558706655" className="text-toyota-red hover:underline">(55) 5870-6655</a> para conocer ofertas especiales.</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {promociones.map((promo) => (
-              <div key={promo._id} className="bg-white overflow-hidden border border-[#E8E8E8] flex flex-col">
-                <div className="relative aspect-[16/9] bg-[#F5F5F5]">
-                  {promo.imagen?.asset?.url ? (
-                    <Image
-                      src={promo.imagen.asset.url}
-                      alt={promo.titulo}
-                      fill
-                      className="object-cover"
-                      placeholder={promo.imagen.asset.metadata?.lqip ? 'blur' : 'empty'}
-                      blurDataURL={promo.imagen.asset.metadata?.lqip}
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center text-gray-300 text-sm">Sin imagen</div>
-                  )}
-                  {promo.etiqueta && (
-                    <span className="absolute top-3 left-3 bg-toyota-red text-white text-xs font-semibold px-3 py-1 rounded-full">
-                      {promo.etiqueta}
-                    </span>
-                  )}
-                </div>
-
-                <div className="p-5 flex flex-col flex-1">
-                  {promo.modelo && (
-                    <p className="text-xs font-semibold text-toyota-red uppercase tracking-wide mb-1">
-                      Toyota {promo.modelo.nombre}
-                    </p>
-                  )}
-                  <h2 className="text-lg font-semibold text-foreground">{promo.titulo}</h2>
-                  <p className="mt-2 text-sm text-gray-500 flex-1">{promo.descripcion}</p>
-
-                  {promo.vigenciaHasta && (
-                    <p className="mt-3 text-xs text-gray-400">
-                      Vigente hasta: {new Date(promo.vigenciaHasta + 'T12:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })}
-                    </p>
-                  )}
-
-                  <Button
-                    href={promo.modelo ? `/cotizacion?modelo=${promo.modelo.slug.current}` : '/cotizacion'}
-                    variant="primary"
-                    className="mt-4 w-full text-center px-4 py-2.5 text-sm"
-                  >
-                    Aprovechar promoción
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+      <section id="promocion" className="bg-[#F5F5F5] border-t border-[#E8E8E8] py-12 max-desktop:py-8">
+        <div className={contenedor}>
+          {promo ? (
+            <PromocionesBloque promo={promo} modelos={modelos} />
+          ) : (
+            <div className="bg-white border border-[#E8E8E8] px-8 py-14 max-desktop:px-6 max-desktop:py-10 text-center flex flex-col items-center gap-6">
+              <p className="text-[clamp(18px,1.6vw,22px)] font-semibold text-black leading-[1.4]">
+                Por ahora no hay una promoción vigente.
+              </p>
+              <Button href="/modelos" variant="secondary" className="px-6 py-3 text-base">
+                Conoce nuestros modelos
+              </Button>
+            </div>
+          )}
+        </div>
+      </section>
     </div>
   )
 }

@@ -60,6 +60,8 @@ Los 24 modelos están publicados con precios iguales a toyota.mx, las 27 fichas 
 1. Construir de verdad los formularios de Cotización y Prueba de Manejo: hoy son solo muestras sin revisar. Las decisiones ya tomadas están en Obsidian (`formularios-del-sitio.md`): selects de modelo y versión en cascada desde Sanity, slug de versión automático, versión obligatoria sin opción "todas" y precio visible al elegir versión.
 2. Definir qué CRMs conectar (Zeenvia, Seekop, SaleU, propio), integrarlos en `/api/cotizacion` y `/api/cita` y avisar por correo al equipo de ventas cuando llegue un lead.
 3. **Antes de conectar** esas rutas: límite de intentos (rate limit) y captcha invisible (por ejemplo Cloudflare Turnstile).
+4. **Promociones (16 de noviembre de 2026):** página de aterrizaje de campañas de Meta (imagen de la promoción más formulario de 7 campos, sin otro medio de contacto). **Subida a `main` el 16 nov (CHANGELOG 136)** con el formulario de muestra (todavía no envía datos) y una imagen de muestra. Pendiente: cargar la primera promoción en Sanity (imagen cuadrada 1080×1080) y poner `USAR_MUESTRA = false` en `app/promociones/page.tsx` (borrar `public/images/promociones/muestra-promocion.webp`), confirmar Promociones como **quinto formulario** (folio `PRO-`) y conectar el envío. Detalle y decisiones en Obsidian `formularios-del-sitio.md`.
+5. **Plan de medición de todo el sitio (16 de noviembre de 2026, solo planeación):** atribución de campañas en todos los formularios, eventos en una capa de datos común desde los componentes compartidos y conversión `generate_lead` en las cinco páginas `/gracias`; **Google Analytics y Tag Manager se instalan al final**. Por decidir: destino de los envíos y campos del registro, IDs de Tag Manager, GA4 y Pixel de Meta, API de Conversiones, consentimiento y aviso de cookies, nombres de campañas. Hoy el sitio no tiene analítica instalada. Detalle en Obsidian `plan-de-medicion.md`.
 
 **C. Seguridad**
 `Content-Security-Policy` primero en modo Report-Only y, si no rompe nada, activarla; roles de Sanity como Editor (no Administrator) al invitar al equipo; confirmar la política de backups de Sanity; activar Dependabot en GitHub; revisar permisos de Vercel al sumar colaboradores; repetir `npm audit --omit=dev` cada cierto tiempo; opcional, subir a Sanity 6 (cambio mayor).
@@ -227,7 +229,7 @@ Los 24 modelos están publicados con precios iguales a toyota.mx, las 27 fichas 
 *Antes de tocar el DNS*
 - [ ] **Coordinar con quien atiende hoy el dominio.** `toyotacuautitlan.com.mx` lo sirve otro servidor (el sitio actual de la agencia). Al apuntar el DNS a Vercel ese sitio deja de verse: acordar fecha y hora, y **no tocar los registros de correo (MX)** del dominio para no cortar el correo de la agencia.
 - [ ] **Reemplazar los marcadores antes del lanzamiento:** extensiones `000` de los departamentos de Contacto (o vaciar el campo), números `55 0000 0000` de Refacciones, horario de Seguros ("Por confirmar"), botones que apuntan a `#`.
-- [ ] **Decidir qué sale público.** Las páginas provisionales (Catálogo de seminuevos, Acciones de servicio; Comonuevos ya está construida desde el 12 nov) y las muestras (Cotización, Cita de servicio; Contacto ya está construida desde el 13 nov) deben estar revisadas o escondidas. Revisar también: botones que apuntan a `#` ("Cotizar", "Cotizar ahora", "Cotiza tu seguro", "Comprar un Comonuevo", "Vender mi Toyota", cita de servicio), formularios y CRM, números de Refacciones (hoy 55 0000 0000), pie de página completo.
+- [ ] **Decidir qué sale público.** Las páginas provisionales (Catálogo de seminuevos, Acciones de servicio; Comonuevos ya está construida desde el 12 nov) y las muestras (Cotización, Cita de servicio; Contacto ya está construida desde el 13 nov) deben estar revisadas o escondidas. Revisar también: botones que apuntan a `#` ("Cotizar", "Cotizar ahora", "Cotiza tu seguro", "Comprar un Comonuevo", "Vender mi Toyota", cita de servicio), formularios y CRM, números de Refacciones (hoy 55 0000 0000), la imagen de muestra y el formulario sin envío de Promociones, pie de página completo.
 - [ ] **Si el sitio anterior tenía páginas con tráfico en Google**, armar un mapa de redirecciones 301 (URL vieja → URL nueva) en `next.config.ts` antes del cambio, para no perder posicionamiento.
 
 *El día del cambio*
@@ -249,6 +251,8 @@ Los 24 modelos están publicados con precios iguales a toyota.mx, las 27 fichas 
 - [ ] Definir qué CRMs conectar en el lanzamiento (Zeenvia, Seekop, SaleU, propio)
 - [ ] Integrar API de CRM(s) en /api/cotizacion y /api/cita
 - [ ] Notificación por email al equipo de ventas cuando llega un lead
+- [ ] **Medición (planeada el 16 nov 2026, ver Obsidian `plan-de-medicion.md`):** campos de atribución y eventos junto con los formularios y componentes compartidos; al final, instalar Tag Manager, GA4, Pixel de Meta, API de Conversiones, conversiones de Google Ads, Search Console y aviso de cookies/consentimiento
+- [ ] Página de Promociones (campañas de Meta, en `main` desde el 16 nov con formulario e imagen de muestra): cargar la primera promoción, quitar la muestra y definir su confirmación `/promociones/gracias` con folio `PRO-`
 
 ### Flujo de trabajo con equipo
 - [x] Compartir .env.local con Raúl por canal seguro

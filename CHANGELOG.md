@@ -5,6 +5,19 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-11-16 — Raúl (Claude Sonnet 5.5) (136)
+
+### Añadido — página de Promociones (`/promociones`) como aterrizaje de campañas de Meta, con formulario de muestra
+
+- **Página reemplazada** (`app/promociones/page.tsx`): la anterior era una cuadrícula de tarjetas. Ahora sigue la estructura de la página de Xalapa: encabezado compacto (sin hero grande) y, debajo, la **imagen de la promoción a la izquierda y el formulario a la derecha** (en móvil: imagen, botón "Me interesa esta promoción" que baja al formulario, y formulario). Leyenda bajo la imagen: "*Válido al [vigencia de Sanity]" y la de restricciones.
+- **Una sola promoción:** la página se usa con anuncios de Meta y la promoción cambia cada mes (en Meta y en la web), así que muestra la activa más reciente cuya vigencia no ha terminado (fecha de hoy en México). Sin promoción vigente: "Por ahora no hay una promoción vigente" y botón a Modelos. Las promociones siguen saliendo de Sanity (documento "Promociones", sin cambios en el esquema).
+- **Formulario de 7 campos** (`components/forms/PromocionForm.tsx`): nombre(s), apellido paterno, apellido materno, teléfono de 10 dígitos, correo, forma de contacto y modelo de interés (lista alfabética desde Sanity, preseleccionado si la promoción tiene modelo). Sin versión y sin las preguntas "¿Cómo sería tu compra?" y "¿Cuándo planeas comprar?" (decisión de Raúl, para no restar conversión en tráfico móvil de anuncios). Campo automático `origen` (`promocion-<slug>`). **De muestra: valida con el navegador y todavía no envía datos** (avisa que es de muestra).
+- **El formulario es el único medio de contacto de la página** (sin WhatsApp, teléfono ni enlace a Contacto), a propósito, para no perder el seguimiento.
+- **Textos aprobados por Raúl:** título "Hablemos de tu próximo Toyota"; frase "Déjanos tus datos y te contactamos con los detalles de la promoción y tu cotización."; botón de envío "Enviar"; aviso de privacidad sin casilla (el enlace queda en `#` hasta que exista la página).
+- **Marcadores (el sitio aún no es público):** Sanity no tiene promociones, así que la página muestra una **imagen de muestra** (`public/images/promociones/muestra-promocion.webp`, 1080 × 1080 dibujada). Al cargar la primera promoción real hay que poner `USAR_MUESTRA = false` en `app/promociones/page.tsx` y borrar esa imagen.
+- **Planeación (solo documentación):** Promociones queda propuesto como quinto formulario (folio `PRO-`, confirmación `/promociones/gracias`) y se planea la medición de todo el sitio (atribución de campañas, eventos en una capa de datos común, Google Analytics y Tag Manager al final). Detalle en Obsidian `formularios-del-sitio.md` y `plan-de-medicion.md`; pendientes añadidos a `PROYECTO.md` (B.4 y B.5).
+- **Revisión:** 1440, 1024 y 375 px, sin desbordes; botón de móvil baja al formulario bajo el menú; estado sin promoción; los tipos no marcan errores en los archivos propios.
+
 ## 2026-11-13 — Raúl (Claude Sonnet 5.5) (135)
 
 ### Documentado — estado al cerrar la sesión del 12 y 13 de noviembre
