@@ -5,6 +5,28 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-11-21 — Raúl (Claude Sonnet 5.5) (137)
+
+### Cambiado — revisión de textos, SEO editable, pie de página y scroll
+
+- **Párrafos de introducción** (`paginaPreciosServicio`, `paginaFinanciamiento`): ambos llevan ahora frase inicial en negrita (campo nuevo `introDestacado`, como Seguros, Comonuevos, Contacto y Refacciones) y quedaron de 235 y 267 caracteres, en el rango de las demás secciones (216 a 292). Precios de servicio ya no menciona intervalos de servicio (no aplican a todos los modelos). La frase "Elige la sección que necesitas." salió del párrafo y va justo encima de las pastillas (campo `introAcceso`); el botón de cita se alinea con ellas. Textos publicados en Sanity.
+- **SEO editable en cada página** (`lib/seo.ts`, `sanity/schemaTypes/camposSeo.ts`): las 6 secciones con documento propio más **Modelos** y **Promociones** (documentos nuevos `paginaModelos` y `paginaPromociones`, `paginasCortasType.ts`) tienen descripción para Google, **imagen para compartir** opcional (`seoImagen`, se recorta a 1200 × 630 JPG) e interruptor **noindex**; los 24 modelos tienen el interruptor noindex. El noindex no surte efecto mientras `app/robots.ts` bloquee todo el sitio. Descripciones nuevas: Modelos "Explora toda la línea Toyota: sedanes, SUVs, minivans, pick-ups, híbridos y deportivos GR. Compara modelos y cotiza en Toyota Cuautitlán."; Promociones "Aprovecha la promoción vigente en Toyota Cuautitlán. Déjanos tus datos y un asesor te contacta con los detalles y tu cotización." Toda página nueva debe nacer con `seoDescripcion`, `seoImagen` y `noIndex`.
+- **Textos generales editables en Sanity** (`lib/textos.ts`, con el texto de siempre como respaldo: campo vacío = el sitio no cambia): en "Configuración del sitio", pestaña **Textos legales** (aviso de precios y de rendimiento de los 24 modelos, leyenda de restricciones de Promociones, aviso de privacidad con texto, enlace y dirección) y pestaña **Página de modelo** (franja roja y cierre negro, botón de cotizar, "Elige tu versión", frase de la ficha técnica, "Descubre otras opciones"; `{modelo}` pone el nombre). Son campos generales, no por modelo. Los textos de `/promociones` (título, línea de apoyo, mensaje sin promoción, botones, título y frase del formulario) viven en "Página: Promociones".
+- **Pie de página rediseñado** (`components/layout/Footer.tsx`, `PieColumna.tsx`): 4 columnas en escritorio (marca y contacto, Modelos, Compra, Postventa) con el mismo orden y nombres que el menú; en móvil, el contacto primero y las tres listas como acordeón. Contacto con los íconos rojos de la familia (teléfono y WhatsApp; los dos WhatsApp con "Ventas" y "Servicio"). **Redes sociales** (Facebook, Instagram y TikTok, `components/ui/IconosRedes.tsx`), editables en Configuración y declaradas como `sameAs` en los datos para Google. Colores corregidos: títulos blancos, enlaces en gris claro (14:1 de contraste), y el © y el aviso de privacidad en gris medio (antes, etiquetas a 4,3:1). Barra legal con el aviso de privacidad (su enlace sigue en `#`). Las categorías llevan a `/modelos?categoria=...` (no hay página propia por categoría).
+- **Catálogo `/modelos`:** el encabezado muestra el nombre de la categoría filtrada y la cuenta real ("7 modelos"). Se quitó "disponibles en Toyota Cuautitlán": hay modelos sobre pedido o que tardan en llegar y la palabra sugería existencias. "Suv's" y "Pickup's" se quedan con apóstrofo (así están en toyota.mx).
+- **Texto alternativo:** auditado; ninguna imagen queda sin texto. Se quitó el año "2026" del texto alternativo del hero de los modelos (aparecía también en modelos 2027).
+
+### Corregido — scroll al cambiar de página con el menú fijo
+
+- Al llegar a una página desde otra (pie de página, "Modelos similares"), el menú fijo (64 px en móvil, 80 px desde 1280 px) tapaba el título: `app/globals.css` da a `main > *` un `scroll-margin-top` igual a la altura del menú (**si cambia la altura del menú hay que cambiar esos dos valores**).
+- Next.js 16 ya no apaga el scroll suave al cambiar de página, así que la página nueva subía despacio desde donde estaba el visitante: `app/layout.tsx` lleva `data-scroll-behavior="smooth"`. Como eso quita la animación a los enlaces a secciones hechos con `<Link>`, `components/ui/Button.tsx` usa un `<a>` normal cuando el destino es una sección de la misma página (`#versiones`, `#solicitar`) y conserva el scroll suave.
+
+### Notas
+
+- Compilación completa del sitio (48 páginas) sin errores. Probado en escritorio (1440 px) y móvil (375 px).
+- Contenido publicado en Sanity al cerrar: párrafos de Precios de servicio y Planes, los campos nuevos de Configuración con los textos de siempre, y los documentos `paginaModelos` y `paginaPromociones`.
+- **Pendientes que quedan:** dirección del aviso de privacidad (hoy `#`); `heroAlt` de Contacto en Sanity ("Toyota Cuautitlán, contacto" → "Fachada de la agencia Toyota Cuautitlán"); descripción de Inicio, Cotización, Cita de servicio, Acciones de servicio y Catálogo de seminuevos (provisionales); sitemap dinámico; imágenes para compartir por sección. Detalle en `PROYECTO.md`.
+
 ## 2026-11-16 — Raúl (Claude Sonnet 5.5) (136)
 
 ### Añadido — página de Promociones (`/promociones`) como aterrizaje de campañas de Meta, con formulario de muestra

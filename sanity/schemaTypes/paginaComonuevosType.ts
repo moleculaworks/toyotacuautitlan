@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { noIndexField, seoImagenField } from './camposSeo'
 
 // Página /seminuevos/comonuevos (documento único, sin lista: ver sanity/structure.ts).
 // Todos los textos se editan aquí. Las imágenes son opcionales: si no hay una subida, la página usa las de
@@ -64,6 +65,8 @@ export const paginaComonuevosType = defineType({
       group: 'portada',
       validation: (r) => r.max(160),
     }),
+    seoImagenField('portada'),
+    noIndexField('portada'),
 
     defineField({ name: 'ventajasTitulo', title: 'Título de la franja gris', type: 'string', group: 'ventajas', validation: (r) => r.required() }),
     defineField({

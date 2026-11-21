@@ -1,12 +1,21 @@
 import type { Metadata } from 'next'
-import { getModelos } from '@/lib/sanity/queries'
+import { metadataPagina } from '@/lib/seo'
+import { getModelos, getPaginaModelos } from '@/lib/sanity/queries'
 import ModeloCard from '@/components/ui/ModeloCard'
 import { CATEGORIAS } from '@/lib/categorias'
 import type { Modelo } from '@/types'
 
-export const metadata: Metadata = {
-  title: 'Modelos',
-  description: 'Conoce toda la línea Toyota disponible en Cuautitlán Izcalli. Sedanes, SUVs, pick-ups e híbridos.',
+// La descripción se edita en Sanity ("Página: Modelos (catálogo)"); el texto de abajo es el respaldo.
+export async function generateMetadata(): Promise<Metadata> {
+  const p = await getPaginaModelos()
+  return metadataPagina({
+    titulo: 'Modelos',
+    ruta: '/modelos',
+    descripcion: p?.seoDescripcion ||
+      'Explora toda la línea Toyota: sedanes, SUVs, minivans, pick-ups, híbridos y deportivos GR. Compara modelos y cotiza en Toyota Cuautitlán.',
+    imagenUrl: p?.seoImagen?.asset?.url,
+    noIndex: p?.noIndex,
+  })
 }
 
 const categorias = CATEGORIAS
@@ -26,14 +35,17 @@ export default async function ModelosPage({
         ? modelos.filter((m) => m.esHibridoElectrico)
         : modelos.filter((m) => m.categoria === categoria)
 
+  // Con un filtro activo, el título es el nombre de la categoría y la cuenta es la de esa categoría.
+  const tituloCatalogo = categorias.find((c) => c.value === categoria && c.value !== 'todos')?.label ?? 'Catálogo de modelos'
+
   return (
     <div className="bg-[#F5F5F5] min-h-screen">
       {/* Header */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <h1 className="text-3xl font-semibold text-foreground">Catálogo de modelos</h1>
+          <h1 className="text-3xl font-semibold text-foreground">{tituloCatalogo}</h1>
           <p className="mt-2 text-gray-500">
-            {modelos.length} modelos disponibles en Toyota Cuautitlán
+            {filtrados.length} {filtrados.length === 1 ? 'modelo' : 'modelos'}
           </p>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { metadataPagina } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import SectionHero from '@/components/ui/SectionHero'
 import HighlightIcon, { TAMANO_ICONO_BENEFICIOS } from '@/components/ui/HighlightIcon'
@@ -14,12 +15,14 @@ import { placeholders } from '@/lib/data/financiamiento'
 
 export async function generateMetadata(): Promise<Metadata> {
   const p = await getPaginaFinanciamiento()
-  return {
-    title: 'Planes y Arrendamientos',
-    description:
-      p?.seoDescripcion ||
+  return metadataPagina({
+    titulo: 'Planes y Arrendamientos',
+    ruta: '/financiamiento/planes-y-arrendamientos',
+    descripcion: p?.seoDescripcion ||
       'Planes de financiamiento y arrendamiento Toyota en Toyota Cuautitlán.',
-  }
+    imagenUrl: p?.seoImagen?.asset?.url,
+    noIndex: p?.noIndex,
+  })
 }
 
 // Destino de la franja final ("No sé qué plan elegir"). Todavía no hay formulario: queda en '#', igual que los
@@ -74,7 +77,10 @@ export default async function FinanciamientoPage() {
       <section id="intro" className="bg-white py-10 max-desktop:pt-0">
         <div className={contenedor}>
           <div className="desktop:hidden w-7 h-[2px] bg-toyota-red mb-5 mx-auto" />
-          <p className="text-[clamp(16px,1.2vw,18px)] text-[#1a1a1a] leading-[1.7]">{p.intro}</p>
+          <p className="text-[clamp(16px,1.2vw,18px)] text-[#1a1a1a] leading-[1.7]">
+            {p.introDestacado && <strong className="font-semibold">{p.introDestacado} </strong>}
+            {p.intro}
+          </p>
         </div>
       </section>
 

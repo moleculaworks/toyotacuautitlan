@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { noIndexField } from './camposSeo'
 
 export const modeloType = defineType({
   name: 'modelo',
@@ -149,6 +150,7 @@ export const modeloType = defineType({
       validation: (r) => r.max(160),
       group: 'seo',
     }),
+    noIndexField('seo'),
     defineField({
       name: 'heroDesktop',
       title: 'Hero (escritorio)',

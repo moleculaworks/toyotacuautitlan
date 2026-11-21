@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { metadataPagina } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { getPaginaSeguros } from '@/lib/sanity/queries'
 import SectionHero from '@/components/ui/SectionHero'
@@ -13,10 +14,14 @@ import HighlightIcon, { TAMANO_ICONO_BENEFICIOS } from '@/components/ui/Highligh
 
 export async function generateMetadata(): Promise<Metadata> {
   const p = await getPaginaSeguros()
-  return {
-    title: 'Seguros',
-    description: p?.seoDescripcion || 'Asegura tu Toyota con quien mejor lo conoce. Cotiza tu seguro en Toyota Cuautitlán.',
-  }
+  return metadataPagina({
+    titulo: 'Seguros',
+    ruta: '/financiamiento/seguros',
+    descripcion: p?.seoDescripcion ||
+      'Asegura tu Toyota con quien mejor lo conoce. Cotiza tu seguro en Toyota Cuautitlán.',
+    imagenUrl: p?.seoImagen?.asset?.url,
+    noIndex: p?.noIndex,
+  })
 }
 
 const HERO_DESKTOP = '/images/seguros/seguros-hero-desktop.webp'

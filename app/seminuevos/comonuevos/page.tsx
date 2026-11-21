@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { metadataPagina } from '@/lib/seo'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getPaginaComonuevos } from '@/lib/sanity/queries'
@@ -15,10 +16,14 @@ import HighlightIcon, { TAMANO_ICONO_BENEFICIOS } from '@/components/ui/Highligh
 
 export async function generateMetadata(): Promise<Metadata> {
   const p = await getPaginaComonuevos()
-  return {
-    title: 'Comonuevos',
-    description: p?.seoDescripcion || 'Seminuevos Comonuevos en Toyota Cuautitlán.',
-  }
+  return metadataPagina({
+    titulo: 'Comonuevos',
+    ruta: '/seminuevos/comonuevos',
+    descripcion: p?.seoDescripcion ||
+      'Seminuevos Comonuevos en Toyota Cuautitlán.',
+    imagenUrl: p?.seoImagen?.asset?.url,
+    noIndex: p?.noIndex,
+  })
 }
 
 const HERO_DESKTOP = '/images/comonuevos/comonuevos-hero-desktop.webp'

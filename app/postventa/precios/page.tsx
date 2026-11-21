@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import type { Metadata } from 'next'
+import { metadataPagina } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { getPaginaPreciosServicio } from '@/lib/sanity/queries'
 import SectionHero from '@/components/ui/SectionHero'
@@ -16,11 +17,14 @@ import { placeholders } from '@/lib/data/financiamiento'
 
 export async function generateMetadata(): Promise<Metadata> {
   const p = await getPaginaPreciosServicio()
-  return {
-    title: 'Precios de servicio',
-    description:
-      p?.seoDescripcion || 'Precios del servicio de mantenimiento y de frenos para tu Toyota en Toyota Cuautitlán.',
-  }
+  return metadataPagina({
+    titulo: 'Precios de servicio',
+    ruta: '/postventa/precios',
+    descripcion: p?.seoDescripcion ||
+      'Precios del servicio de mantenimiento y de frenos para tu Toyota en Toyota Cuautitlán.',
+    imagenUrl: p?.seoImagen?.asset?.url,
+    noIndex: p?.noIndex,
+  })
 }
 
 // Misma estructura que Financiamiento (acordado 10 nov 2026): hero y párrafo inicial heredados,
@@ -35,6 +39,7 @@ const ENLACE_CITA = '#'
 const FRANJA_MEDIO = { titulo: '¿Listo para agendar tu servicio?', apoyo: 'Programa el mantenimiento de tu Toyota.' }
 const FRANJA_FINAL = { titulo: 'Mantén tu Toyota al día', apoyo: 'Agenda tu cita de servicio y cuida tu Toyota.' }
 const BOTON_CITA = 'Agenda tu cita de servicio'
+const ACCESO_RESPALDO = 'Elige la sección que necesitas.'
 
 const contenedor = 'max-w-7xl mx-auto px-6 max-desktop:px-4'
 const h2 = 'text-[clamp(28px,4vw,44px)] font-semibold tracking-[-.02em] text-black leading-[1.05]'
@@ -122,25 +127,32 @@ export default async function PreciosServicioPage() {
       <section id="intro" className="bg-white py-10 max-desktop:pt-0">
         <div className={contenedor}>
           <div className="desktop:hidden w-7 h-[2px] bg-toyota-red mb-5 mx-auto" />
-          <p className="text-[clamp(16px,1.2vw,18px)] text-[#1a1a1a] leading-[1.7]">{p.intro}</p>
+          <p className="text-[clamp(16px,1.2vw,18px)] text-[#1a1a1a] leading-[1.7]">
+            {p.introDestacado && <strong className="font-semibold">{p.introDestacado} </strong>}
+            {p.intro}
+          </p>
 
           {/* Acceso rápido a cada bloque: la página es larga. Usa el estilo de los botones de
-              filtro del catálogo (pastilla con borde que se pone roja al pasar el cursor). */}
+              filtro del catálogo (pastilla con borde que se pone roja al pasar el cursor). La frase
+              "Elige la sección..." va aparte del párrafo, pegada a las pastillas (21 nov 2026). */}
           {/* Botón de cita en la misma franja: a la derecha en escritorio (las pastillas a la
               izquierda) y, en móvil, en su propia línea a todo el ancho bajo las pastillas. */}
-          <div className="mt-6 flex max-desktop:flex-col items-center max-desktop:items-stretch justify-between gap-x-6 gap-y-4">
+          <div className="mt-10 max-desktop:mt-8 flex max-desktop:flex-col items-end max-desktop:items-stretch justify-between gap-x-6 gap-y-4">
             {bloques.length > 1 && (
-              <nav aria-label="Secciones de la página" className="flex flex-wrap gap-2">
-                {bloques.map((b) => (
-                  <a
-                    key={b._key}
-                    href={`#${anclaDe(b.acceso || b.titulo)}`}
-                    className="px-4 py-1.5 text-sm font-semibold border bg-white text-foreground border-gray-200 hover:border-toyota-red hover:text-toyota-red transition-colors"
-                  >
-                    {b.acceso || b.titulo}
-                  </a>
-                ))}
-              </nav>
+              <div>
+                <p className="mb-3 text-base font-semibold text-black">{p.introAcceso || ACCESO_RESPALDO}</p>
+                <nav aria-label="Secciones de la página" className="flex flex-wrap gap-2">
+                  {bloques.map((b) => (
+                    <a
+                      key={b._key}
+                      href={`#${anclaDe(b.acceso || b.titulo)}`}
+                      className="px-4 py-1.5 text-sm font-semibold border bg-white text-foreground border-gray-200 hover:border-toyota-red hover:text-toyota-red transition-colors"
+                    >
+                      {b.acceso || b.titulo}
+                    </a>
+                  ))}
+                </nav>
+              </div>
             )}
             <Button
               href={ENLACE_CITA}

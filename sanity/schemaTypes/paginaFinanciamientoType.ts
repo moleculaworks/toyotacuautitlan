@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { noIndexField, seoImagenField } from './camposSeo'
 
 // Página /financiamiento (documento único, sin lista: ver sanity/structure.ts).
 // Todos los textos se editan aquí. Las imágenes son opcionales: mientras no se
@@ -73,6 +74,12 @@ export const paginaFinanciamientoType = defineType({
     }),
     defineField({ name: 'heroAlt', title: 'Texto alternativo de la portada', type: 'string', group: 'portada' }),
     defineField({
+      name: 'introDestacado',
+      title: 'Párrafo introductorio: primera frase en negrita',
+      type: 'string',
+      group: 'portada',
+    }),
+    defineField({
       name: 'intro',
       title: 'Párrafo introductorio',
       type: 'text',
@@ -89,6 +96,8 @@ export const paginaFinanciamientoType = defineType({
       group: 'portada',
       validation: (r) => r.max(160),
     }),
+    seoImagenField('portada'),
+    noIndexField('portada'),
 
     defineField({ name: 'planesTitulo', title: 'Título de la sección', type: 'string', group: 'planes', validation: (r) => r.required() }),
     defineField({

@@ -13,6 +13,8 @@ export function buildAutoDealerJsonLd(contacto: DatosContacto) {
     name: 'Toyota Cuautitlán',
     url: SITE_URL,
     telephone: `+52${contacto.telefono}`,
+    // Perfiles oficiales: ayudan a Google a asociar el sitio con sus redes.
+    sameAs: [contacto.redes.facebook, contacto.redes.instagram, contacto.redes.tiktok],
     address: {
       '@type': 'PostalAddress',
       streetAddress: contacto.direccion.replace(/\n+/g, ', '),

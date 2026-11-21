@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { metadataPagina } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { getPaginaRefacciones } from '@/lib/sanity/queries'
 import SectionHero from '@/components/ui/SectionHero'
@@ -12,10 +13,14 @@ import HighlightIcon, { TAMANO_ICONO_BENEFICIOS } from '@/components/ui/Highligh
 
 export async function generateMetadata(): Promise<Metadata> {
   const p = await getPaginaRefacciones()
-  return {
-    title: 'Refacciones',
-    description: p?.seoDescripcion || 'Consulta y cotiza refacciones originales Toyota en Toyota Cuautitlán.',
-  }
+  return metadataPagina({
+    titulo: 'Refacciones',
+    ruta: '/postventa/refacciones',
+    descripcion: p?.seoDescripcion ||
+      'Consulta y cotiza refacciones originales Toyota en Toyota Cuautitlán.',
+    imagenUrl: p?.seoImagen?.asset?.url,
+    noIndex: p?.noIndex,
+  })
 }
 
 const HERO_DESKTOP = '/images/postventa/refacciones-hero-desktop.webp'

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { metadataPagina } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { getConfiguracion, getPaginaContacto } from '@/lib/sanity/queries'
 import { datosContacto, formatoTelefono } from '@/lib/contacto'
@@ -18,11 +19,14 @@ import HighlightIcon from '@/components/ui/HighlightIcon'
 
 export async function generateMetadata(): Promise<Metadata> {
   const p = await getPaginaContacto()
-  return {
-    title: 'Contacto',
-    description:
-      p?.seoDescripcion || 'Contáctanos en Toyota Cuautitlán. Dirección, teléfonos y horarios de cada departamento.',
-  }
+  return metadataPagina({
+    titulo: 'Contacto',
+    ruta: '/contacto',
+    descripcion: p?.seoDescripcion ||
+      'Contáctanos en Toyota Cuautitlán. Dirección, teléfonos y horarios de cada departamento.',
+    imagenUrl: p?.seoImagen?.asset?.url,
+    noIndex: p?.noIndex,
+  })
 }
 
 // Respaldo si el documento no trae estos enlaces: la ficha exacta de la agencia (identificador de lugar

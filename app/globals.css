@@ -35,6 +35,22 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Al cambiar de página (por ejemplo desde un enlace del pie de página o de "Modelos similares"), Next.js lleva el
+   inicio de la página nueva al borde superior de la pantalla, sin saber que el menú es fijo y lo tapa. Este margen
+   iguala la altura del menú (64 px, y 80 px desde 1280 px, como `h-16 xl:h-20` en Navbar.tsx y el `pt` de
+   <main> en app/layout.tsx) para que la página empiece justo debajo y no se oculte su título (21 nov 2026).
+   Solo afecta al primer elemento de cada página; los enlaces a secciones (#...) llevan su propio `scroll-mt-*`,
+   que tiene prioridad sobre esta regla. Si cambia la altura del menú, cambiar estos dos valores. */
+main > * {
+  scroll-margin-top: 4rem;
+}
+
+@media (min-width: 1280px) {
+  main > * {
+    scroll-margin-top: 5rem;
+  }
+}
+
 /* Oculta el scrollbar nativo en listas con scroll horizontal propio
    (carrusel de versiones, colores) que ya muestran su propia barra de
    progreso — evita que aparezcan las dos barras superpuestas al deslizar. */

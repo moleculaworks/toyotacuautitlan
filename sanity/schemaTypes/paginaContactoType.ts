@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { noIndexField, seoImagenField } from './camposSeo'
 
 // Página /contacto (documento único, sin lista: ver sanity/structure.ts).
 // Aquí se editan los textos, el directorio por departamento (extensión, WhatsApp y horarios) y los enlaces del
@@ -64,6 +65,8 @@ export const paginaContactoType = defineType({
       group: 'portada',
       validation: (r) => r.max(160),
     }),
+    seoImagenField('portada'),
+    noIndexField('portada'),
 
     defineField({ name: 'ubicacionTitulo', title: 'Título de la sección de ubicación', type: 'string', group: 'ubicacion', validation: (r) => r.required() }),
     defineField({

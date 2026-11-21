@@ -8,7 +8,8 @@ import Button from '@/components/ui/Button'
 import VersionesCarousel from '@/components/modelo/VersionesCarousel'
 import ExteriorColores, { type ColorExterior } from '@/components/modelo/ExteriorColores'
 import Galeria from '@/components/modelo/Galeria'
-import { getModeloBySlug, getModelos, getModelosSimilares } from '@/lib/sanity/queries'
+import { getConfiguracion, getModeloBySlug, getModelos, getModelosSimilares } from '@/lib/sanity/queries'
+import { textosLegales, textosModelo } from '@/lib/textos'
 import { sanityImgWidth } from '@/lib/sanity/image'
 import { buildVehicleJsonLd } from '@/lib/structured-data'
 import { SITE_URL } from '@/lib/site'
@@ -40,7 +41,7 @@ function HeroPicture({
   nombreModelo: string
 }) {
   const common = {
-    alt: `Toyota ${nombreModelo} 2026 · ¾ ángulo frontal`,
+    alt: `Toyota ${nombreModelo} · ¾ ángulo frontal`,
     sizes: '100vw',
     priority: true,
   }
@@ -94,6 +95,8 @@ export async function generateMetadata({
     title: modelo.nombre,
     description: descripcion,
     alternates: { canonical: url },
+    // Interruptor "Ocultar esta página de Google" del Studio (grupo SEO del modelo).
+    ...(modelo.noIndex && { robots: { index: false, follow: false } }),
     openGraph: {
       title: titulo,
       description: descripcion,
@@ -114,6 +117,12 @@ export default async function ModeloPage({
   const { slug } = await params
   const modelo = await getModeloBySlug(slug)
   if (!modelo) notFound()
+
+  // Textos legales y de cierre iguales en los 24 modelos: se editan en "Configuración del sitio" (Sanity),
+  // con el texto de siempre como respaldo (lib/textos.ts).
+  const configuracion = await getConfiguracion()
+  const tl = textosLegales(configuracion)
+  const tm = textosModelo(configuracion)
 
   const nombreModelo = modelo.nombre
   const modeloSlug = modelo.slug?.current ?? slug
@@ -342,10 +351,10 @@ export default async function ModeloPage({
         <div className="max-w-7xl mx-auto px-6 max-desktop:px-4 flex max-desktop:flex-col justify-between max-desktop:justify-start items-center gap-7">
           <div className="max-desktop:text-center">
             <h2 className="text-[clamp(24px,3.5vw,40px)] font-semibold text-white tracking-[-.02em] leading-[1.1]">
-              ¿Listo para dar el siguiente paso?
+              {tm.modeloCtaIntermedioTitulo}
             </h2>
             <p className="text-[clamp(15px,1.6vw,17px)] text-white mt-2.5">
-              Un asesor de Toyota Cuautitlán te contacta hoy.
+              {tm.modeloCtaIntermedioApoyo}
             </p>
           </div>
           <Button
@@ -353,7 +362,7 @@ export default async function ModeloPage({
             variant="invert-red"
             className="flex-shrink-0 px-11 py-[18px] text-base tracking-[.3px] whitespace-nowrap"
           >
-            Solicitar Cotización
+            {tm.modeloBotonCotizar}
           </Button>
         </div>
       </section>
@@ -517,9 +526,7 @@ export default async function ModeloPage({
               </div>
 
               <p className="text-[11px] text-[#999] mt-4 leading-[1.6] italic">
-                **IMPORTANTE: los valores de rendimiento de combustible son informativos y se
-                obtuvieron en condiciones controladas de laboratorio. El rendimiento real puede
-                variar según condiciones de manejo, infraestructura, climatología y otros factores.
+                {tl.legalRendimiento}
               </p>
             </div>
           </div>
@@ -537,7 +544,7 @@ export default async function ModeloPage({
                   Versiones
                 </span>
                 <h2 className="text-[clamp(28px,4vw,44px)] font-semibold tracking-[-.02em] mt-1.5 text-black leading-[1.05]">
-                  Elige tu versión
+                  {tm.modeloVersionesTitulo}
                 </h2>
                 {modelo.versionesTexto && (
                   <p className={`text-[clamp(16px,1.2vw,18px)] text-[#1a1a1a] mt-2.5 max-w-[560px] leading-[1.6] ${versiones.length <= 2 ? 'mx-auto' : ''}`}>
@@ -550,12 +557,11 @@ export default async function ModeloPage({
             <VersionesCarousel versiones={versiones} nombreModelo={nombreModelo} />
 
             <p className="text-xs text-[#777] mt-5 leading-[1.6] text-center">
-              Precios y especificaciones sujetos a cambio sin previo aviso. Consulta
-              disponibilidad, equipamiento y precio vigente con un asesor Toyota.
+              {tl.legalPreciosModelo}
             </p>
             <div className="mt-6 flex flex-col items-center gap-3.5 text-center">
               <p className="text-sm text-[#444] leading-normal">
-                Para más detalles de cada versión consulta la ficha técnica.
+                {tm.modeloVersionesFicha}
               </p>
               {/* Una ficha: "Descargar Ficha Técnica". Varias: un botón por ficha, lado a lado en escritorio y apilados en móvil. */}
               <div className="flex flex-row max-desktop:flex-col items-center justify-center gap-3">
@@ -599,10 +605,10 @@ export default async function ModeloPage({
       <section id="final-cta" className="bg-toyota-dark py-20 max-desktop:py-[52px]">
         <div className="max-w-7xl mx-auto px-6 max-desktop:px-4 text-center flex flex-col items-center gap-4">
           <h2 className="text-[clamp(28px,4.5vw,52px)] font-semibold text-white tracking-[-.02em] leading-[1.08] desktop:whitespace-nowrap">
-            ¿Listo para estrenar tu {nombreModelo}?
+            {tm.modeloCtaFinalTitulo.replace('{modelo}', nombreModelo)}
           </h2>
           <p className="text-[clamp(15px,1.8vw,18px)] text-white/60 max-w-[440px] leading-[1.6]">
-            Un asesor te contactará a la brevedad.
+            {tm.modeloCtaFinalApoyo}
           </p>
           <div className="mt-2">
             <Button
@@ -610,7 +616,7 @@ export default async function ModeloPage({
               variant="invert-black"
               className="px-14 py-5 text-base tracking-[.3px]"
             >
-              Solicitar Cotización
+              {tm.modeloBotonCotizar}
             </Button>
           </div>
         </div>
@@ -625,7 +631,7 @@ export default async function ModeloPage({
                 Modelos similares
               </span>
               <h2 className="text-[clamp(24px,3.5vw,38px)] font-semibold tracking-[-.02em] mt-2 text-foreground leading-[1.05]">
-                Descubre otras opciones
+                {tm.modeloSimilaresTitulo}
               </h2>
             </div>
 

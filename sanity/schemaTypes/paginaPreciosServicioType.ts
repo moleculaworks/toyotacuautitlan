@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { noIndexField, seoImagenField } from './camposSeo'
 
 // Página /postventa/precios (documento único, sin lista: ver sanity/structure.ts).
 // TODO se edita aquí, en cualquier momento (los precios, las notas legales y las
@@ -195,7 +196,20 @@ export const paginaPreciosServicioType = defineType({
       group: 'portada',
     }),
     defineField({ name: 'heroAlt', title: 'Texto alternativo de la portada', type: 'string', group: 'portada' }),
+    defineField({
+      name: 'introDestacado',
+      title: 'Párrafo introductorio: primera frase en negrita',
+      type: 'string',
+      group: 'portada',
+    }),
     defineField({ name: 'intro', title: 'Párrafo introductorio', type: 'text', rows: 4, group: 'portada', validation: (r) => r.required() }),
+    defineField({
+      name: 'introAcceso',
+      title: 'Frase sobre los botones de acceso rápido',
+      description: 'Línea corta que va justo encima de los botones (Kilometrado, Frenos...). Si se deja vacía, se usa "Elige la sección que necesitas."',
+      type: 'string',
+      group: 'portada',
+    }),
     defineField({
       name: 'seoDescripcion',
       title: 'Descripción para Google y para compartir (máx. 160 caracteres)',
@@ -205,6 +219,8 @@ export const paginaPreciosServicioType = defineType({
       group: 'portada',
       validation: (r) => r.max(160),
     }),
+    seoImagenField('portada'),
+    noIndexField('portada'),
 
     defineField({
       name: 'bloques',

@@ -85,7 +85,7 @@ export async function getModeloBySlug(slug: string) {
       rendimientoColumnaTitulo,
       rendimientoFilas[] { transmision, detalle, valor, unidad },
       fichasTecnicas[] { nombre, "url": archivo.asset->url },
-      seoTitulo, seoDescripcion
+      seoTitulo, seoDescripcion, noIndex
     }
   `, { slug })
 }
@@ -116,7 +116,12 @@ export async function getPromocionesDestacadas() {
 export async function getConfiguracion() {
   return client.fetch(groq`
     *[_id == "configuracion"][0] {
-      telefono, whatsappVentas, whatsappServicio, direccion
+      telefono, whatsappVentas, whatsappServicio, direccion,
+      facebookUrl, instagramUrl, tiktokUrl,
+      legalPreciosModelo, legalRendimiento, legalPromociones,
+      privacidadAntes, privacidadEnlace, privacidadUrl,
+      modeloCtaIntermedioTitulo, modeloCtaIntermedioApoyo, modeloCtaFinalTitulo, modeloCtaFinalApoyo,
+      modeloBotonCotizar, modeloVersionesTitulo, modeloVersionesFicha, modeloSimilaresTitulo
     }
   `)
 }
@@ -125,7 +130,7 @@ export async function getConfiguracion() {
 export async function getPaginaFinanciamiento() {
   return client.fetch(groq`
     *[_type == "paginaFinanciamiento" && _id == "paginaFinanciamiento"][0] {
-      heroTitulo, heroSubtitulo, heroAlt, intro, seoDescripcion,
+      heroTitulo, heroSubtitulo, heroAlt, introDestacado, intro, seoDescripcion, noIndex, seoImagen { asset->{ url } },
       heroDesktop { asset->{ url } },
       heroMobile { asset->{ url } },
       planesTitulo, planesDestacado, planesTexto,
@@ -151,7 +156,7 @@ const tablaServicioProy = `
 export async function getPaginaPreciosServicio() {
   return client.fetch(groq`
     *[_type == "paginaPreciosServicio" && _id == "paginaPreciosServicio"][0] {
-      heroTitulo, heroSubtitulo, heroAlt, intro, seoDescripcion,
+      heroTitulo, heroSubtitulo, heroAlt, introDestacado, intro, introAcceso, seoDescripcion, noIndex, seoImagen { asset->{ url } },
       franjaMedioTitulo, franjaMedioApoyo, franjaFinalTitulo, franjaFinalApoyo, franjaBoton,
       heroDesktop { asset->{ url } },
       heroMobile { asset->{ url } },
@@ -165,10 +170,24 @@ export async function getPaginaPreciosServicio() {
   `)
 }
 
+type PaginaSeo = { seoDescripcion?: string; noIndex?: boolean; seoImagen?: { asset?: { url?: string } } }
+
+// Páginas con solo la descripción para Google editable (documentos únicos, ver sanity/schemaTypes/paginasCortasType.ts)
+export async function getPaginaModelos(): Promise<PaginaSeo | null> {
+  return client.fetch(groq`*[_type == "paginaModelos" && _id == "paginaModelos"][0] { seoDescripcion, noIndex, seoImagen { asset->{ url } } }`)
+}
+
+export async function getPaginaPromociones(): Promise<(PaginaSeo & Record<string, unknown>) | null> {
+  return client.fetch(groq`*[_type == "paginaPromociones" && _id == "paginaPromociones"][0] {
+    titulo, apoyo, sinPromoTexto, sinPromoBoton, botonInteres, formTitulo, formApoyo,
+    seoDescripcion, noIndex, seoImagen { asset->{ url } }
+  }`)
+}
+
 export async function getPaginaRefacciones() {
   return client.fetch(groq`
     *[_type == "paginaRefacciones" && _id == "paginaRefacciones"][0] {
-      heroTitulo, heroSubtitulo, heroAlt, introDestacado, intro, seoDescripcion,
+      heroTitulo, heroSubtitulo, heroAlt, introDestacado, intro, seoDescripcion, noIndex, seoImagen { asset->{ url } },
       heroDesktop { asset->{ url } },
       heroMobile { asset->{ url } },
       contactoTitulo,
@@ -182,7 +201,7 @@ export async function getPaginaRefacciones() {
 export async function getPaginaSeguros() {
   return client.fetch(groq`
     *[_type == "paginaSeguros" && _id == "paginaSeguros"][0] {
-      heroTitulo, heroSubtitulo, heroAlt, introDestacado, intro, seoDescripcion,
+      heroTitulo, heroSubtitulo, heroAlt, introDestacado, intro, seoDescripcion, noIndex, seoImagen { asset->{ url } },
       heroDesktop { asset->{ url } },
       heroMobile { asset->{ url } },
       ventajasTitulo,
@@ -198,7 +217,7 @@ export async function getPaginaSeguros() {
 export async function getPaginaComonuevos() {
   return client.fetch(groq`
     *[_type == "paginaComonuevos" && _id == "paginaComonuevos"][0] {
-      heroTitulo, heroSubtitulo, heroAlt, introDestacado, intro, seoDescripcion,
+      heroTitulo, heroSubtitulo, heroAlt, introDestacado, intro, seoDescripcion, noIndex, seoImagen { asset->{ url } },
       heroDesktop { asset->{ url } },
       heroMobile { asset->{ url } },
       ventajasTitulo,
@@ -216,7 +235,7 @@ export async function getPaginaComonuevos() {
 export async function getPaginaContacto() {
   return client.fetch(groq`
     *[_type == "paginaContacto" && _id == "paginaContacto"][0] {
-      heroTitulo, heroSubtitulo, heroAlt, introDestacado, intro, seoDescripcion,
+      heroTitulo, heroSubtitulo, heroAlt, introDestacado, intro, seoDescripcion, noIndex, seoImagen { asset->{ url } },
       heroDesktop { asset->{ url } },
       heroMobile { asset->{ url } },
       ubicacionTitulo, ubicacionNombre, mapaIncrustado, googleMapsEnlace, wazeEnlace,

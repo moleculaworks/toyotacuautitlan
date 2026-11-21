@@ -7,6 +7,7 @@ import Footer from "@/components/layout/Footer";
 import { getModelos, getConfiguracion } from "@/lib/sanity/queries";
 import { SITE_URL } from "@/lib/site";
 import { datosContacto } from "@/lib/contacto";
+import { textosLegales } from "@/lib/textos";
 import { buildAutoDealerJsonLd } from "@/lib/structured-data";
 import JsonLd from "@/components/JsonLd";
 
@@ -65,15 +66,20 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const modelos = await getModelos();
-  const contacto = datosContacto(await getConfiguracion());
+  const configuracion = await getConfiguracion();
+  const contacto = datosContacto(configuracion);
+  const legales = textosLegales(configuracion);
 
   return (
-    <html lang="es-MX" className={`${geist.variable} h-full antialiased`}>
+    // data-scroll-behavior="smooth": globals.css activa el scroll suave (para los enlaces a secciones, #...). Con esta
+    // marca, Next.js lo apaga solo durante los cambios de página para que la página nueva aparezca de inmediato
+    // arriba, en vez de subir despacio desde donde estaba (Next 16 ya no lo hace sin ella; 21 nov 2026).
+    <html lang="es-MX" data-scroll-behavior="smooth" className={`${geist.variable} h-full antialiased`}>
       <body className={`${toyotaType.className} min-h-full flex flex-col bg-background text-foreground`}>
         <JsonLd data={buildAutoDealerJsonLd(contacto)} />
         <Navbar modelos={modelos} contacto={contacto} />
         <main className="flex-1 pt-16 xl:pt-20">{children}</main>
-        <Footer />
+        <Footer contacto={contacto} aviso={{ texto: legales.privacidadEnlace, url: legales.privacidadUrl }} />
       </body>
     </html>
   );

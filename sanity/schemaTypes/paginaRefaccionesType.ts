@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { noIndexField, seoImagenField } from './camposSeo'
 
 // Página /postventa/refacciones (documento único, sin lista: ver sanity/structure.ts).
 // Todos los textos se editan aquí. Las imágenes son opcionales: si no hay una subida, la página usa
@@ -61,6 +62,8 @@ export const paginaRefaccionesType = defineType({
       group: 'portada',
       validation: (r) => r.max(160),
     }),
+    seoImagenField('portada'),
+    noIndexField('portada'),
 
     defineField({ name: 'contactoTitulo', title: 'Título de la sección de contacto', type: 'string', group: 'contacto', validation: (r) => r.required() }),
     defineField({

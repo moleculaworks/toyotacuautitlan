@@ -36,4 +36,7 @@ export interface Configuracion {
   whatsappVentas?: string
   whatsappServicio?: string
   direccion?: string
+  facebookUrl?: string
+  instagramUrl?: string
+  tiktokUrl?: string
 }

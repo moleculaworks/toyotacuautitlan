@@ -81,6 +81,16 @@ export default function Button(props: ButtonProps) {
         </a>
       )
     }
+    // Enlace a una sección de la MISMA página (#versiones, #solicitar): <a> normal del navegador, no <Link>. Así
+    // baja con el scroll suave de globals.css; con <Link>, Next.js lo trata como cambio de página y, por el
+    // `data-scroll-behavior` de app/layout.tsx, saltaría de golpe (21 nov 2026). El "#" solo es un marcador.
+    if (props.href.length > 1 && props.href.startsWith('#')) {
+      return (
+        <a href={props.href} className={classes} onClick={props.onClick}>
+          {content}
+        </a>
+      )
+    }
     return (
       <Link href={props.href} className={classes} onClick={props.onClick}>
         {content}

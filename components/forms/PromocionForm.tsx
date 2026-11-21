@@ -27,9 +27,11 @@ type Props = {
   modelos: string[]
   modeloInicial?: string
   origen: string
+  // Aviso de privacidad (editable en Sanity, "Configuración del sitio"): "<antes> <enlace>."
+  privacidad: { antes: string; enlace: string; url: string }
 }
 
-export default function PromocionForm({ modelos, modeloInicial, origen }: Props) {
+export default function PromocionForm({ modelos, modeloInicial, origen, privacidad }: Props) {
   const [enviado, setEnviado] = useState(false)
 
   return (
@@ -128,9 +130,9 @@ export default function PromocionForm({ modelos, modeloInicial, origen }: Props)
       </Button>
 
       <p className="text-sm text-[#555] leading-[1.5]">
-        Al dar clic en “Enviar” aceptas nuestro{' '}
-        <a href="#" className="underline hover:text-foreground">
-          aviso de privacidad
+        {privacidad.antes}{' '}
+        <a href={privacidad.url || '#'} className="underline hover:text-foreground">
+          {privacidad.enlace}
         </a>
         .
       </p>

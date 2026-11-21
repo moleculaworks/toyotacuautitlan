@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
-import { getModelos, getPromociones } from '@/lib/sanity/queries'
+import { metadataPagina } from '@/lib/seo'
+import { getConfiguracion, getModelos, getPaginaPromociones, getPromociones } from '@/lib/sanity/queries'
+import { textosLegales, textosPromociones } from '@/lib/textos'
 import PromocionesBloque, { type PromocionVista } from '@/components/promociones/PromocionesBloque'
 import Button from '@/components/ui/Button'
 import type { Promocion } from '@/types'
@@ -10,10 +12,17 @@ import type { Promocion } from '@/types'
 // más reciente cuya vigencia no ha terminado. Sin promoción vigente, un mensaje breve (no se anuncia una oferta
 // vencida). No hay otro medio de contacto en la página, a propósito: se busca que llenen el formulario.
 
-export const metadata: Metadata = {
-  title: 'Promociones',
-  description:
-    'Conoce la promoción vigente de Toyota Cuautitlán y déjanos tus datos para que un asesor te contacte.',
+// La descripción se edita en Sanity ("Página: Promociones"); el texto de abajo es el respaldo.
+export async function generateMetadata(): Promise<Metadata> {
+  const p = await getPaginaPromociones()
+  return metadataPagina({
+    titulo: 'Promociones',
+    ruta: '/promociones',
+    descripcion: p?.seoDescripcion ||
+      'Aprovecha la promoción vigente en Toyota Cuautitlán. Déjanos tus datos y un asesor te contacta con los detalles y tu cotización.',
+    imagenUrl: p?.seoImagen?.asset?.url,
+    noIndex: p?.noIndex,
+  })
 }
 
 const contenedor = 'max-w-7xl mx-auto px-6 max-desktop:px-4'
@@ -32,10 +41,17 @@ const MUESTRA: PromocionVista = {
 const hoyMx = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date())
 
 export default async function PromocionesPage() {
-  const [promos, modelosSanity]: [Promocion[], { nombre: string }[]] = await Promise.all([
-    getPromociones(),
-    getModelos(),
-  ])
+  const [promos, modelosSanity, paginaSanity, configuracion]: [
+    Promocion[],
+    { nombre: string }[],
+    Awaited<ReturnType<typeof getPaginaPromociones>>,
+    Awaited<ReturnType<typeof getConfiguracion>>,
+  ] = await Promise.all([getPromociones(), getModelos(), getPaginaPromociones(), getConfiguracion()])
+
+  // Textos de la página (documento "Página: Promociones") y textos legales ("Configuración del sitio"), con el
+  // texto de siempre como respaldo (lib/textos.ts).
+  const tp = textosPromociones(paginaSanity)
+  const tl = textosLegales(configuracion)
 
   const hoy = hoyMx()
   // getPromociones() viene ordenada de la más reciente a la más antigua.
@@ -62,11 +78,11 @@ export default async function PromocionesPage() {
       <section id="encabezado" className="bg-white pt-12 pb-8 max-desktop:pt-8 max-desktop:pb-6">
         <div className={contenedor}>
           <h1 className="text-[clamp(32px,4.5vw,56px)] font-black tracking-[-.02em] leading-none text-black uppercase">
-            Promociones
+            {tp.titulo}
           </h1>
           {promo && (
             <p className="mt-3 text-[clamp(16px,1.2vw,18px)] text-[#555] leading-[1.7]">
-              Aprovecha la oferta vigente en Toyota Cuautitlán.
+              {tp.apoyo}
             </p>
           )}
         </div>
@@ -75,14 +91,24 @@ export default async function PromocionesPage() {
       <section id="promocion" className="bg-[#F5F5F5] border-t border-[#E8E8E8] py-12 max-desktop:py-8">
         <div className={contenedor}>
           {promo ? (
-            <PromocionesBloque promo={promo} modelos={modelos} />
+            <PromocionesBloque
+              promo={promo}
+              modelos={modelos}
+              textos={{
+                botonInteres: tp.botonInteres,
+                formTitulo: tp.formTitulo,
+                formApoyo: tp.formApoyo,
+                leyenda: tl.legalPromociones,
+                privacidad: { antes: tl.privacidadAntes, enlace: tl.privacidadEnlace, url: tl.privacidadUrl },
+              }}
+            />
           ) : (
             <div className="bg-white border border-[#E8E8E8] px-8 py-14 max-desktop:px-6 max-desktop:py-10 text-center flex flex-col items-center gap-6">
               <p className="text-[clamp(18px,1.6vw,22px)] font-semibold text-black leading-[1.4]">
-                Por ahora no hay una promoción vigente.
+                {tp.sinPromoTexto}
               </p>
               <Button href="/modelos" variant="secondary" className="px-6 py-3 text-base">
-                Conoce nuestros modelos
+                {tp.sinPromoBoton}
               </Button>
             </div>
           )}

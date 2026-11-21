@@ -11,6 +11,10 @@ const RESPALDO = {
   whatsappServicio: '5545844859',
   direccion:
     'Autopista México – Querétaro Km. 37.5\nEsq. Calzada de Guadalupe Col. Fracc. Industrial Cuamatla, Cuautitlán Izcalli, México. C.P. 54730',
+  // Redes sociales oficiales (21 nov 2026), las que dio Raúl. Se editan en "Configuración del sitio".
+  facebookUrl: 'https://www.facebook.com/ToyotaCuautitlan',
+  instagramUrl: 'https://www.instagram.com/ToyotaCuautitlan',
+  tiktokUrl: 'https://www.tiktok.com/@toyotacuautitlan',
 }
 
 // "5512345678" -> "55 1234 5678"
@@ -24,9 +28,12 @@ export type DatosContacto = {
   whatsappServicio: string
   whatsappServicioHref: string
   direccion: string
+  redes: { facebook: string; instagram: string; tiktok: string }
 }
 
 const valido = (n?: string) => (n && /^\d{10}$/.test(n) ? n : undefined)
+// Solo se aceptan direcciones https; cualquier otra cosa en el campo usa el respaldo.
+const urlValida = (u?: string) => (u && /^https:\/\/\S+$/.test(u.trim()) ? u.trim() : undefined)
 
 export function datosContacto(c: Configuracion | null | undefined): DatosContacto {
   const telefono = valido(c?.telefono) ?? RESPALDO.telefono
@@ -40,5 +47,10 @@ export function datosContacto(c: Configuracion | null | undefined): DatosContact
     whatsappServicio,
     whatsappServicioHref: `https://wa.me/52${whatsappServicio}`,
     direccion: c?.direccion?.trim() || RESPALDO.direccion,
+    redes: {
+      facebook: urlValida(c?.facebookUrl) ?? RESPALDO.facebookUrl,
+      instagram: urlValida(c?.instagramUrl) ?? RESPALDO.instagramUrl,
+      tiktok: urlValida(c?.tiktokUrl) ?? RESPALDO.tiktokUrl,
+    },
   }
 }
