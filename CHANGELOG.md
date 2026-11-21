@@ -5,6 +5,13 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-11-21 — Raúl (Claude Sonnet 5.5) (139)
+
+### Documentado — estado al cierre del 21 de noviembre de 2026
+
+- **Solo documentación** (`PROYECTO.md`): bloque nuevo "ESTADO AL CIERRE DEL 21 DE NOVIEMBRE DE 2026" al inicio de la sección "Pendiente", con dónde está todo (`main` en `f504f9d`, Sanity al día, sin trabajo a medias), qué se hizo en las entradas 137 y 138, los pendientes en orden de prioridad, las reglas vigentes de redacción, diseño, contenido y datos, los archivos clave y las trampas de herramientas (subida con `gh`, escritura en Sanity con guion temporal, navegador integrado). También se marcó como subido lo que decían las notas como "solo local" y se actualizaron `CLAUDE.md` (carpeta `Secciones/AvisoClientes/`) y su espejo en Obsidian.
+- **Sin cambios de código ni de contenido en Sanity.**
+
 ## 2026-11-21 — Raúl (Claude Sonnet 5.5) (138)
 
 ### Añadido — sección "Aviso a clientes" (`/aviso-clientes`) contra el fraude por suplantación de la agencia
