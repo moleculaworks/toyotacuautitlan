@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { metadataPagina } from '@/lib/seo'
+import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getPaginaComonuevos } from '@/lib/sanity/queries'
@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ruta: '/seminuevos/comonuevos',
     descripcion: p?.seoDescripcion ||
       'Seminuevos Comonuevos en Toyota Cuautitlán.',
-    imagenUrl: p?.seoImagen?.asset?.url,
+    imagenUrl: imagenParaCompartir(p),
     noIndex: p?.noIndex,
   })
 }

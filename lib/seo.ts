@@ -18,6 +18,20 @@ type EntradaSeo = {
 // lo que mejor leen WhatsApp y Facebook.
 const paraCompartir = (url: string) => `${url}?w=1200&h=630&fit=crop&fm=jpg&q=80`
 
+// Imagen para compartir de una página (21 nov 2026), en este orden: (1) la propia, si alguien subió una en el campo
+// "Imagen para compartir"; (2) el hero de MÓVIL de la página (4:3), que paraCompartir() recorta a 1200 × 630; (3) el
+// hero de escritorio; (4) ninguna: la página hereda la imagen general del sitio (la de la fachada). Así, al cambiar el
+// hero en el Studio, la imagen para compartir cambia sola (y como la dirección de la imagen es otra, WhatsApp y
+// Facebook la descargan de nuevo). Los heros no llevan texto, por eso se pueden recortar sin riesgo.
+type PaginaConImagenes = {
+  seoImagen?: { asset?: { url?: string } } | null
+  heroMobile?: { asset?: { url?: string } } | null
+  heroDesktop?: { asset?: { url?: string } } | null
+} | null | undefined
+
+export const imagenParaCompartir = (p: PaginaConImagenes) =>
+  p?.seoImagen?.asset?.url || p?.heroMobile?.asset?.url || p?.heroDesktop?.asset?.url || undefined
+
 export function metadataPagina({ titulo, descripcion, ruta, imagenUrl, noIndex }: EntradaSeo): Metadata {
   return {
     title: titulo,

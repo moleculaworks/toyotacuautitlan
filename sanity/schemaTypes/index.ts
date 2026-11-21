@@ -10,6 +10,7 @@ import { paginaSegurosType } from './paginaSegurosType'
 import { paginaComonuevosType } from './paginaComonuevosType'
 import { paginaContactoType } from './paginaContactoType'
 import { paginaModelosType, paginaPromocionesType } from './paginasCortasType'
+import { paginaAvisoClientesType } from './paginaAvisoClientesType'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -26,5 +27,6 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     paginaContactoType,
     paginaModelosType,
     paginaPromocionesType,
+    paginaAvisoClientesType,
   ],
 }

@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 import type { Metadata } from 'next'
-import { metadataPagina } from '@/lib/seo'
+import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { getPaginaPreciosServicio } from '@/lib/sanity/queries'
 import SectionHero from '@/components/ui/SectionHero'
@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ruta: '/postventa/precios',
     descripcion: p?.seoDescripcion ||
       'Precios del servicio de mantenimiento y de frenos para tu Toyota en Toyota Cuautitlán.',
-    imagenUrl: p?.seoImagen?.asset?.url,
+    imagenUrl: imagenParaCompartir(p),
     noIndex: p?.noIndex,
   })
 }

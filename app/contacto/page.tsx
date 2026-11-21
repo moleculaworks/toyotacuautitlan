@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
-import { metadataPagina } from '@/lib/seo'
+import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { getConfiguracion, getPaginaContacto } from '@/lib/sanity/queries'
 import { datosContacto, formatoTelefono } from '@/lib/contacto'
+import Link from 'next/link'
 import SectionHero from '@/components/ui/SectionHero'
 import Button from '@/components/ui/Button'
 import BotonContacto from '@/components/ui/BotonContacto'
@@ -24,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ruta: '/contacto',
     descripcion: p?.seoDescripcion ||
       'Contáctanos en Toyota Cuautitlán. Dirección, teléfonos y horarios de cada departamento.',
-    imagenUrl: p?.seoImagen?.asset?.url,
+    imagenUrl: imagenParaCompartir(p),
     noIndex: p?.noIndex,
   })
 }
@@ -87,6 +88,14 @@ export default async function ContactoPage() {
           <p className="text-[clamp(16px,1.2vw,18px)] text-[#1a1a1a] leading-[1.7]">
             {p.introDestacado && <strong className="font-semibold">{p.introDestacado} </strong>}
             {p.intro}
+          </p>
+          {/* Enlace a la campaña contra el fraude por suplantación (21 nov 2026). */}
+          <p className="mt-3 text-[clamp(16px,1.2vw,18px)] text-[#1a1a1a] leading-[1.7]">
+            ¿Te contactaron en nombre de la agencia?{' '}
+            <Link href="/aviso-clientes" className="font-semibold text-toyota-red hover:underline">
+              Conoce nuestros canales oficiales
+            </Link>
+            .
           </p>
         </div>
       </section>

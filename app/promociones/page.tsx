@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { metadataPagina } from '@/lib/seo'
+import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
 import { getConfiguracion, getModelos, getPaginaPromociones, getPromociones } from '@/lib/sanity/queries'
 import { textosLegales, textosPromociones } from '@/lib/textos'
 import PromocionesBloque, { type PromocionVista } from '@/components/promociones/PromocionesBloque'
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ruta: '/promociones',
     descripcion: p?.seoDescripcion ||
       'Aprovecha la promoción vigente en Toyota Cuautitlán. Déjanos tus datos y un asesor te contacta con los detalles y tu cotización.',
-    imagenUrl: p?.seoImagen?.asset?.url,
+    imagenUrl: imagenParaCompartir(p),
     noIndex: p?.noIndex,
   })
 }

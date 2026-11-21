@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { metadataPagina } from '@/lib/seo'
+import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { getPaginaRefacciones } from '@/lib/sanity/queries'
 import SectionHero from '@/components/ui/SectionHero'
@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ruta: '/postventa/refacciones',
     descripcion: p?.seoDescripcion ||
       'Consulta y cotiza refacciones originales Toyota en Toyota Cuautitlán.',
-    imagenUrl: p?.seoImagen?.asset?.url,
+    imagenUrl: imagenParaCompartir(p),
     noIndex: p?.noIndex,
   })
 }

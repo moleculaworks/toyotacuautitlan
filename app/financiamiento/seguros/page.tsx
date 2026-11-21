@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { metadataPagina } from '@/lib/seo'
+import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { getPaginaSeguros } from '@/lib/sanity/queries'
 import SectionHero from '@/components/ui/SectionHero'
@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ruta: '/financiamiento/seguros',
     descripcion: p?.seoDescripcion ||
       'Asegura tu Toyota con quien mejor lo conoce. Cotiza tu seguro en Toyota Cuautitlán.',
-    imagenUrl: p?.seoImagen?.asset?.url,
+    imagenUrl: imagenParaCompartir(p),
     noIndex: p?.noIndex,
   })
 }

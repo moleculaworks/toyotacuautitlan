@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { metadataPagina } from '@/lib/seo'
+import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
 import { getModelos, getPaginaModelos } from '@/lib/sanity/queries'
 import ModeloCard from '@/components/ui/ModeloCard'
 import { CATEGORIAS } from '@/lib/categorias'
@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ruta: '/modelos',
     descripcion: p?.seoDescripcion ||
       'Explora toda la línea Toyota: sedanes, SUVs, minivans, pick-ups, híbridos y deportivos GR. Compara modelos y cotiza en Toyota Cuautitlán.',
-    imagenUrl: p?.seoImagen?.asset?.url,
+    imagenUrl: imagenParaCompartir(p),
     noIndex: p?.noIndex,
   })
 }

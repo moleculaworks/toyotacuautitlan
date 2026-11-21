@@ -184,6 +184,21 @@ export async function getPaginaPromociones(): Promise<(PaginaSeo & Record<string
   }`)
 }
 
+export async function getPaginaAvisoClientes() {
+  return client.fetch(groq`
+    *[_type == "paginaAvisoClientes" && _id == "paginaAvisoClientes"][0] {
+      heroTitulo, heroSubtitulo, heroAlt, introDestacado, intro,
+      heroDesktop { asset->{ url } },
+      heroMobile { asset->{ url } },
+      consejosTitulo,
+      consejos[] { _key, titulo, texto, icono },
+      canalesTitulo, canalesTexto,
+      pagoTitulo, pagoAviso, pagoRazonSocial, pagoBanco, pagoRfc, pagoCuenta, pagoClabe, pagoVerificadoEl, pagoNota,
+      seoDescripcion, noIndex, seoImagen { asset->{ url } }
+    }
+  `)
+}
+
 export async function getPaginaRefacciones() {
   return client.fetch(groq`
     *[_type == "paginaRefacciones" && _id == "paginaRefacciones"][0] {

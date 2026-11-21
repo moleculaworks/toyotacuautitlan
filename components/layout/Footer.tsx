@@ -183,9 +183,15 @@ export default function Footer({
 
         <div className="mt-10 max-desktop:mt-6 pt-6 border-t border-white/15 flex max-desktop:flex-col items-center justify-between gap-3 text-xs text-gray-400">
           <p>© {new Date().getFullYear()} Toyota Cuautitlán. Todos los derechos reservados.</p>
-          <a href={aviso.url || "#"} className="inline-block first-letter:uppercase hover:text-white transition-colors">
-            {aviso.texto}
-          </a>
+          <div className="flex max-desktop:flex-col items-center gap-x-6 gap-y-1">
+            {/* Campaña contra el fraude por suplantación de la agencia (21 nov 2026): enlace visible en todo el sitio. */}
+            <Link href="/aviso-clientes" className="inline-block py-1 hover:text-white transition-colors">
+              Aviso a clientes
+            </Link>
+            <a href={aviso.url || "#"} className="inline-block py-1 first-letter:uppercase hover:text-white transition-colors">
+              {aviso.texto}
+            </a>
+          </div>
         </div>
       </div>
     </footer>

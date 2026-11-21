@@ -13,6 +13,10 @@ export const structure: StructureResolver = (S) =>
         .id('paginaModelos')
         .child(S.document().schemaType('paginaModelos').documentId('paginaModelos')),
       S.listItem()
+        .title('Página: Aviso a clientes')
+        .id('paginaAvisoClientes')
+        .child(S.document().schemaType('paginaAvisoClientes').documentId('paginaAvisoClientes')),
+      S.listItem()
         .title('Página: Promociones')
         .id('paginaPromociones')
         .child(S.document().schemaType('paginaPromociones').documentId('paginaPromociones')),

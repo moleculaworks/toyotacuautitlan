@@ -5,6 +5,26 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-11-21 — Raúl (Claude Sonnet 5.5) (138)
+
+### Añadido — sección "Aviso a clientes" (`/aviso-clientes`) contra el fraude por suplantación de la agencia
+
+- **Página nueva** (`app/aviso-clientes/page.tsx`), que reemplaza a "Aviso Clientes" del sitio anterior y **conserva su dirección** para no romper enlaces ni códigos QR de la campaña. Estructura (la misma de las demás secciones): portada con la asesora en la recepción de la agencia (escritorio 1920 × 680 y móvil 1600 × 1200, con texto alternativo), introducción con frase en negrita ("Estamos contigo cuidando tu seguridad."), **franja oscura con tres consejos** (pagar solo a la cuenta oficial, verificar con la agencia, preguntar ante la duda; tres columnas como en el sitio anterior), **canales oficiales** (tarjetas con el botón de contacto de siempre: WhatsApp de Ventas y de Servicio y teléfono de Recepción; redes sociales y sitio web oficial `toyotacuautitlan.com.mx`, confirmado por Raúl) y **datos de pago** (razón social, banco, RFC, cuenta y CLABE de 18 dígitos juntos, en una tarjeta de dos columnas junto al aviso "No deposites a cuentas enviadas por llamadas o mensajes no verificados").
+- **Decisiones de Raúl tras verla en pantalla:** la franja oscura es la de los consejos y no la de pago; los datos de pago en dos columnas y no en una larga; **sin botón "Copiar"** (un clic sobre el dato lo selecciona completo); **sin franja roja final de reportes**, porque recepción no tiene un proceso definido para recibirlos, y por lo mismo **ningún texto pide "reportar"**; íconos: se quedan los actuales de la familia.
+- **Textos y datos en Sanity** ("Página: Aviso a clientes", documento nuevo `paginaAvisoClientes`, `sanity/schemaTypes/paginaAvisoClientesType.ts`): cada campo vacío usa el texto de siempre (`lib/aviso-clientes.ts`). Los números de contacto y las redes salen de "Configuración del sitio", así que no pueden diferir del pie ni de Contacto. **Los datos bancarios viven solo en Sanity** (nunca en el código; se cargaron con autorización de Raúl, copiados del sitio anterior tras validar el dígito de control de la CLABE, que la cuenta coincide con ella y el formato del RFC). Sin datos de Sanity, la página dice que se publicarán; en `next dev` se ven datos de muestra (ceros), que nunca salen en producción. Falta, cuando alguien los confirme, la fecha de verificación ("Datos verificados al…").
+- **Entradas a la página:** enlace "Aviso a clientes" en la barra legal del pie (junto al aviso de privacidad) y una línea en la introducción de Contacto.
+
+### Cambiado — la imagen para compartir de cada sección se arma sola desde su portada
+
+- Hasta hoy ninguna página tenía imagen para compartir propia: todas usaban la fachada (los modelos, la foto de su tarjeta). Ahora, si una página no tiene una propia en "Imagen para compartir", el sitio usa su **hero de móvil recortado a 1200 × 630** (`imagenParaCompartir` en `lib/seo.ts`; orden: propia, hero de móvil, hero de escritorio, la general). Al cambiar la portada en el Studio, la imagen para compartir cambia sola y, como su dirección cambia, WhatsApp y Facebook la descargan de nuevo. Aplica a las 7 secciones con portada; Modelos y Promociones (sin portada) siguen con la general. Comprobado en las 7: JPEG de 1200 × 630 y entre 62 y 126 KB.
+- Los heros de **Comonuevos y Contacto** estaban solo como archivos del sitio (`public/images/`, que seguirán de respaldo); se subieron a Sanity el 21 de noviembre para que ellas también funcionen. En Contacto, el texto alternativo de la portada pasó a "Fachada de la agencia Toyota Cuautitlán".
+- Aviso para quien genere heros: el recorte quita cerca de un tercio del alto del 4:3, así que conviene dejar aire sobre las cabezas y no poner texto en la imagen. Si un recorte sale mal, se sube una imagen propia.
+
+### Notas
+
+- Compilación completa (49 páginas) sin errores; la página compilada de Aviso a clientes lleva los datos reales, el hero y el recorte de Sanity, y ningún dato de muestra.
+- **Pendientes que quedan:** fecha de verificación de los datos de pago; dirección del aviso de privacidad (sigue en `#`); descripciones editables para Inicio, Cotización, Cita de servicio, Acciones de servicio y Catálogo de seminuevos (provisionales); sitemap dinámico (debe omitir las páginas con noindex); el texto alternativo fijo de la imagen de rendimiento de los modelos ("vista trasera ¾").
+
 ## 2026-11-21 — Raúl (Claude Sonnet 5.5) (137)
 
 ### Cambiado — revisión de textos, SEO editable, pie de página y scroll

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { metadataPagina } from '@/lib/seo'
+import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import SectionHero from '@/components/ui/SectionHero'
 import HighlightIcon, { TAMANO_ICONO_BENEFICIOS } from '@/components/ui/HighlightIcon'
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ruta: '/financiamiento/planes-y-arrendamientos',
     descripcion: p?.seoDescripcion ||
       'Planes de financiamiento y arrendamiento Toyota en Toyota Cuautitlán.',
-    imagenUrl: p?.seoImagen?.asset?.url,
+    imagenUrl: imagenParaCompartir(p),
     noIndex: p?.noIndex,
   })
 }
