@@ -10,6 +10,8 @@ import { datosContacto } from "@/lib/contacto";
 import { textosLegales } from "@/lib/textos";
 import { buildAutoDealerJsonLd } from "@/lib/structured-data";
 import JsonLd from "@/components/JsonLd";
+import BarraAviso from "@/components/layout/BarraAviso";
+import { barraAviso } from "@/lib/aviso-clientes";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -69,6 +71,7 @@ export default async function RootLayout({
   const configuracion = await getConfiguracion();
   const contacto = datosContacto(configuracion);
   const legales = textosLegales(configuracion);
+  const barra = barraAviso(configuracion);
 
   return (
     // data-scroll-behavior="smooth": globals.css activa el scroll suave (para los enlaces a secciones, #...). Con esta
@@ -77,8 +80,13 @@ export default async function RootLayout({
     <html lang="es-MX" data-scroll-behavior="smooth" className={`${geist.variable} h-full antialiased`}>
       <body className={`${toyotaType.className} min-h-full flex flex-col bg-background text-foreground`}>
         <JsonLd data={buildAutoDealerJsonLd(contacto)} />
+        {/* Barra de aviso (22 nov 2026): arriba de todo, en el flujo normal. El menú es "sticky" (no fixed), así que
+            queda debajo de la barra al cargar y se pega al borde superior al bajar; la barra se va con el scroll. */}
+        {barra.activa && (
+          <BarraAviso destacado={barra.barraAvisoDestacado} texto={barra.barraAvisoTexto} url={barra.barraAvisoUrl} />
+        )}
         <Navbar modelos={modelos} contacto={contacto} />
-        <main className="flex-1 pt-16 xl:pt-20">{children}</main>
+        <main className="flex-1">{children}</main>
         <Footer contacto={contacto} aviso={{ texto: legales.privacidadEnlace, url: legales.privacidadUrl }} />
       </body>
     </html>

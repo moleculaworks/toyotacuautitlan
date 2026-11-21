@@ -32,6 +32,19 @@ export const CONSEJOS: Consejo[] = [
   { _key: 'preguntar', titulo: 'Ante cualquier duda, pregúntanos', texto: 'Estamos para ayudarte.', icono: 'atencion' },
 ]
 
+// Barra de aviso (22 nov 2026): franja negra y delgada bajo el menú, en todo el sitio, toda clicable hacia /aviso-clientes. No es fija:
+// se va con el scroll. Se edita en Sanity ("Configuración del sitio" > "Barra de aviso"); estos son el respaldo.
+// Si el interruptor nunca se ha tocado, la barra se muestra (solo un "apagado" explícito la quita).
+export const TEXTOS_BARRA_AVISO = {
+  barraAvisoDestacado: 'Aviso importante',
+  barraAvisoTexto: 'Nuestros canales oficiales',
+  barraAvisoUrl: '/aviso-clientes',
+}
+
+export function barraAviso(c: Record<string, unknown> | null | undefined) {
+  return { activa: c?.barraAvisoActiva !== false, ...conRespaldo(TEXTOS_BARRA_AVISO, c) }
+}
+
 export const textosAviso = (p: Record<string, unknown> | null | undefined) => conRespaldo(TEXTOS_AVISO, p)
 
 

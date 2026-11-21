@@ -16,6 +16,7 @@ export const configuracionType = defineType({
     { name: 'contacto', title: 'Contacto', default: true },
     { name: 'legales', title: 'Textos legales' },
     { name: 'cierresModelo', title: 'Página de modelo' },
+    { name: 'barraAviso', title: 'Barra de aviso' },
   ],
   fields: [
     defineField({
@@ -124,6 +125,38 @@ export const configuracionType = defineType({
       description: 'Dirección de la página o del PDF del aviso. Mientras no exista, déjala vacía (el enlace queda sin destino).',
       type: 'string',
       group: 'legales',
+    }),
+
+    // ---- Barra de aviso (bajo el menú, en todo el sitio) ----
+    defineField({
+      name: 'barraAvisoActiva',
+      title: 'Mostrar la barra de aviso',
+      description:
+        'Franja negra y delgada bajo el menú, en todas las páginas (no es fija: se va al bajar). Toda la barra es un enlace. Apágala cuando termine la campaña. No aparece en la propia página Aviso a clientes.',
+      type: 'boolean',
+      initialValue: true,
+      group: 'barraAviso',
+    }),
+    defineField({
+      name: 'barraAvisoDestacado',
+      title: 'Primeras palabras, en negrita',
+      description: 'Sin punto final: el sitio pone un punto medio (·) entre las dos partes. Ejemplo: Aviso importante',
+      type: 'string',
+      group: 'barraAviso',
+    }),
+    defineField({
+      name: 'barraAvisoTexto',
+      title: 'Texto de la barra',
+      description: 'Mantenlo corto, para que quepa en un renglón en el celular. Ejemplo: Nuestros canales oficiales',
+      type: 'string',
+      group: 'barraAviso',
+    }),
+    defineField({
+      name: 'barraAvisoUrl',
+      title: 'Destino del enlace',
+      description: 'Ejemplo: /aviso-clientes. Si lo dejas vacío se usa esa misma página.',
+      type: 'string',
+      group: 'barraAviso',
     }),
 
     // ---- Página de modelo (los 24) ----

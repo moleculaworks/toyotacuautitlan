@@ -120,6 +120,7 @@ export async function getConfiguracion() {
       facebookUrl, instagramUrl, tiktokUrl,
       legalPreciosModelo, legalRendimiento, legalPromociones,
       privacidadAntes, privacidadEnlace, privacidadUrl,
+      barraAvisoActiva, barraAvisoDestacado, barraAvisoTexto, barraAvisoUrl,
       modeloCtaIntermedioTitulo, modeloCtaIntermedioApoyo, modeloCtaFinalTitulo, modeloCtaFinalApoyo,
       modeloBotonCotizar, modeloVersionesTitulo, modeloVersionesFicha, modeloSimilaresTitulo
     }

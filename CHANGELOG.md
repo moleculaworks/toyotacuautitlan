@@ -5,6 +5,21 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-11-22 — Raúl (Claude Sonnet 5.5) (140)
+
+### Añadido — barra de aviso arriba de todo el sitio
+
+- **Barra negra y delgada** (`components/layout/BarraAviso.tsx`) arriba del menú, en todas las páginas: ícono de precaución rojo (triángulo con exclamación), **Aviso importante** · Nuestros canales oficiales, flecha roja. **Toda la barra es un enlace** a `/aviso-clientes`. No es fija (se va con el scroll). Se oculta en la propia página del aviso y en el Studio. Un solo renglón de 40 px también en móvil.
+- **Editable en Sanity**: Configuración del sitio, pestaña nueva **"Barra de aviso"**: interruptor "Mostrar la barra de aviso", primeras palabras en negrita, texto y destino. Cada campo vacío usa el texto de siempre (`lib/aviso-clientes.ts`, `TEXTOS_BARRA_AVISO`). **El interruptor se considera encendido mientras nadie lo apague** (solo un "apagado" explícito la quita): la barra sale encendida desde este deploy, por decisión de Raúl.
+- Ícono de precaución con trazos de Feather Icons (MIT), trazo de 2 (el de 1.0 de la familia `HighlightIcon` se perdía a 22 px sobre negro). Fondo `bg-toyota-dark` (#000).
+
+### Cambiado — el menú pasa de `fixed` a `sticky`
+
+- **Por qué:** un menú `fixed` se saca del flujo y queda pegado al borde de la pantalla, así que una barra puesta antes quedaba tapada. Con `sticky` el menú ocupa su lugar debajo de la barra al cargar y se pega al borde al bajar; sin JavaScript que siga el scroll.
+- `components/layout/Navbar.tsx`: la cabecera es `sticky top-0`; el desplegable de Modelos pasó de `fixed ... top-16` a `absolute ... top-full` (anclado a la cabecera); el menú móvil a pantalla completa sigue siendo `fixed` pero su borde superior se mide al abrirlo (`headerRef` + `menuTop`), porque la barra puede o no verse. `app/layout.tsx`: la barra va antes del menú y `<main>` perdió el relleno de 64/80 px que compensaba el menú fijo.
+- **Verificado en local (escritorio 1440 y móvil 375):** posiciones con la barra visible, a medio scroll y con la página bajada; mega menú, desplegables de grupo y menú móvil; cambio de página desde páginas bajadas y desde el pie (aterriza arriba con la barra visible; el título de la categoría queda bajo el menú); saltos a `#secciones` iguales que antes (el margen del ancla no cambió).
+- **Limitación menor conocida:** si el menú móvil se abre mientras la página aún se desplaza por inercia, puede quedar un hueco de pocos píxeles arriba.
+
 ## 2026-11-21 — Raúl (Claude Sonnet 5.5) (139)
 
 ### Documentado — estado al cierre del 21 de noviembre de 2026

@@ -207,6 +207,10 @@ export default function Navbar({ modelos, contacto }: { modelos: Modelo[]; conta
   const [menuOpen, setMenuOpen] = useState(false);
   const [modelosOpen, setModelosOpen] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // El menú es "sticky" (va en el flujo, debajo de la barra de aviso si está visible). El menú móvil a pantalla completa
+  // es fijo y debe empezar justo donde termina la cabecera, así que se mide al abrirlo (la barra puede o no verse).
+  const headerRef = useRef<HTMLElement | null>(null);
+  const [menuTop, setMenuTop] = useState(64);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -217,6 +221,7 @@ export default function Navbar({ modelos, contacto }: { modelos: Modelo[]; conta
   // Menú móvil a pantalla completa: bloquea el scroll de la página y cierra con Escape.
   useEffect(() => {
     if (!menuOpen) return;
+    setMenuTop(headerRef.current?.getBoundingClientRect().bottom ?? 64);
     const overflowPrevio = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
@@ -240,7 +245,8 @@ export default function Navbar({ modelos, contacto }: { modelos: Modelo[]; conta
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-shadow duration-300 bg-white ${
+      ref={headerRef}
+      className={`sticky top-0 z-50 transition-shadow duration-300 bg-white ${
         scrolled ? "shadow-md" : ""
       }`}
     >
@@ -291,7 +297,7 @@ export default function Navbar({ modelos, contacto }: { modelos: Modelo[]; conta
               </Link>
 
               {modelosOpen && (
-                <div className="fixed left-0 right-0 top-16 xl:top-20">
+                <div className="absolute left-0 right-0 top-full">
                   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="bg-white border border-[#EEE] shadow-xl p-8 mt-3">
                       <ModelosMegaMenu modelos={modelos} onNavigate={() => setModelosOpen(false)} />
@@ -352,7 +358,7 @@ export default function Navbar({ modelos, contacto }: { modelos: Modelo[]; conta
 
       {/* Menú móvil a pantalla completa bajo la cabecera */}
       {menuOpen && (
-        <div className="xl:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-white flex flex-col border-t border-gray-100">
+        <div style={{ top: menuTop }} className="xl:hidden fixed inset-x-0 bottom-0 z-40 bg-white flex flex-col border-t border-gray-100">
           <nav className="flex-1 overflow-y-auto overscroll-contain px-4 flex flex-col">
             <ModelosMobileAccordion modelos={modelos} onNavigate={() => setMenuOpen(false)} />
             {ITEMS_MENU.map((item) =>
