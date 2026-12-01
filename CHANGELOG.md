@@ -5,6 +5,25 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-01 — Raúl (Claude Sonnet 5.5) (141)
+
+### Corregido — precios de 9 documentos alineados con toyota.mx (solo Sanity, sin cambio de código)
+
+- **Revisión de precios (1 dic 2026):** comparados los 24 modelos de Sanity (publicado) contra las 26 páginas de toyota.mx. **15 coincidían**; en **9 documentos** toyota.mx había subido precios y se corrigieron (39 valores, publicado directo con un guion de la CLI de Sanity que aborta si hay borradores; verificado después contra Sanity y contra el sitio en producción).
+- **Avanza:** LE MT $376,900 (antes $367,300, desde) y XLE CVT $412,100 (antes $400,200).
+- **Corolla Cross y Corolla Cross HEV** (mismas 4 tarjetas en los dos): LE $554,300 (antes $547,000; "desde" del Cross), XLE $625,200 (antes $617,900), SE HEV $642,600 (antes $631,900; "desde" del HEV), XSE HEV $695,600 (antes $684,900).
+- **4Runner HEV:** Limited $1,267,000 (antes $1,251,700, desde) y TRD Pro $1,410,300 (antes $1,395,300).
+- **Sequoia HEV:** Limited 2WD $1,821,200 (antes $1,735,000, desde) y Platinum 4WD $1,960,000 (antes $1,901,100).
+- **Tacoma y Tacoma HEV** (mismas 7 tarjetas): SR 4x2 $790,700 (antes $779,500; "desde" de Tacoma), SR 4x4 $860,700, TRD Sport 4x2 $928,200, TRD Sport 4x4 $998,200, TRD Off Road $1,140,300, TRD Sport Premium HEV $1,184,600 (antes $1,167,500; "desde" de Tacoma HEV), TRD PRO HEV $1,392,200.
+- **Tundra HEV:** Platinum HEV $1,715,900 (antes $1,660,500) y TRD PRO HEV $1,750,900 (antes $1,695,400); Limited y TRD Off Road sin cambio.
+- **GR Yaris:** Aero Performance Package $906,200 (antes $898,200).
+- El orden por precio del menú, el catálogo y "Modelos similares" no cambia.
+
+### Decisión — los precios viven solo en Sanity
+
+- Por decisión de Raúl se **quitaron los precios de los 24 `JSON Modelos/*.json`** (`precioDesde`, `versiones[].precio` y la nota `_nota_precios_actualizados`) y la **columna de precio de `catalogo-de-modelos.md` en Obsidian** (carpetas fuera de git). El README de `JSON Modelos/` lo explica; un modelo nuevo puede llevar precio mientras se revisa y se borra al cargarlo. Quedan montos sueltos dentro de frases de notas históricas, a propósito.
+- **A partir de ahora una corrección de precios toca solo Sanity y este CHANGELOG.** Toyota sube precios sin avisar: repetir la revisión de vez en cuando (método en la memoria `reference_revision_de_precios_toyota_mx`).
+
 ## 2026-11-22 — Raúl (Claude Sonnet 5.5) (140)
 
 ### Añadido — barra de aviso arriba de todo el sitio
