@@ -44,7 +44,9 @@
 
 ## 🔲 Pendiente
 
-### ESTADO AL CIERRE DEL 21 DE NOVIEMBRE DE 2026 (léelo primero; CHANGELOG 137 a 140)
+### ESTADO AL CIERRE DEL 21 DE NOVIEMBRE DE 2026 (léelo primero; CHANGELOG 137 a 141)
+
+**Actualización del 1 de diciembre de 2026 (CHANGELOG 140 y 141, `main` = `97b1e2b`, sincronizado con GitHub, sin ramas extra).** (1) **Barra de aviso global** subida y **encendida** en producción (negra, "Aviso importante · Nuestros canales oficiales", toda clicable a `/aviso-clientes`; se apaga con el interruptor de Configuración del sitio, pestaña "Barra de aviso"); para que cupiera, **el menú pasó de `fixed` a `sticky`** (no volver a `fixed`). (2) **Revisión de precios contra toyota.mx (1 dic):** 15 de 24 coincidían y se corrigieron **9 documentos** en Sanity (Avanza, Corolla Cross y HEV, 4Runner HEV, Sequoia HEV, Tacoma y HEV, Tundra HEV, GR Yaris; 39 valores), verificados en Sanity y en producción. (3) **Decisión de Raúl: los precios viven SOLO en Sanity;** se quitaron de los 24 `JSON Modelos/*.json` y de la tabla de `catalogo-de-modelos.md` en Obsidian; una corrección de precios toca solo Sanity y el CHANGELOG. **Repetir la revisión de precios cada cierto tiempo** (Toyota sube sin avisar; método en la memoria `reference_revision_de_precios_toyota_mx`). Los pendientes de abajo no cambian.
 
 **Dónde está todo.** `main` = último commit de código `f504f9d` (CHANGELOG 138), sincronizado con GitHub, solo la rama `main`, despliegue de Vercel en READY. Lo único sin seguimiento de git son las carpetas de pruebas locales `app/preview-borrador/` y `app/preview-iconos/` (nunca van a git). Sanity tiene publicado todo lo trabajado: Aviso a clientes (con sus datos de pago y sus heros), heros de Comonuevos y Contacto, Configuración con los textos legales y de página de modelo, los documentos de Modelos y Promociones, y los párrafos nuevos de Precios de servicio y Planes. **No hay trabajo a medias ni cambios locales sin subir.**
 
