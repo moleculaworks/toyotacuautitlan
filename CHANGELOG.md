@@ -18,6 +18,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 - **Textos editables en Sanity:** documentos nuevos "Página: Cotización" y "Página: Prueba de manejo" (título, frase de entrada, descripción para Google, imagen para compartir y noindex), con respaldo en `lib/textos.ts`.
 - Se quitaron de la página anterior los emojis, un horario inventado y la promesa de "menos de 24 horas".
 - **Pendiente:** el formulario **todavía no envía datos** (falta definir correo, CRM o ambos), la página de confirmación con folio (`/cotizacion/gracias`, `/prueba-de-manejo/gracias`), el aviso de privacidad y confirmar con la agencia si hay auto de prueba de todos los modelos. La ruta `/api/cotizacion` (de la muestra anterior) ya no se usa y escribe los datos en los registros del servidor: corregirla o quitarla al conectar el envío.
+- **Subido y cargado en Sanity el 2 de diciembre de 2026** con el visto bueno de Raúl y **verificado en producción**: las 89 tarjetas "Cotízalo" preseleccionan modelo y versión, "Manéjalo" lleva a Prueba de manejo en los 24 modelos y las dos páginas no tienen teléfono ni WhatsApp dentro.
 
 ## 2026-12-02 — Raúl (Claude Sonnet 5.5) (144)
 
