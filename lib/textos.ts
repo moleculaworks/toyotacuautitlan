@@ -74,6 +74,9 @@ export const TEXTOS_PRUEBA = {
   titulo: 'Prueba de manejo',
   introDestacado: 'Siente tu próximo Toyota al volante.',
   intro: 'Elige el modelo que quieres manejar, déjanos tus datos y un asesor te contactará para acordar tu prueba.',
+  // Se muestra en Prueba de manejo y en Cotización (al marcar la casilla). Los autos de prueba cambian cada mes.
+  avisoAuto:
+    'El auto de prueba está sujeto a disponibilidad. Tu asesor te confirmará el modelo y la hora, o te propondrá una opción similar.',
 }
 
 type Fuente = Record<string, unknown> | null | undefined

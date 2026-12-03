@@ -2,11 +2,11 @@ import { defineField, defineType } from 'sanity'
 import { noIndexField, seoImagenField } from './camposSeo'
 
 // Páginas /cotizacion y /prueba-de-manejo (2 dic 2026): son un solo formulario con dos puertas. Aquí solo se editan el
-// título y la frase de entrada de cada una, más lo de Google y compartir. Cada campo vacío usa el texto de siempre
+// título y la frase de entrada de cada una (y, en Prueba de manejo, el aviso del auto de prueba), más lo de Google y compartir. Cada campo vacío usa el texto de siempre
 // (lib/textos.ts). Las etiquetas del formulario viven en el código. Documentos únicos (sin lista, ver structure.ts).
 // Sin guion largo (—) en ningún texto.
 
-const paginaFormulario = (name: string, title: string, ejemploTitulo: string) =>
+const paginaFormulario = (name: string, title: string, ejemploTitulo: string, extra: ReturnType<typeof defineField>[] = []) =>
   defineType({
     name,
     title,
@@ -19,6 +19,7 @@ const paginaFormulario = (name: string, title: string, ejemploTitulo: string) =>
       defineField({ name: 'titulo', title: 'Título de la página', description: `Ejemplo: ${ejemploTitulo}`, type: 'string', group: 'textos' }),
       defineField({ name: 'introDestacado', title: 'Frase de entrada: inicio en negrita', type: 'string', group: 'textos' }),
       defineField({ name: 'intro', title: 'Frase de entrada: texto que sigue', type: 'text', rows: 3, group: 'textos' }),
+      ...extra,
       defineField({
         name: 'seoDescripcion',
         title: 'Descripción para Google y para compartir (máx. 160 caracteres)',
@@ -35,4 +36,14 @@ const paginaFormulario = (name: string, title: string, ejemploTitulo: string) =>
   })
 
 export const paginaCotizacionType = paginaFormulario('paginaCotizacion', 'Página: Cotización', 'Cotización')
-export const paginaPruebaManejoType = paginaFormulario('paginaPruebaManejo', 'Página: Prueba de manejo', 'Prueba de manejo')
+export const paginaPruebaManejoType = paginaFormulario('paginaPruebaManejo', 'Página: Prueba de manejo', 'Prueba de manejo', [
+  defineField({
+    name: 'avisoAuto',
+    title: 'Aviso sobre el auto de prueba',
+    description:
+      'Se muestra bajo la lista de modelos en Prueba de manejo y, en Cotización, al marcar la casilla de prueba. Vacío = el texto de siempre.',
+    type: 'text',
+    rows: 3,
+    group: 'textos',
+  }),
+])

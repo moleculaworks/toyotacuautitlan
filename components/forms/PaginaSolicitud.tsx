@@ -1,6 +1,6 @@
 import SolicitudBloque, { type ModeloCotizacion } from '@/components/forms/SolicitudBloque'
-import { getConfiguracion, getModelosCotizacion } from '@/lib/sanity/queries'
-import { textosLegales } from '@/lib/textos'
+import { getConfiguracion, getModelosCotizacion, getPaginaFormulario } from '@/lib/sanity/queries'
+import { textosLegales, textosPrueba } from '@/lib/textos'
 
 // Página compartida por /cotizacion y /prueba-de-manejo (2 dic 2026): encabezado centrado y sin
 // portada para que el formulario se vea de inmediato. El formulario es el único contacto de la página (sin teléfono ni
@@ -19,7 +19,12 @@ export default async function PaginaSolicitud({
   textos: { titulo: string; introDestacado: string; intro: string }
   params: Parametros
 }) {
-  const [modelosSanity, configuracion] = await Promise.all([getModelosCotizacion(), getConfiguracion()])
+  // El aviso del auto de prueba vive en "Página: Prueba de manejo" y lo usan las dos puertas.
+  const [modelosSanity, configuracion, paginaPrueba] = await Promise.all([
+    getModelosCotizacion(),
+    getConfiguracion(),
+    getPaginaFormulario('paginaPruebaManejo'),
+  ])
   const modelos = (modelosSanity as ModeloCotizacion[]).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
   const legales = textosLegales(configuracion)
 
@@ -48,6 +53,7 @@ export default async function PaginaSolicitud({
             versionInicial={uno(params.version)}
             origen={(uno(params.origen) ?? 'directo').slice(0, 80)}
             legalPrecios={legales.legalPreciosModelo}
+            avisoAuto={textosPrueba(paginaPrueba).avisoAuto}
             privacidad={{ antes: legales.privacidadAntes, enlace: legales.privacidadEnlace, url: legales.privacidadUrl }}
           />
         </div>

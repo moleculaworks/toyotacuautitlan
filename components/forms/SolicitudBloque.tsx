@@ -76,6 +76,7 @@ type Props = {
   versionInicial?: string // slug
   origen: string
   legalPrecios: string
+  avisoAuto: string // los autos de prueba cambian cada mes: no se promete el modelo elegido
   privacidad: { antes: string; enlace: string; url: string }
 }
 
@@ -86,6 +87,7 @@ export default function SolicitudBloque({
   versionInicial,
   origen,
   legalPrecios,
+  avisoAuto,
   privacidad,
 }: Props) {
   const [enviado, setEnviado] = useState(false)
@@ -217,6 +219,7 @@ export default function SolicitudBloque({
               </Campo>
             )}
           </div>
+        {!esCotizacion && <p className="mt-3 text-sm text-[#555] leading-[1.5]">{avisoAuto}</p>}
       </fieldset>
 
         <fieldset className="border-t border-[#E8E8E8] pt-8">
@@ -290,7 +293,7 @@ export default function SolicitudBloque({
                   </select>
                 </Campo>
               </div>
-              <p className="mt-3 text-sm text-[#555] leading-[1.5]">Tu asesor confirmará contigo el auto de prueba y la hora.</p>
+              {esCotizacion && <p className="mt-3 text-sm text-[#555] leading-[1.5]">{avisoAuto}</p>}
             </div>
           )}
         </fieldset>

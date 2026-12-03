@@ -43,7 +43,5 @@ export const solicitudSchema = (tipo: 'cotizacion' | 'prueba') =>
       }
     })
 
-export const cotizacionSchema = solicitudSchema('cotizacion')
-
 export type SolicitudEntrada = z.input<ReturnType<typeof solicitudSchema>>
 export type SolicitudData = z.output<ReturnType<typeof solicitudSchema>>

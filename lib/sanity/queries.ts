@@ -201,7 +201,7 @@ export async function getPaginaFormulario(
   id: 'paginaCotizacion' | 'paginaPruebaManejo',
 ): Promise<(PaginaSeo & Record<string, unknown>) | null> {
   return client.fetch(
-    groq`*[_id == $id][0] { titulo, introDestacado, intro, seoDescripcion, noIndex, seoImagen { asset->{ url } } }`,
+    groq`*[_id == $id][0] { titulo, introDestacado, intro, avisoAuto, seoDescripcion, noIndex, seoImagen { asset->{ url } } }`,
     { id },
   )
 }

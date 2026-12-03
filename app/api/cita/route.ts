@@ -4,13 +4,10 @@ import { citaSchema } from '@/lib/validations/cita'
 export async function POST(req: Request) {
   try {
     const body = await req.json()
-    const data = citaSchema.parse(body)
+    citaSchema.parse(body)
 
-    // TODO: Enviar a CRM(s) y/o email
-    // await enviarAZeenvia(data)
-    // await enviarEmail(data)
-
-    console.log('[Cita recibida]', data)
+    // Muestra: valida pero todavía no envía ni guarda nada. NO escribir los datos en los registros del servidor
+    // (nombre, teléfono y correo quedarían a la vista en Vercel). Pendiente: destino de los envíos.
 
     return NextResponse.json({ ok: true })
   } catch (error) {

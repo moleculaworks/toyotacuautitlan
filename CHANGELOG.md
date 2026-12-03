@@ -5,6 +5,18 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-02 — Raúl (Claude Sonnet 5.5) (146)
+
+### Añadido — aviso sobre el auto de prueba, editable en Sanity
+
+- Texto: "El auto de prueba está sujeto a disponibilidad. Tu asesor te confirmará el modelo y la hora, o te propondrá una opción similar." En **Prueba de manejo** va bajo la lista de modelos y en **Cotización** al marcar la casilla de prueba. Los autos de prueba cambian cada mes, por eso no se filtra la lista ni se marcan modelos.
+- Campo nuevo `avisoAuto` en "Página: Prueba de manejo" (lo usan las dos páginas), con respaldo en `lib/textos.ts`.
+
+### Corregido — datos personales en los registros del servidor
+
+- Las rutas de las muestras escribían nombre, teléfono y correo en los registros de Vercel al enviar un formulario. **`/api/cotizacion` se eliminó** (el formulario nuevo no la usa) y **`/api/cita` ya no escribe los datos** (solo valida).
+- **Pendiente:** la muestra de Cita de servicio sigue mostrando "¡Cita agendada!" aunque no envía nada; se corrige al rehacer esa página.
+
 ## 2026-12-02 — Raúl (Claude Sonnet 5.5) (145)
 
 ### Cambiado — Cotización y Prueba de manejo: un solo formulario con dos puertas

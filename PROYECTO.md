@@ -30,7 +30,7 @@
 
 ### Formularios
 - [x] Validación con Zod (cotización y cita)
-- [x] API routes /api/cotizacion y /api/cita (listas para conectar CRMs)
+- [x] API route /api/cita (de la muestra de Cita de servicio; valida y no guarda nada). `/api/cotizacion` se eliminó el 2 dic 2026 (CHANGELOG 146): el envío de los formularios se define y construye junto con su destino
 
 ### Equipo
 - [x] Raúl invitado a GitHub (moleculaworks/toyotacuautitlan) — acceso de escritura confirmado.
@@ -65,7 +65,7 @@
 6. **Botones sin destino (`#`):** "Cotizar ahora" de Planes y Arrendamientos, y "Agenda tu cita de servicio" ("Cotízalo" y "Manéjalo" ya llevan a sus formularios desde el 2 dic 2026).
 7. **Promociones:** cargar la primera promoción en Sanity (imagen 1080 × 1080) y poner `USAR_MUESTRA = false` en `app/promociones/page.tsx`; el formulario todavía no envía datos.
 8. **Formularios y CRM, plan de medición, seguridad, Inicio, dominio propio y reemplazo del WordPress:** siguen como en las listas de abajo (bloques A a G); no se avanzó en ellos hoy.
-   - **Formularios (2 dic 2026, CHANGELOG 145):** Cotización y Prueba de manejo construidos (un solo componente, dos direcciones). **Falta:** destino de los envíos (correo, CRM o ambos; hoy NO envían nada), confirmación con folio, aviso de privacidad, confirmar autos de prueba por modelo, quitar o corregir `/api/cotizacion`, y rehacer Cita de servicio sobre la misma base (siguiente).
+   - **Formularios (2 dic 2026, CHANGELOG 145):** Cotización y Prueba de manejo construidos (un solo componente, dos direcciones). **Falta:** destino de los envíos (correo, CRM o ambos; hoy NO envían nada), confirmación con folio, aviso de privacidad, confirmar autos de prueba por modelo, y rehacer Cita de servicio sobre la misma base (siguiente).
 9. **Pendientes menores:** el texto alternativo fijo de la imagen de rendimiento de los modelos ("vista trasera ¾"); el título del hero de Planes roza el auto a 1440 px; decidir si el texto corrido pasa de `#1A1A1A` a `#000`; opcional, `npx sanity schema deploy`.
 
 **Reglas vigentes de esta etapa (no volver a preguntarlas).**
