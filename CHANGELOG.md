@@ -5,6 +5,12 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-03 — Raúl (Claude Sonnet 5.5) (151)
+
+### Corregido — Refacciones: la línea de extensiones ya no se pega al botón
+
+- En `/postventa/refacciones`, "También Ext. 3002 y 3003" quedaba encima del borde del botón de teléfono. Esa línea sube 4 px (`BotonContacto`) y necesita que su contenedor tenga `flex flex-col gap-3`, como en la tarjeta de Contacto. Ahora queda a 8 px en escritorio y celular.
+
 ## 2026-12-03 — Raúl (Claude Sonnet 5.5) (150)
 
 ### Cambiado — "Horario" se lee como subtítulo en las tarjetas de contacto

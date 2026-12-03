@@ -73,7 +73,8 @@ export default async function RefaccionesPage() {
                 <p className="mt-3 text-[clamp(16px,1.2vw,18px)] text-[#555] leading-[1.7]">{c.texto}</p>
                 {/* El número con su ícono es el botón (BotonContacto, el mismo que usa Contacto). El texto del botón de
                     Sanity se conserva solo para lectores de pantalla. */}
-                <div className="mt-auto pt-6">
+                {/* `gap-3` como en la tarjeta de Contacto: la línea "También Ext." sube 4 px y queda a 8 px del botón. */}
+                <div className="mt-auto pt-6 flex flex-col gap-3">
                   <BotonContacto
                     tipo={c.tipo}
                     numero={c.tipo === 'whatsapp' ? area.whatsapp! : area.telefono}
