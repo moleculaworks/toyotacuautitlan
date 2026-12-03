@@ -20,7 +20,7 @@ export async function getModelos() {
 export async function getModelosCotizacion() {
   return client.fetch(groq`
     *[_type == "modelo"] {
-      nombre, "slug": slug.current, categoria, precioDesde,
+      nombre, "slug": slug.current, categoria, sinPruebaManejo, precioDesde,
       "imagen": imagenTarjeta.asset->url,
       "versiones": versiones[] { nombre, precio, "imagen": imagen.asset->url }
     }
@@ -70,7 +70,7 @@ export async function getModelosSimilares(slugActual: string, limite = 3) {
 export async function getModeloBySlug(slug: string) {
   return client.fetch(groq`
     *[_type == "modelo" && slug.current == $slug][0] {
-      _id, nombre, slug, categoria, anio, precioDesde, descripcion,
+      _id, nombre, slug, categoria, sinPruebaManejo, anio, precioDesde, descripcion,
       descripcionCorta, caracteristicas, heroSubtitulo,
       imagenTarjeta { asset->{ url, metadata { lqip } } },
       versiones[] {

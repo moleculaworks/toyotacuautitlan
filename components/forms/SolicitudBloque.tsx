@@ -6,7 +6,7 @@ import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import Button from '@/components/ui/Button'
 import { aSlug } from '@/lib/slug'
-import { tienePruebaDeManejo } from '@/lib/categorias'
+import { tienePruebaDeManejo } from '@/lib/prueba-manejo'
 import {
   CUANDO_PRUEBA,
   FORMAS_CONTACTO,
@@ -27,6 +27,7 @@ export type ModeloCotizacion = {
   nombre: string
   slug: string
   categoria?: string
+  sinPruebaManejo?: boolean
   precioDesde: number
   imagen?: string
   versiones?: VersionCotizacion[]
@@ -94,7 +95,7 @@ export default function SolicitudBloque({
   const [enviado, setEnviado] = useState(false)
   const esCotizacion = tipo === 'cotizacion'
   // En Prueba de manejo solo se listan los modelos que se pueden probar.
-  const opciones = tipo === 'cotizacion' ? modelos : modelos.filter((m) => tienePruebaDeManejo(m.categoria))
+  const opciones = tipo === 'cotizacion' ? modelos : modelos.filter((m) => tienePruebaDeManejo(m))
   const inicial = opciones.find((m) => m.slug === modeloInicial)
   const versionDeUrl = inicial?.versiones?.find((v) => aSlug(v.nombre) === versionInicial)
 
@@ -121,7 +122,7 @@ export default function SolicitudBloque({
   const quierePrueba = useWatch({ control, name: 'quierePrueba' })
   const modelo = modelos.find((m) => m.slug === slugModelo)
   // La casilla de prueba no aparece si el modelo elegido no tiene auto de prueba.
-  const ofrecePrueba = !modelo || tienePruebaDeManejo(modelo.categoria)
+  const ofrecePrueba = tienePruebaDeManejo(modelo)
   const pideCuando = !esCotizacion || (ofrecePrueba && !!quierePrueba)
   const version = modelo?.versiones?.find((v) => aSlug(v.nombre) === slugVersion)
   // Se prefieren las fotos de versión (recortadas sobre blanco, se funden con la franja gris); la de tarjeta, que trae
@@ -199,7 +200,7 @@ export default function SolicitudBloque({
                   onChange: (e) => {
                     setValue('version', '')
                     const nuevo = modelos.find((m) => m.slug === e.target.value)
-                    if (nuevo && !tienePruebaDeManejo(nuevo.categoria)) setValue('quierePrueba', false)
+                    if (!tienePruebaDeManejo(nuevo)) setValue('quierePrueba', false)
                   },
                 })}
                 {...accesible('c-modelo', errors.modelo)}

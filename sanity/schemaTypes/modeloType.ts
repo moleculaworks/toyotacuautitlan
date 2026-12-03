@@ -43,6 +43,14 @@ export const modeloType = defineType({
       initialValue: false,
     }),
     defineField({
+      name: 'sinPruebaManejo',
+      title: 'Sin prueba de manejo',
+      description:
+        'Actívalo si la agencia no tiene auto de prueba de este modelo. El modelo deja de aparecer en la lista de "Prueba de manejo", sus versiones no muestran "Manéjalo" y en Cotización no se ofrece la casilla de prueba. El resto del sitio no cambia y se sigue cotizando.',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
       name: 'anio',
       title: 'Año modelo de la ficha (solo interno)',
       description:
