@@ -22,6 +22,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 - **Ojo:** Seguros y Refacciones buscan su área por la clave (`_key`) de la tarjeta del directorio (`seguros`, `refacciones`): editarlas, no borrarlas ni recrearlas.
 - **Comonuevos NO se tocó** (Raúl lo trabajará después); su tarjeta ya está en el directorio con la clave `comonuevos`.
 - **Pendiente:** probar las extensiones con el conmutador real desde un iPhone y un Android.
+- **Subido y cargado en Sanity el 2 de diciembre de 2026** con el visto bueno de Raúl (primero el código, después los datos) y **verificado en producción** enlace por enlace (llamadas y WhatsApp de las 6 áreas, Refacciones, Seguros, Aviso a clientes y menú). Comonuevos sigue igual que antes.
 
 ## 2026-12-02 — Raúl (Claude Sonnet 5.5) (142)
 
