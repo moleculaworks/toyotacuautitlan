@@ -1,50 +1,23 @@
 import type { Metadata } from 'next'
-import CotizacionForm from '@/components/forms/CotizacionForm'
+import PaginaSolicitud, { type Parametros } from '@/components/forms/PaginaSolicitud'
+import { getPaginaFormulario } from '@/lib/sanity/queries'
+import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
+import { textosCotizacion } from '@/lib/textos'
 
-export const metadata: Metadata = {
-  title: 'Cotización',
-  description: 'Solicita tu cotización personalizada en Toyota Cuautitlán. Un asesor te contactará en menos de 24 horas.',
+// Direcciones: /cotizacion?modelo=<slug>&version=<slug>&origen=<etiqueta> (la usan "Cotízalo" y los botones del modelo).
+// Textos editables en Sanity ("Página: Cotización"). El formulario aún no envía datos (destino por definir).
+export async function generateMetadata(): Promise<Metadata> {
+  const p = await getPaginaFormulario('paginaCotizacion')
+  return metadataPagina({
+    titulo: 'Cotización',
+    ruta: '/cotizacion',
+    descripcion: p?.seoDescripcion || 'Cotiza tu Toyota en Toyota Cuautitlán. Elige modelo y versión y un asesor te contactará.',
+    imagenUrl: imagenParaCompartir(p),
+    noIndex: p?.noIndex,
+  })
 }
 
-export default async function CotizacionPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ modelo?: string }>
-}) {
-  const { modelo } = await searchParams
-
-  const modeloInicial = modelo
-    ? modelo.charAt(0).toUpperCase() + modelo.slice(1).replace(/-/g, ' ')
-    : undefined
-
-  return (
-    <div className="bg-[#F5F5F5] min-h-screen py-12">
-      <div className="max-w-2xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-semibold text-foreground">Solicita tu cotización</h1>
-          <p className="mt-2 text-gray-500">
-            Un asesor Toyota te contactará en menos de 24 horas con tu precio personalizado.
-          </p>
-        </div>
-
-        <div className="bg-white border border-[#E8E8E8] p-6 sm:p-8">
-          <CotizacionForm modeloInicial={modeloInicial} />
-        </div>
-
-        <div className="mt-6 grid grid-cols-3 gap-4 text-center">
-          {[
-            { icon: '📞', label: 'Teléfono', value: '(55) 5870-6655' },
-            { icon: '📍', label: 'Ubicación', value: 'Autopista México–Qro Km. 37.5' },
-            { icon: '🕐', label: 'Horario', value: 'Lun–Sáb 9:00–19:00' },
-          ].map((item) => (
-            <div key={item.label} className="bg-white border border-[#E8E8E8] p-3">
-              <p className="text-xl">{item.icon}</p>
-              <p className="text-xs text-gray-400 mt-1">{item.label}</p>
-              <p className="text-xs font-semibold text-foreground mt-0.5">{item.value}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
+export default async function CotizacionPage({ searchParams }: { searchParams: Promise<Parametros> }) {
+  const [params, pagina] = await Promise.all([searchParams, getPaginaFormulario('paginaCotizacion')])
+  return <PaginaSolicitud tipo="cotizacion" textos={textosCotizacion(pagina)} params={params} />
 }

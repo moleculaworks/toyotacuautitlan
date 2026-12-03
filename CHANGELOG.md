@@ -5,6 +5,20 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-02 — Raúl (Claude Sonnet 5.5) (145)
+
+### Cambiado — Cotización y Prueba de manejo: un solo formulario con dos puertas
+
+- **`/cotizacion` rediseñada** (antes era una muestra) y **`/prueba-de-manejo` nueva**, con el mismo componente (`components/forms/SolicitudBloque.tsx` y `PaginaSolicitud.tsx`): título y frase de entrada centrados y una sola tarjeta. Arriba, la franja gris con foto, modelo, línea roja corta, versión en negro y semibold, precio y leyenda de precios; debajo Modelo y Versión; luego "Tus datos" y "Enviar". Sin teléfono ni WhatsApp dentro de la página: el formulario es el único contacto.
+- **Campos:** Nombre(s), apellidos paterno y materno, teléfono (10 dígitos), email, forma de contacto (Teléfono, Email, WhatsApp), modelo y versión. Modelos en orden alfabético, versiones y precios de Sanity.
+- **Versión** obligatoria, con la opción **"Aún no lo sé, quiero asesoría"** (muestra el precio "desde" del modelo).
+- **Casilla "También quiero una prueba de manejo"** en Cotización: despliega "¿Cuándo?" (Lo más pronto posible, La próxima semana, En 15 días) y "Horario" (Mañana, Mediodía, Tarde). Prueba de manejo pide esos dos campos y no pide versión ni muestra precio.
+- **"Cotízalo"** lleva a Cotización con modelo y versión preseleccionados y **"Manéjalo"** a Prueba de manejo con el modelo (antes iban a `#`). Los botones "Solicitar Cotización" del modelo ya llevaban al formulario; ahora todos mandan `origen` (de qué botón vino). Identificador de versión en la dirección: `lib/slug.ts`.
+- **Pie de página:** "Prueba de manejo" en la columna Compra.
+- **Textos editables en Sanity:** documentos nuevos "Página: Cotización" y "Página: Prueba de manejo" (título, frase de entrada, descripción para Google, imagen para compartir y noindex), con respaldo en `lib/textos.ts`.
+- Se quitaron de la página anterior los emojis, un horario inventado y la promesa de "menos de 24 horas".
+- **Pendiente:** el formulario **todavía no envía datos** (falta definir correo, CRM o ambos), la página de confirmación con folio (`/cotizacion/gracias`, `/prueba-de-manejo/gracias`), el aviso de privacidad y confirmar con la agencia si hay auto de prueba de todos los modelos. La ruta `/api/cotizacion` (de la muestra anterior) ya no se usa y escribe los datos en los registros del servidor: corregirla o quitarla al conectar el envío.
+
 ## 2026-12-02 — Raúl (Claude Sonnet 5.5) (144)
 
 ### Cambiado — cierre de Comonuevos con contacto y catálogo de seminuevos en Mercado Libre

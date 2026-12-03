@@ -16,6 +16,17 @@ export async function getModelos() {
   `)
 }
 
+// Formulario de cotización: modelos con sus versiones y precios (orden alfabético en la página).
+export async function getModelosCotizacion() {
+  return client.fetch(groq`
+    *[_type == "modelo"] {
+      nombre, "slug": slug.current, categoria, precioDesde,
+      "imagen": imagenTarjeta.asset->url,
+      "versiones": versiones[] { nombre, precio, "imagen": imagen.asset->url }
+    }
+  `)
+}
+
 export async function getModeloDestacados() {
   return client.fetch(groq`
     *[_type == "modelo" && destacado == true] | order(orden asc) [0...6] {
@@ -183,6 +194,16 @@ export async function getPaginaPromociones(): Promise<(PaginaSeo & Record<string
     titulo, apoyo, sinPromoTexto, sinPromoBoton, botonInteres, formTitulo, formApoyo,
     seoDescripcion, noIndex, seoImagen { asset->{ url } }
   }`)
+}
+
+// /cotizacion y /prueba-de-manejo: id 'paginaCotizacion' o 'paginaPruebaManejo' (documentos únicos).
+export async function getPaginaFormulario(
+  id: 'paginaCotizacion' | 'paginaPruebaManejo',
+): Promise<(PaginaSeo & Record<string, unknown>) | null> {
+  return client.fetch(
+    groq`*[_id == $id][0] { titulo, introDestacado, intro, seoDescripcion, noIndex, seoImagen { asset->{ url } } }`,
+    { id },
+  )
 }
 
 export async function getPaginaCitaServicio(): Promise<(PaginaSeo & Record<string, unknown>) | null> {

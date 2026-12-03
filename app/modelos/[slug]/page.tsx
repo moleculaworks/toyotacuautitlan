@@ -358,7 +358,7 @@ export default async function ModeloPage({
             </p>
           </div>
           <Button
-            href={`/cotizacion?modelo=${modeloSlug}`}
+            href={`/cotizacion?modelo=${modeloSlug}&origen=modelo-cta-intermedio`}
             variant="invert-red"
             className="flex-shrink-0 px-11 py-[18px] text-base tracking-[.3px] whitespace-nowrap"
           >
@@ -554,7 +554,7 @@ export default async function ModeloPage({
               </div>
             </div>
 
-            <VersionesCarousel versiones={versiones} nombreModelo={nombreModelo} />
+            <VersionesCarousel versiones={versiones} nombreModelo={nombreModelo} modeloSlug={modeloSlug} />
 
             <p className="text-xs text-[#777] mt-5 leading-[1.6] text-center">
               {tl.legalPreciosModelo}
@@ -612,7 +612,7 @@ export default async function ModeloPage({
           </p>
           <div className="mt-2">
             <Button
-              href={`/cotizacion?modelo=${modeloSlug}`}
+              href={`/cotizacion?modelo=${modeloSlug}&origen=modelo-cta-final`}
               variant="invert-black"
               className="px-14 py-5 text-base tracking-[.3px]"
             >

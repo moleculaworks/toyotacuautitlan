@@ -63,6 +63,19 @@ export const SERVICIOS_TALLER = [
   'Venta de refacciones',
 ]
 
+// Respaldo de los textos de /cotizacion y /prueba-de-manejo: documentos "Página: Cotización" y "Página: Prueba de manejo".
+export const TEXTOS_COTIZACION = {
+  titulo: 'Cotización',
+  introDestacado: 'Estás a un paso de tu próximo Toyota.',
+  intro: 'Elige el modelo y la versión que te interesan, déjanos tus datos y un asesor te contactará con tu cotización.',
+}
+
+export const TEXTOS_PRUEBA = {
+  titulo: 'Prueba de manejo',
+  introDestacado: 'Siente tu próximo Toyota al volante.',
+  intro: 'Elige el modelo que quieres manejar, déjanos tus datos y un asesor te contactará para acordar tu prueba.',
+}
+
 type Fuente = Record<string, unknown> | null | undefined
 
 // Mezcla el documento de Sanity con el respaldo: un campo vacío o con solo espacios usa el texto de siempre.
@@ -86,3 +99,5 @@ export function serviciosTaller(p: Fuente): string[] {
   const lista = Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && x.trim() !== '').map((x) => x.trim()) : []
   return lista.length ? lista : SERVICIOS_TALLER
 }
+export const textosCotizacion = (p: Fuente) => conRespaldo(TEXTOS_COTIZACION, p)
+export const textosPrueba = (p: Fuente) => conRespaldo(TEXTOS_PRUEBA, p)

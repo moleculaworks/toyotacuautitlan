@@ -379,6 +379,12 @@ Reglas acordadas con Raúl para las tablas de precios (`components/postventa/`, 
 - **Teléfono:** siempre el general más la extensión de cada área; la extensión es opcional y mientras esté vacía el botón marca solo el número y no muestra "Ext.". Hoy llevan el marcador `000` (el sitio aún no es público); antes del lanzamiento, poner las reales o vaciar el campo.
 - **Datos:** textos, directorio y enlaces del mapa en Sanity ("Página: Contacto", `paginaContacto`); dirección, teléfono general y WhatsApp de Ventas y Servicio en "Configuración del sitio" (una sola fuente, también para el menú).
 
+## 17. Formularios: Cotización y Prueba de manejo (2 de diciembre de 2026)
+
+- **Un solo componente** (`components/forms/SolicitudBloque.tsx`) con dos puertas. Encabezado **centrado** (h1 `uppercase font-black`, frase con inicio en negrita), sin hero, sobre franja gris una **sola tarjeta** `max-w-3xl`. Sin teléfono ni WhatsApp dentro de la página.
+- **Franja del auto** (gris `bg-toyota-gray`, solo cuando hay modelo): foto de versión recortada con `mix-blend-multiply`, nombre, línea roja corta (`w-7 h-[2px]`), versión en negro semibold 17-20 px y precio. "Desde", "Versión por definir" y la categoría van en gris. En celular el precio ocupa su propio renglón.
+- **Campos:** altura 48 px, borde `#CFCFCF`, etiqueta 14 px semibold y asterisco rojo; error en rojo bajo el campo (el rojo en formularios significa "falta algo": no usarlo para resaltar texto). Bloques separados con línea `#E8E8E8`. Botón "Enviar" `primary` a todo el ancho y aviso de privacidad sin casilla.
+
 ## Pendientes (a propósito, no resueltos hoy)
 
 - **Header y Footer no están cerrados.** Son genéricos por ahora; el diseño

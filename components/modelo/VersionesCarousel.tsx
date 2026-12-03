@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import Image from 'next/image'
 import Button from '@/components/ui/Button'
+import { aSlug } from '@/lib/slug'
 
 export interface VersionSanity {
   nombre: string
@@ -18,9 +19,11 @@ const MOBILE_GAP = 8
 export default function VersionesCarousel({
   versiones,
   nombreModelo,
+  modeloSlug,
 }: {
   versiones: VersionSanity[]
   nombreModelo: string
+  modeloSlug: string // para que "Cotízalo" lleve a Cotización con el modelo y la versión elegidos
 }) {
   const [index, setIndex] = useState(0)
   const [mobileIndex, setMobileIndex] = useState(0)
@@ -97,7 +100,7 @@ export default function VersionesCarousel({
     return (
       <div ref={raizRef} data-grupo="centrado" className="flex justify-center gap-4 max-desktop:flex-col max-desktop:items-center">
         {versiones.map((v) => (
-          <VersionCard key={v.nombre} version={v} nombreModelo={nombreModelo} ancho={ancho} />
+          <VersionCard key={v.nombre} version={v} nombreModelo={nombreModelo} modeloSlug={modeloSlug} ancho={ancho} />
         ))}
       </div>
     )
@@ -154,7 +157,7 @@ export default function VersionesCarousel({
             }}
           >
             {versiones.map((v) => (
-              <VersionCard key={v.nombre} version={v} nombreModelo={nombreModelo} />
+              <VersionCard key={v.nombre} version={v} nombreModelo={nombreModelo} modeloSlug={modeloSlug} />
             ))}
           </div>
         </div>
@@ -195,7 +198,7 @@ export default function VersionesCarousel({
         >
           {versiones.map((v) => (
             <div key={v.nombre} className="w-[264px] min-w-[264px] max-w-[264px] flex-shrink-0 snap-start">
-              <VersionCard version={v} mobile nombreModelo={nombreModelo} />
+              <VersionCard version={v} mobile nombreModelo={nombreModelo} modeloSlug={modeloSlug} />
             </div>
           ))}
         </div>
@@ -244,11 +247,13 @@ function VersionCard({
   version,
   mobile,
   nombreModelo,
+  modeloSlug,
   ancho,
 }: {
   version: VersionSanity
   mobile?: boolean
   nombreModelo: string
+  modeloSlug: string
   // Ancho fijo para el layout centrado de 1 o 2 versiones; sin él se usa el de la fila del carrusel.
   ancho?: string
 }) {
@@ -300,10 +305,20 @@ function VersionCard({
           de Manejo no están definidos (ver Obsidian:
           formularios-del-sitio.md) */}
       <div className="px-[22px] pb-5 flex flex-col gap-2">
-        <Button href="#" variant="primary" className="w-full text-center text-sm py-3">
+        {/* "Cotízalo" lleva a Cotización con este modelo y esta versión ya elegidos; "Manéjalo", a Prueba de manejo solo
+            con el modelo (la agencia no tiene un auto de prueba por versión). 2 dic 2026. */}
+        <Button
+          href={`/cotizacion?modelo=${modeloSlug}&version=${aSlug(version.nombre)}&origen=tarjeta-version`}
+          variant="primary"
+          className="w-full text-center text-sm py-3"
+        >
           Cotízalo
         </Button>
-        <Button href="#" variant="secondary" className="w-full text-center text-sm py-[10.5px]">
+        <Button
+          href={`/prueba-de-manejo?modelo=${modeloSlug}&origen=tarjeta-version`}
+          variant="secondary"
+          className="w-full text-center text-sm py-[10.5px]"
+        >
           Manéjalo
         </Button>
       </div>

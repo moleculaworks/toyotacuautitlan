@@ -26,6 +26,7 @@ const MODELOS: EnlacePie[] = [
 const COMPRA: EnlacePie[] = [
   { label: "Promociones", href: "/promociones" },
   { label: "Cotizar", href: "/cotizacion" },
+  { label: "Prueba de manejo", href: "/prueba-de-manejo" },
   { label: "Planes y Arrendamientos", href: "/financiamiento/planes-y-arrendamientos" },
   { label: "Seguros", href: "/financiamiento/seguros" },
   { label: "Catálogo de seminuevos", href: URL_CATALOGO_SEMINUEVOS, externo: true },

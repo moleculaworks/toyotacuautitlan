@@ -45,6 +45,14 @@ export const structure: StructureResolver = (S) =>
         .id('paginaContacto')
         .child(S.document().schemaType('paginaContacto').documentId('paginaContacto')),
       S.listItem()
+        .title('Página: Cotización')
+        .id('paginaCotizacion')
+        .child(S.document().schemaType('paginaCotizacion').documentId('paginaCotizacion')),
+      S.listItem()
+        .title('Página: Prueba de manejo')
+        .id('paginaPruebaManejo')
+        .child(S.document().schemaType('paginaPruebaManejo').documentId('paginaPruebaManejo')),
+      S.listItem()
         .title('Página: Cita de servicio')
         .id('paginaCitaServicio')
         .child(S.document().schemaType('paginaCitaServicio').documentId('paginaCitaServicio')),
