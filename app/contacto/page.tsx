@@ -2,11 +2,11 @@ import type { Metadata } from 'next'
 import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { getConfiguracion, getPaginaContacto } from '@/lib/sanity/queries'
-import { datosContacto, formatoTelefono } from '@/lib/contacto'
+import { datosContacto, formatoTelefono, type Departamento } from '@/lib/contacto'
 import Link from 'next/link'
 import SectionHero from '@/components/ui/SectionHero'
 import Button from '@/components/ui/Button'
-import BotonContacto from '@/components/ui/BotonContacto'
+import TarjetaDepartamento from '@/components/contacto/TarjetaDepartamento'
 import HighlightIcon from '@/components/ui/HighlightIcon'
 
 // Los textos, el directorio (extensión, WhatsApp y horarios de cada departamento) y los enlaces del mapa se editan
@@ -45,17 +45,6 @@ const HERO_MOBILE = '/images/contacto/contacto-hero-mobile.webp'
 const contenedor = 'max-w-7xl mx-auto px-6 max-desktop:px-4'
 const h2 = 'text-[clamp(28px,4vw,44px)] font-semibold tracking-[-.02em] text-black leading-[1.05]'
 
-type Linea = { _key: string; dias: string; horas: string }
-type GrupoHorario = { _key: string; titulo?: string; lineas: Linea[] }
-type Departamento = {
-  _key: string
-  nombre: string
-  extension?: string
-  canalWhatsapp?: 'ninguno' | 'ventas' | 'servicio' | 'propio'
-  whatsappPropio?: string
-  horarios?: GrupoHorario[]
-}
-
 export default async function ContactoPage() {
   const [p, cfg] = await Promise.all([getPaginaContacto(), getConfiguracion()])
   if (!p) notFound()
@@ -63,12 +52,6 @@ export default async function ContactoPage() {
 
   // El WhatsApp de Ventas y el de Servicio son los de la configuración (los mismos del menú); otro número se
   // escribe en el propio departamento.
-  const whatsappDe = (dep: Departamento): string | undefined => {
-    if (dep.canalWhatsapp === 'ventas') return d.whatsappVentas
-    if (dep.canalWhatsapp === 'servicio') return d.whatsappServicio
-    if (dep.canalWhatsapp === 'propio') return dep.whatsappPropio
-    return undefined
-  }
   const departamentos: Departamento[] = p.departamentos ?? []
   const lineasDireccion = d.direccion.split('\n').filter(Boolean)
 
@@ -167,69 +150,9 @@ export default async function ContactoPage() {
             <p className="mt-4 text-[clamp(16px,1.2vw,18px)] text-[#1a1a1a] leading-[1.7]">{p.directorioTexto}</p>
           )}
           <div className="mt-12 max-desktop:mt-9 grid grid-cols-2 max-desktop:grid-cols-1 gap-6">
-            {departamentos.map((dep) => {
-              const whatsapp = whatsappDe(dep)
-              const horarios = dep.horarios ?? []
-              return (
-                <div key={dep._key} className="border border-[#E8E8E8] bg-white p-8 max-desktop:p-6 flex flex-col">
-                  <h3 className="text-[clamp(20px,2.5vw,26px)] font-semibold tracking-[-.02em] text-foreground leading-none">
-                    {dep.nombre}
-                  </h3>
-                  <div className="w-7 h-[2px] bg-toyota-red mt-3.5" />
-
-                  {/* El teléfono y el WhatsApp van dentro de los botones (ícono y número como texto del botón) */}
-                  <dl className="mt-6">
-                    <div>
-                      <dt className="text-[clamp(16px,1.2vw,18px)] text-[#555] leading-[1.7]">Horario</dt>
-                      <dd className="flex flex-col gap-3">
-                        {horarios.length > 0 ? (
-                          horarios.map((g) => (
-                            <div key={g._key}>
-                              {g.titulo && (
-                                <p className="text-lg font-semibold text-foreground tracking-tight">{g.titulo}</p>
-                              )}
-                              <ul className="mt-0.5">
-                                {g.lineas.map((l) => (
-                                  <li
-                                    key={l._key}
-                                    className="flex flex-wrap justify-between gap-x-4 text-[clamp(16px,1.2vw,18px)] text-[#1a1a1a] leading-[1.7]"
-                                  >
-                                    <span>{l.dias}</span>
-                                    <span className="font-semibold">{l.horas}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          ))
-                        ) : (
-                          <span className="text-lg text-[#555]">Por confirmar</span>
-                        )}
-                      </dd>
-                    </div>
-                  </dl>
-
-                  <div className="mt-auto pt-6 flex flex-col gap-3">
-                    {/* El ícono y el número son el botón (BotonContacto, el mismo de Refacciones). Con extensión, el enlace
-                        marca el número general, espera y teclea la extensión: ver las notas en el componente. */}
-                    <BotonContacto
-                      tipo="telefono"
-                      numero={d.telefono}
-                      extension={dep.extension || undefined}
-                      accion="Llamar"
-                      contexto={dep.nombre}
-                    />
-                    {whatsapp && (
-                      <BotonContacto
-                        tipo="whatsapp"
-                        numero={whatsapp}
-                        accion="Escribir por WhatsApp"
-                        contexto={dep.nombre}
-                      />
-                    )}
-                  </div>
-                </div>
-              )
-            })}
+            {departamentos.map((dep) => (
+              <TarjetaDepartamento key={dep._key} dep={dep} nombreRespaldo={dep.nombre} contacto={d} />
+            ))}
           </div>
         </div>
       </section>

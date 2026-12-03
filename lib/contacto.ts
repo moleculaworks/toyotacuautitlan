@@ -54,3 +54,44 @@ export function datosContacto(c: Configuracion | null | undefined): DatosContact
     },
   }
 }
+
+// ---- Directorio por departamento (2 dic 2026) ----
+// Los teléfonos, extensiones, WhatsApp y horarios de cada área viven en UN solo lugar: el documento "Página: Contacto"
+// (Directorio). La tarjeta de Contacto y los contactos de Seguros y Refacciones salen de ahí, para que
+// nunca digan cosas distintas. Un área sin teléfono propio usa el general de "Configuración del sitio".
+export type LineaHorario = { _key: string; dias: string; horas: string }
+export type GrupoHorario = { _key: string; titulo?: string; lineas: LineaHorario[] }
+export type Departamento = {
+  _key: string
+  nombre: string
+  telefonoPropio?: string
+  extensiones?: string[]
+  extension?: string // campo anterior (una sola extensión); se lee si `extensiones` está vacío
+  canalWhatsapp?: 'ninguno' | 'ventas' | 'servicio' | 'propio'
+  whatsappPropio?: string
+  horarios?: GrupoHorario[]
+}
+
+export type ContactoDepartamento = { telefono: string; extensiones: string[]; whatsapp?: string }
+
+export function contactoDeDepartamento(dep: Departamento | undefined, d: DatosContacto): ContactoDepartamento {
+  const lista = dep?.extensiones?.length ? dep.extensiones : dep?.extension ? [dep.extension] : []
+  const whatsapp =
+    dep?.canalWhatsapp === 'ventas'
+      ? d.whatsappVentas
+      : dep?.canalWhatsapp === 'servicio'
+        ? d.whatsappServicio
+        : dep?.canalWhatsapp === 'propio'
+          ? valido(dep.whatsappPropio)
+          : undefined
+  return {
+    telefono: valido(dep?.telefonoPropio) ?? d.telefono,
+    extensiones: lista.filter((e) => /^\d{2,6}$/.test(e)),
+    whatsapp,
+  }
+}
+
+// Las páginas de Seguros y Refacciones buscan su área por la clave de la tarjeta (`_key`): no borrar
+// ni recrear esas tarjetas en el Studio, solo editarlas.
+export const departamentoPorClave = (deps: Departamento[] | undefined | null, clave: string) =>
+  deps?.find((x) => x._key === clave)

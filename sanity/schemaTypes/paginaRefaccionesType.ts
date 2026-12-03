@@ -70,7 +70,7 @@ export const paginaRefaccionesType = defineType({
       name: 'canales',
       title: 'Formas de contacto',
       description:
-        'Se muestran en tarjetas, una junto a la otra. El tipo define el ícono y el enlace (llamada o WhatsApp); los dos botones llevan el mismo estilo.',
+        'Se muestran en tarjetas, una junto a la otra. El tipo define el ícono y el enlace (llamada o WhatsApp). Los números, las extensiones y el WhatsApp salen de la tarjeta de Refacciones en "Página: Contacto", Directorio, para que nunca se desalineen; si esa tarjeta no tiene WhatsApp, la tarjeta de WhatsApp no se muestra.',
       type: 'array',
       group: 'contacto',
       of: [
@@ -92,18 +92,10 @@ export const paginaRefaccionesType = defineType({
               validation: (r) => r.required(),
             }),
             defineField({ name: 'titulo', title: 'Título de la tarjeta', type: 'string', validation: (r) => r.required() }),
-            defineField({
-              name: 'numero',
-              title: 'Número (10 dígitos, sin espacios ni guiones)',
-              description:
-                'Ejemplo: 5512345678. El sitio lo muestra como "55 1234 5678" y arma solo el enlace de llamada o de WhatsApp (con la lada 52).',
-              type: 'string',
-              validation: (r) => r.required().regex(/^\d{10}$/, { name: '10 dígitos' }).error('Escribe exactamente 10 dígitos, sin espacios ni guiones.'),
-            }),
             defineField({ name: 'texto', title: 'Texto de apoyo', type: 'text', rows: 3, validation: (r) => r.required() }),
             defineField({ name: 'boton', title: 'Texto del botón', type: 'string', validation: (r) => r.required() }),
           ],
-          preview: { select: { title: 'titulo', subtitle: 'numero' } },
+          preview: { select: { title: 'titulo', subtitle: 'tipo' } },
         }),
       ],
       validation: (r) => r.required().min(1).max(2),

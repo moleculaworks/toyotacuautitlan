@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
 import { notFound } from 'next/navigation'
-import { getPaginaRefacciones } from '@/lib/sanity/queries'
+import { getConfiguracion, getPaginaContacto, getPaginaRefacciones } from '@/lib/sanity/queries'
+import { contactoDeDepartamento, datosContacto, departamentoPorClave } from '@/lib/contacto'
 import SectionHero from '@/components/ui/SectionHero'
 import BotonContacto from '@/components/ui/BotonContacto'
 import IconoGenerico from '@/components/ui/IconoGenerico'
@@ -29,14 +30,17 @@ const HERO_MOBILE = '/images/postventa/refacciones-hero-mobile.webp'
 const contenedor = 'max-w-7xl mx-auto px-6 max-desktop:px-4'
 const h2 = 'text-[clamp(28px,4vw,44px)] font-semibold tracking-[-.02em] text-black leading-[1.05]'
 
-type Canal = { _key: string; tipo: 'telefono' | 'whatsapp'; titulo: string; numero: string; texto: string; boton: string }
+type Canal = { _key: string; tipo: 'telefono' | 'whatsapp'; titulo: string; texto: string; boton: string }
 type Ventaja = { _key: string; titulo: string; texto: string; icono?: string }
 
 export default async function RefaccionesPage() {
-  const p = await getPaginaRefacciones()
+  const [p, contactoPagina, configuracion] = await Promise.all([getPaginaRefacciones(), getPaginaContacto(), getConfiguracion()])
   if (!p) notFound()
 
-  const canales: Canal[] = p.canales ?? []
+  // Teléfono, extensiones y WhatsApp salen de la tarjeta "Refacciones" del directorio de "Página: Contacto" (2 dic 2026),
+  // no se repiten aquí. Sin WhatsApp en esa tarjeta, la tarjeta de WhatsApp no se muestra.
+  const area = contactoDeDepartamento(departamentoPorClave(contactoPagina?.departamentos, 'refacciones'), datosContacto(configuracion))
+  const canales: Canal[] = (p.canales ?? []).filter((c: Canal) => c.tipo === 'telefono' || !!area.whatsapp)
   const ventajas: Ventaja[] = p.ventajas ?? []
 
   return (
@@ -70,7 +74,20 @@ export default async function RefaccionesPage() {
                 {/* El número con su ícono es el botón (BotonContacto, el mismo que usa Contacto). El texto del botón de
                     Sanity se conserva solo para lectores de pantalla. */}
                 <div className="mt-auto pt-6">
-                  <BotonContacto tipo={c.tipo} numero={c.numero} accion={c.boton} />
+                  <BotonContacto
+                    tipo={c.tipo}
+                    numero={c.tipo === 'whatsapp' ? area.whatsapp! : area.telefono}
+                    extensiones={c.tipo === 'telefono' ? area.extensiones : undefined}
+                    accion={c.boton}
+                    contexto="Refacciones"
+                  />
+                  {/* Con varias extensiones, el teléfono lleva debajo la línea "También Ext. ..."; la tarjeta de WhatsApp
+                      reserva el mismo espacio (invisible) para que los dos botones queden a la misma altura. */}
+                  {c.tipo === 'whatsapp' && area.extensiones.length > 1 && (
+                    <p aria-hidden="true" className="invisible text-center text-base -mt-1">
+                      .
+                    </p>
+                  )}
                 </div>
               </div>
             ))}

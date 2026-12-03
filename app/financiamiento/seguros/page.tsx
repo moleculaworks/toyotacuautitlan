@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
 import { notFound } from 'next/navigation'
-import { getPaginaSeguros } from '@/lib/sanity/queries'
+import { getConfiguracion, getPaginaContacto, getPaginaSeguros } from '@/lib/sanity/queries'
+import { datosContacto, departamentoPorClave } from '@/lib/contacto'
+import TarjetaDepartamento from '@/components/contacto/TarjetaDepartamento'
 import SectionHero from '@/components/ui/SectionHero'
-import Button from '@/components/ui/Button'
 import IconoGenerico from '@/components/ui/IconoGenerico'
 import HighlightIcon, { TAMANO_ICONO_BENEFICIOS } from '@/components/ui/HighlightIcon'
 
@@ -37,16 +38,16 @@ type Cobertura = { _key: string; titulo: string; texto: string }
 type Grupo = { _key: string; titulo: string; coberturas: Cobertura[] }
 
 export default async function SegurosPage() {
-  const p = await getPaginaSeguros()
+  const [p, contactoPagina, configuracion] = await Promise.all([getPaginaSeguros(), getPaginaContacto(), getConfiguracion()])
   if (!p) notFound()
 
   const ventajas: Ventaja[] = p.ventajas ?? []
   const grupos: Grupo[] = p.grupos ?? []
 
-  // Destino del botón de cierre: aún no se define (11 nov 2026). Mientras el campo esté vacío en Sanity
-  // no lleva a ningún lado (`#`), igual que los demás botones de cotizar del sitio.
-  const enlace: string = p.cierreEnlace || '#'
-  const externo = /^https?:\/\//.test(enlace)
+  // Contacto del cierre (2 dic 2026): sale de la tarjeta "Seguros" del directorio de "Página: Contacto" (teléfono,
+  // extensiones, WhatsApp y horario), para que nunca diga otra cosa que la página de Contacto.
+  const contacto = datosContacto(configuracion)
+  const area = departamentoPorClave(contactoPagina?.departamentos, 'seguros')
 
   return (
     <div className="bg-background text-foreground antialiased">
@@ -118,14 +119,7 @@ export default async function SegurosPage() {
             <h2 className={h2}>{p.cierreTitulo}</h2>
             <p className="mt-6 text-[clamp(16px,1.2vw,18px)] text-[#1a1a1a] leading-[1.7]">{p.cierreTexto}</p>
           </div>
-          <Button
-            href={enlace}
-            external={externo}
-            variant="primary"
-            className="text-base px-10 py-3.5 max-desktop:w-full text-center shrink-0"
-          >
-            {p.cierreBoton}
-          </Button>
+          <TarjetaDepartamento dep={area} nombreRespaldo="Seguros" contacto={contacto} className="w-full max-w-[460px] max-desktop:max-w-none shrink-0" />
         </div>
       </section>
     </div>

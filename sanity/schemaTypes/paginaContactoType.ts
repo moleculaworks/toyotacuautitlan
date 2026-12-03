@@ -108,7 +108,7 @@ export const paginaContactoType = defineType({
       name: 'departamentos',
       title: 'Departamentos',
       description:
-        'Una tarjeta por departamento, en el orden en que se muestran. El teléfono es siempre el general, más la extensión de cada área.',
+        'Una tarjeta por departamento, en el orden en que se muestran. El teléfono es el general de "Configuración del sitio" salvo que el área tenga el suyo. IMPORTANTE: las páginas de Seguros y Refacciones muestran los contactos de su tarjeta de aquí; edítalas, pero no las borres ni las vuelvas a crear.',
       type: 'array',
       group: 'directorio',
       of: [
@@ -118,12 +118,25 @@ export const paginaContactoType = defineType({
           fields: [
             defineField({ name: 'nombre', title: 'Nombre del departamento', type: 'string', validation: (r) => r.required() }),
             defineField({
-              name: 'extension',
-              title: 'Extensión (opcional)',
+              name: 'telefonoPropio',
+              title: 'Teléfono propio del área (opcional)',
               description:
-                'Solo dígitos, por ejemplo 123. Mientras esté vacía, el botón llama al número general sin extensión y no se muestra "Ext.". Agregarla cuando se tenga la real. Antes de ponerla, probar con el conmutador.',
+                'Solo si el área tiene un número distinto al general (10 dígitos, sin espacios ni guiones, por ejemplo 5512345678). Vacío = el teléfono general de "Configuración del sitio".',
               type: 'string',
-              validation: (r) => r.regex(/^\d{2,6}$/, { name: 'dígitos' }).error('Escribe solo dígitos (de 2 a 6).'),
+              validation: (r) => r.regex(/^\d{10}$/, { name: '10 dígitos' }).error('Escribe exactamente 10 dígitos, sin espacios ni guiones.'),
+            }),
+            defineField({
+              name: 'extensiones',
+              title: 'Extensiones (opcional)',
+              description:
+                'Solo dígitos, una por renglón, en el orden en que se muestran. El botón de llamada marca la PRIMERA; las demás aparecen como texto debajo ("También Ext. ..."). Antes de poner extensiones nuevas, probarlas con el conmutador desde un celular.',
+              type: 'array',
+              of: [
+                defineArrayMember({
+                  type: 'string',
+                  validation: (r) => r.regex(/^\d{2,6}$/, { name: 'dígitos' }).error('Escribe solo dígitos (de 2 a 6).'),
+                }),
+              ],
             }),
             defineField({
               name: 'canalWhatsapp',
@@ -190,7 +203,7 @@ export const paginaContactoType = defineType({
               ],
             }),
           ],
-          preview: { select: { title: 'nombre', subtitle: 'extension' }, prepare: ({ title, subtitle }) => ({ title, subtitle: `Ext. ${subtitle ?? ''}` }) },
+          preview: { select: { title: 'nombre', ext: 'extensiones' }, prepare: ({ title, ext }) => ({ title, subtitle: ext?.length ? `Ext. ${ext.join(', ')}` : 'Sin extensión' }) },
         }),
       ],
       validation: (r) => r.required().min(1),

@@ -154,17 +154,7 @@ export const paginaSegurosType = defineType({
     }),
 
     defineField({ name: 'cierreTitulo', title: 'Título del cierre', type: 'string', group: 'cierre', validation: (r) => r.required() }),
-    defineField({ name: 'cierreTexto', title: 'Texto del cierre', type: 'text', rows: 5, group: 'cierre', validation: (r) => r.required() }),
-    defineField({ name: 'cierreBoton', title: 'Texto del botón', type: 'string', group: 'cierre', validation: (r) => r.required() }),
-    defineField({
-      name: 'cierreEnlace',
-      title: 'Destino del botón (enlace)',
-      description:
-        'Por definir. Mientras esté vacío el botón no lleva a ningún lado. Cuando se defina, escribe aquí la dirección completa (por ejemplo https://wa.me/525536728897).',
-      type: 'url',
-      group: 'cierre',
-      validation: (r) => r.uri({ scheme: ['http', 'https', 'tel', 'mailto'], allowRelative: true }),
-    }),
+    defineField({ name: 'cierreTexto', title: 'Texto del cierre', description: 'A la derecha de este texto se muestra la tarjeta de contacto de Seguros (teléfono, WhatsApp y horario), que se edita en "Página: Contacto", Directorio.', type: 'text', rows: 5, group: 'cierre', validation: (r) => r.required() }),
   ],
   preview: { prepare: () => ({ title: 'Página: Seguros' }) },
 })

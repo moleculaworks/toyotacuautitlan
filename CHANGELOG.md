@@ -5,6 +5,24 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-02 — Raúl (Claude Sonnet 5.5) (143)
+
+### Añadido — teléfonos, extensiones, WhatsApp y horarios reales de las áreas
+
+- **Directorio de Contacto, 6 tarjetas** con los datos que dio Raúl: Ventas (55 5870 6655 Ext. 5001; WhatsApp 55 3672 8897; L-V 9-19, Sáb 9-14), Servicio (Citas 55 4584 4859, WhatsApp 55 1291 6207; horarios de Citas L-V 8-19, Sáb 8-13 y de Taller L-V 7-19, Sáb 8-13), Hojalatería y pintura (55 5870 6690 Ext. 2011, 2012 y 2013; WhatsApp 55 6453 8743; horario del Taller), Refacciones (55 5870 6655 Ext. 3001, 3002 y 3003; WhatsApp 55 9163 4971; L-V 9-19, Sáb 8-13), Seguros (55 5870 6655 Ext. 4005 y 6009; WhatsApp de Ventas; L-V 9-19, Sáb 9-14) y Seminuevos (Comonuevos) (55 5870 6690 Ext. 1004 y 1011; sin WhatsApp todavía; L-V 9-19, Sáb 9-17, Dom 11-17).
+- **WhatsApp de Servicio en "Configuración del sitio": 55 4584 4859 -> 55 1291 6207** (el 4584 4859 pasa a ser el teléfono de Citas). Cambia solo el menú y el Aviso a clientes.
+- Horarios que estaban mal: Ventas tenía sábado 9-17 y domingo (eran de Seminuevos); Taller sábado desde las 7; Citas desde las 9; Refacciones desde las 8.
+
+### Cambiado — una sola fuente para los contactos de cada área
+
+- El directorio de "Página: Contacto" admite **teléfono propio** del área y **varias extensiones** (`telefonoPropio`, `extensiones`; el campo anterior `extension` se sigue leyendo si `extensiones` está vacío). El botón marca la primera extensión y las demás se muestran debajo ("También Ext. ...").
+- Nuevo `components/contacto/TarjetaDepartamento.tsx` (la misma tarjeta en Contacto y en el cierre de Seguros) y `contactoDeDepartamento` / `departamentoPorClave` en `lib/contacto.ts`.
+- **Seguros:** se quitó el botón de cierre "Cotiza tu seguro" (sin destino) y va la tarjeta de contacto de Seguros; salen del esquema `cierreBoton` y `cierreEnlace`.
+- **Refacciones:** sus tarjetas toman teléfono, extensiones y WhatsApp del directorio (sale del esquema `canales[].numero`; antes tenía el marcador 55 0000 0000). Sin WhatsApp en el directorio, la tarjeta de WhatsApp se oculta.
+- **Ojo:** Seguros y Refacciones buscan su área por la clave (`_key`) de la tarjeta del directorio (`seguros`, `refacciones`): editarlas, no borrarlas ni recrearlas.
+- **Comonuevos NO se tocó** (Raúl lo trabajará después); su tarjeta ya está en el directorio con la clave `comonuevos`.
+- **Pendiente:** probar las extensiones con el conmutador real desde un iPhone y un Android.
+
 ## 2026-12-02 — Raúl (Claude Sonnet 5.5) (142)
 
 ### Añadido — servicios del taller en la Cita de servicio, editables en Sanity

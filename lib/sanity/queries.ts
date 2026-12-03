@@ -214,7 +214,7 @@ export async function getPaginaRefacciones() {
       heroDesktop { asset->{ url } },
       heroMobile { asset->{ url } },
       contactoTitulo,
-      canales[] { _key, tipo, titulo, numero, texto, boton },
+      canales[] { _key, tipo, titulo, texto, boton },
       ventajasTitulo,
       ventajas[] { _key, titulo, texto, icono }
     }
@@ -232,7 +232,7 @@ export async function getPaginaSeguros() {
       coberturasTitulo,
       grupos[] { _key, titulo, coberturas[] { _key, titulo, texto } },
       coberturasNota,
-      cierreTitulo, cierreTexto, cierreBoton, cierreEnlace
+      cierreTitulo, cierreTexto
     }
   `)
 }
@@ -264,7 +264,7 @@ export async function getPaginaContacto() {
       ubicacionTitulo, ubicacionNombre, mapaIncrustado, googleMapsEnlace, wazeEnlace,
       directorioTitulo, directorioTexto,
       departamentos[] {
-        _key, nombre, extension, canalWhatsapp, whatsappPropio,
+        _key, nombre, telefonoPropio, extensiones, extension, canalWhatsapp, whatsappPropio,
         horarios[] { _key, titulo, lineas[] { _key, dias, horas } }
       }
     }
