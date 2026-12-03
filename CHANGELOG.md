@@ -5,6 +5,15 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-02 — Raúl (Claude Sonnet 5.5) (142)
+
+### Añadido — servicios del taller en la Cita de servicio, editables en Sanity
+
+- **Lista de servicios del taller** (`/cita-de-servicio`, caja "Nuestro taller ofrece:"): ahora son los **10 que compartió la agencia** (Mantenimientos kilometrados, Servicio de garantía, Reparaciones en general, **Hojalatería y pintura** —confirmada por Raúl el mismo día—, Diagnóstico, Servicio de valet, Seguimiento con historial de unidades, Afinaciones, Estética premium con nanotecnología, Venta de refacciones). Salieron los de muestra que nadie confirmó (Asistencia 24/7 en ruta, Mantenimiento preventivo, Diagnóstico computarizado).
+- **Documento nuevo "Página: Cita de servicio"** (`sanity/schemaTypes/paginaCitaServicioType.ts`, documento único, listado en `sanity/structure.ts`): pestañas "Textos de la página" (título y línea de apoyo), "Servicios del taller" (título y lista, uno por renglón) y "Google y compartir" (descripción, imagen para compartir y noindex, como toda página nueva). Cada campo vacío usa el respaldo de `lib/textos.ts` (`TEXTOS_CITA` y `SERVICIOS_TALLER`); una lista vacía usa los 10 de siempre. Consulta `getPaginaCitaServicio` en `lib/sanity/queries.ts`; la página lee el documento y usa `metadataPagina`.
+- **Cargado en Sanity el 2 de diciembre de 2026** con autorización de Raúl: textos y los 10 servicios.
+- **Pendiente anotado:** el formulario sigue siendo de muestra y no se tocó. Al revisar los formularios hay que alinear el menú "Tipo de servicio" (hoy incluye "Colisión / Hojalatería" y no tiene Valet, Afinaciones, etc.) con la lista de servicios.
+
 ## 2026-12-01 — Raúl (Claude Sonnet 5.5) (141)
 
 ### Corregido — precios de 9 documentos alineados con toyota.mx (solo Sanity, sin cambio de código)

@@ -42,6 +42,27 @@ export const TEXTOS_PROMOCIONES = {
   formApoyo: 'Déjanos tus datos y te contactamos con los detalles de la promoción y tu cotización.',
 }
 
+// Página de Cita de servicio: documento "Página: Cita de servicio". Los servicios son los que compartió la agencia
+// (2 dic 2026; Hojalatería y pintura la confirmó Raúl el mismo día); una lista vacía en Sanity usa estos.
+export const TEXTOS_CITA = {
+  titulo: 'Agenda tu cita de servicio',
+  apoyo: 'Servicio certificado Toyota. Te confirmaremos tu cita por teléfono.',
+  serviciosTitulo: 'Nuestro taller ofrece:',
+}
+
+export const SERVICIOS_TALLER = [
+  'Mantenimientos kilometrados',
+  'Servicio de garantía',
+  'Reparaciones en general',
+  'Hojalatería y pintura',
+  'Diagnóstico',
+  'Servicio de valet',
+  'Seguimiento con historial de unidades',
+  'Afinaciones',
+  'Estética premium con nanotecnología',
+  'Venta de refacciones',
+]
+
 type Fuente = Record<string, unknown> | null | undefined
 
 // Mezcla el documento de Sanity con el respaldo: un campo vacío o con solo espacios usa el texto de siempre.
@@ -57,3 +78,11 @@ export function conRespaldo<T extends Record<string, string>>(respaldo: T, fuent
 export const textosLegales = (c: Fuente) => conRespaldo(TEXTOS_LEGALES, c)
 export const textosModelo = (c: Fuente) => conRespaldo(TEXTOS_MODELO, c)
 export const textosPromociones = (p: Fuente) => conRespaldo(TEXTOS_PROMOCIONES, p)
+export const textosCita = (p: Fuente) => conRespaldo(TEXTOS_CITA, p)
+
+// Lista de servicios de Sanity sin renglones vacíos; vacía = la de siempre.
+export function serviciosTaller(p: Fuente): string[] {
+  const v = p?.servicios
+  const lista = Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && x.trim() !== '').map((x) => x.trim()) : []
+  return lista.length ? lista : SERVICIOS_TALLER
+}

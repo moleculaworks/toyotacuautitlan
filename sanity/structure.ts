@@ -44,6 +44,10 @@ export const structure: StructureResolver = (S) =>
         .title('Página: Contacto')
         .id('paginaContacto')
         .child(S.document().schemaType('paginaContacto').documentId('paginaContacto')),
+      S.listItem()
+        .title('Página: Cita de servicio')
+        .id('paginaCitaServicio')
+        .child(S.document().schemaType('paginaCitaServicio').documentId('paginaCitaServicio')),
       S.divider(),
       S.listItem()
         .title('Configuración del sitio')
