@@ -5,6 +5,12 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-02 — Raúl (Claude Sonnet 5.5) (147)
+
+### Cambiado — los modelos Gazoo Racing no ofrecen prueba de manejo
+
+- La agencia no tiene autos de prueba GR (GR Yaris y GR Corolla). **Regla por categoría** (`tienePruebaDeManejo` en `lib/categorias.ts`: todo lo de "Toyota Gazoo Racing"): no aparecen en la lista de Prueba de manejo (22 modelos), sus tarjetas de versión no muestran "Manéjalo" y en Cotización se oculta la casilla de prueba al elegirlos (siguen cotizándose). Los demás modelos no cambian. Un GR nuevo queda excluido solo; si llega un auto de prueba GR, el cambio es de código.
+
 ## 2026-12-02 — Raúl (Claude Sonnet 5.5) (146)
 
 ### Añadido — aviso sobre el auto de prueba, editable en Sanity
@@ -16,6 +22,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
 - Las rutas de las muestras escribían nombre, teléfono y correo en los registros de Vercel al enviar un formulario. **`/api/cotizacion` se eliminó** (el formulario nuevo no la usa) y **`/api/cita` ya no escribe los datos** (solo valida).
 - **Pendiente:** la muestra de Cita de servicio sigue mostrando "¡Cita agendada!" aunque no envía nada; se corrige al rehacer esa página.
+- Subido, campo llenado en Sanity y verificado en producción (aviso visible, `/api/cotizacion` responde 404).
 
 ## 2026-12-02 — Raúl (Claude Sonnet 5.5) (145)
 

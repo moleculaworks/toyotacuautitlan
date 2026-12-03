@@ -20,10 +20,12 @@ export default function VersionesCarousel({
   versiones,
   nombreModelo,
   modeloSlug,
+  conPrueba = true,
 }: {
   versiones: VersionSanity[]
   nombreModelo: string
   modeloSlug: string // para que "Cotízalo" lleve a Cotización con el modelo y la versión elegidos
+  conPrueba?: boolean // false: el modelo no tiene auto de prueba y no se muestra "Manéjalo"
 }) {
   const [index, setIndex] = useState(0)
   const [mobileIndex, setMobileIndex] = useState(0)
@@ -100,7 +102,7 @@ export default function VersionesCarousel({
     return (
       <div ref={raizRef} data-grupo="centrado" className="flex justify-center gap-4 max-desktop:flex-col max-desktop:items-center">
         {versiones.map((v) => (
-          <VersionCard key={v.nombre} version={v} nombreModelo={nombreModelo} modeloSlug={modeloSlug} ancho={ancho} />
+          <VersionCard key={v.nombre} version={v} nombreModelo={nombreModelo} modeloSlug={modeloSlug} conPrueba={conPrueba} ancho={ancho} />
         ))}
       </div>
     )
@@ -157,7 +159,7 @@ export default function VersionesCarousel({
             }}
           >
             {versiones.map((v) => (
-              <VersionCard key={v.nombre} version={v} nombreModelo={nombreModelo} modeloSlug={modeloSlug} />
+              <VersionCard key={v.nombre} version={v} nombreModelo={nombreModelo} modeloSlug={modeloSlug} conPrueba={conPrueba} />
             ))}
           </div>
         </div>
@@ -198,7 +200,7 @@ export default function VersionesCarousel({
         >
           {versiones.map((v) => (
             <div key={v.nombre} className="w-[264px] min-w-[264px] max-w-[264px] flex-shrink-0 snap-start">
-              <VersionCard version={v} mobile nombreModelo={nombreModelo} modeloSlug={modeloSlug} />
+              <VersionCard version={v} mobile nombreModelo={nombreModelo} modeloSlug={modeloSlug} conPrueba={conPrueba} />
             </div>
           ))}
         </div>
@@ -248,8 +250,10 @@ function VersionCard({
   mobile,
   nombreModelo,
   modeloSlug,
+  conPrueba,
   ancho,
 }: {
+  conPrueba?: boolean
   version: VersionSanity
   mobile?: boolean
   nombreModelo: string
@@ -314,13 +318,15 @@ function VersionCard({
         >
           Cotízalo
         </Button>
-        <Button
-          href={`/prueba-de-manejo?modelo=${modeloSlug}&origen=tarjeta-version`}
-          variant="secondary"
-          className="w-full text-center text-sm py-[10.5px]"
-        >
-          Manéjalo
-        </Button>
+        {conPrueba && (
+          <Button
+            href={`/prueba-de-manejo?modelo=${modeloSlug}&origen=tarjeta-version`}
+            variant="secondary"
+            className="w-full text-center text-sm py-[10.5px]"
+          >
+            Manéjalo
+          </Button>
+        )}
       </div>
     </div>
   )

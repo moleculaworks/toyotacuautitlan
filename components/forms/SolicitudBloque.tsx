@@ -6,6 +6,7 @@ import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import Button from '@/components/ui/Button'
 import { aSlug } from '@/lib/slug'
+import { tienePruebaDeManejo } from '@/lib/categorias'
 import {
   CUANDO_PRUEBA,
   FORMAS_CONTACTO,
@@ -92,7 +93,9 @@ export default function SolicitudBloque({
 }: Props) {
   const [enviado, setEnviado] = useState(false)
   const esCotizacion = tipo === 'cotizacion'
-  const inicial = modelos.find((m) => m.slug === modeloInicial)
+  // En Prueba de manejo solo se listan los modelos que se pueden probar.
+  const opciones = tipo === 'cotizacion' ? modelos : modelos.filter((m) => tienePruebaDeManejo(m.categoria))
+  const inicial = opciones.find((m) => m.slug === modeloInicial)
   const versionDeUrl = inicial?.versiones?.find((v) => aSlug(v.nombre) === versionInicial)
 
   const {
@@ -116,8 +119,10 @@ export default function SolicitudBloque({
   const slugModelo = useWatch({ control, name: 'modelo' })
   const slugVersion = useWatch({ control, name: 'version' })
   const quierePrueba = useWatch({ control, name: 'quierePrueba' })
-  const pideCuando = !esCotizacion || !!quierePrueba
   const modelo = modelos.find((m) => m.slug === slugModelo)
+  // La casilla de prueba no aparece si el modelo elegido no tiene auto de prueba.
+  const ofrecePrueba = !modelo || tienePruebaDeManejo(modelo.categoria)
+  const pideCuando = !esCotizacion || (ofrecePrueba && !!quierePrueba)
   const version = modelo?.versiones?.find((v) => aSlug(v.nombre) === slugVersion)
   // Se prefieren las fotos de versión (recortadas sobre blanco, se funden con la franja gris); la de tarjeta, que trae
   // fondo propio, queda solo como respaldo.
@@ -190,13 +195,19 @@ export default function SolicitudBloque({
           <div className="grid grid-cols-2 max-[560px]:grid-cols-1 gap-x-4 gap-y-5">
             <Campo id="c-modelo" texto="Modelo" error={errors.modelo?.message} ancho={!esCotizacion}>
               <select
-                {...register('modelo', { onChange: () => setValue('version', '') })}
+                {...register('modelo', {
+                  onChange: (e) => {
+                    setValue('version', '')
+                    const nuevo = modelos.find((m) => m.slug === e.target.value)
+                    if (nuevo && !tienePruebaDeManejo(nuevo.categoria)) setValue('quierePrueba', false)
+                  },
+                })}
                 {...accesible('c-modelo', errors.modelo)}
               >
                 <option value="" disabled>
                   Selecciona un modelo
                 </option>
-                {modelos.map((m) => (
+                {opciones.map((m) => (
                   <option key={m.slug} value={m.slug}>
                     {m.nombre}
                   </option>
@@ -256,7 +267,7 @@ export default function SolicitudBloque({
           </div>
         </fieldset>
 
-        <fieldset className="border-t border-[#E8E8E8] pt-8">
+        <fieldset className={`border-t border-[#E8E8E8] pt-8 ${ofrecePrueba ? '' : 'hidden'}`}>
           {esCotizacion ? (
             <label htmlFor="c-quiere-prueba" className="flex items-center gap-3 cursor-pointer text-base font-semibold text-foreground">
               <input id="c-quiere-prueba" type="checkbox" {...register('quierePrueba')} className="w-5 h-5 shrink-0 accent-toyota-red" />

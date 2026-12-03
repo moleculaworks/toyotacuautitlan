@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { PortableText } from '@portabletext/react'
 import HighlightIcon from '@/components/ui/HighlightIcon'
 import Button from '@/components/ui/Button'
+import { tienePruebaDeManejo } from '@/lib/categorias'
 import VersionesCarousel from '@/components/modelo/VersionesCarousel'
 import ExteriorColores, { type ColorExterior } from '@/components/modelo/ExteriorColores'
 import Galeria from '@/components/modelo/Galeria'
@@ -554,7 +555,7 @@ export default async function ModeloPage({
               </div>
             </div>
 
-            <VersionesCarousel versiones={versiones} nombreModelo={nombreModelo} modeloSlug={modeloSlug} />
+            <VersionesCarousel versiones={versiones} nombreModelo={nombreModelo} modeloSlug={modeloSlug} conPrueba={tienePruebaDeManejo(modelo.categoria)} />
 
             <p className="text-xs text-[#777] mt-5 leading-[1.6] text-center">
               {tl.legalPreciosModelo}
