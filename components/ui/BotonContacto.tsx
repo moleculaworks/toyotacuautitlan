@@ -3,7 +3,7 @@ import HighlightIcon from '@/components/ui/HighlightIcon'
 import { formatoTelefono } from '@/lib/contacto'
 
 // Botón de contacto (13 nov 2026): el ícono (teléfono o WhatsApp) y el número SON el botón, de contorno, sin
-// verbo ("Llamar", "Escribir por WhatsApp"). Lo usan Refacciones, Contacto y Seguros, para que el
+// verbo ("Llamar", "Escribir por WhatsApp"). Lo usan Refacciones, Contacto, Seguros y Comonuevos, para que el
 // mismo canal se vea y se comporte igual en todas las páginas.
 // - Teléfono: `tel:` con el número y, si hay extensiones, dos comas y la PRIMERA (cada coma es una pausa de unos 2 s:
 //   el teléfono marca el número, espera a que el conmutador conteste y teclea la extensión). Un enlace solo puede

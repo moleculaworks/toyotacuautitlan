@@ -2,7 +2,7 @@ import BotonContacto from '@/components/ui/BotonContacto'
 import { contactoDeDepartamento, type DatosContacto, type Departamento } from '@/lib/contacto'
 
 // Tarjeta de un departamento (2 dic 2026): nombre, horarios y los botones de teléfono y WhatsApp. Es la misma tarjeta en
-// el Directorio de Contacto y en el cierre de Seguros, y todo sale del mismo lugar (el directorio de
+// el Directorio de Contacto y en los cierres de Seguros y Comonuevos, y todo sale del mismo lugar (el directorio de
 // "Página: Contacto"). Si el área no existe en el directorio se muestra con el teléfono general y "Por confirmar".
 
 const parrafo = 'text-[clamp(16px,1.2vw,18px)]'

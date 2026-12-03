@@ -57,7 +57,7 @@ export function datosContacto(c: Configuracion | null | undefined): DatosContact
 
 // ---- Directorio por departamento (2 dic 2026) ----
 // Los teléfonos, extensiones, WhatsApp y horarios de cada área viven en UN solo lugar: el documento "Página: Contacto"
-// (Directorio). La tarjeta de Contacto y los contactos de Seguros y Refacciones salen de ahí, para que
+// (Directorio). La tarjeta de Contacto y los contactos de Seguros, Comonuevos y Refacciones salen de ahí, para que
 // nunca digan cosas distintas. Un área sin teléfono propio usa el general de "Configuración del sitio".
 export type LineaHorario = { _key: string; dias: string; horas: string }
 export type GrupoHorario = { _key: string; titulo?: string; lineas: LineaHorario[] }
@@ -91,7 +91,7 @@ export function contactoDeDepartamento(dep: Departamento | undefined, d: DatosCo
   }
 }
 
-// Las páginas de Seguros y Refacciones buscan su área por la clave de la tarjeta (`_key`): no borrar
+// Las páginas de Seguros, Comonuevos y Refacciones buscan su área por la clave de la tarjeta (`_key`): no borrar
 // ni recrear esas tarjetas en el Studio, solo editarlas.
 export const departamentoPorClave = (deps: Departamento[] | undefined | null, clave: string) =>
   deps?.find((x) => x._key === clave)

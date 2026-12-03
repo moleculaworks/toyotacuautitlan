@@ -9,14 +9,15 @@ import GrupoMobileAccordion from "./GrupoMobileAccordion";
 import Button from "@/components/ui/Button";
 import HighlightIcon from "@/components/ui/HighlightIcon";
 import IconoExterno from "@/components/ui/IconoExterno";
-import { URL_PROTECCION_EXTENDIDA } from "@/lib/enlaces";
+import { URL_CATALOGO_SEMINUEVOS, URL_PROTECCION_EXTENDIDA } from "@/lib/enlaces";
 import type { Modelo } from "@/types";
 import { formatoTelefono, type DatosContacto } from "@/lib/contacto";
 
 // Orden del menú: Modelos (mega menú), y luego ITEMS_MENU en este orden. Un elemento con `links` es un
 // GRUPO (encabezado SIN página propia que solo despliega sus páginas); uno con `href` es un enlace directo.
 // La página /cita-de-servicio (formulario de muestra) ya no está en el menú.
-type ItemMenu = { label: string; href: string; externo?: boolean } | { label: string; links: { label: string; href: string }[] };
+type EnlaceMenu = { label: string; href: string; externo?: boolean };
+type ItemMenu = EnlaceMenu | { label: string; links: EnlaceMenu[] };
 const ITEMS_MENU: ItemMenu[] = [
   { label: "Promociones", href: "/promociones" },
   {
@@ -29,8 +30,8 @@ const ITEMS_MENU: ItemMenu[] = [
   {
     label: "Seminuevos",
     links: [
+      { label: "Catálogo", href: URL_CATALOGO_SEMINUEVOS, externo: true },
       { label: "Comonuevos", href: "/seminuevos/comonuevos" },
-      { label: "Catálogo", href: "/seminuevos/catalogo" },
     ],
   },
   {
@@ -47,7 +48,7 @@ const ITEMS_MENU: ItemMenu[] = [
 ];
 
 // Desplegable sencillo de escritorio para un grupo del menú (sin página propia).
-function GrupoEscritorio({ label, links }: { label: string; links: { label: string; href: string }[] }) {
+function GrupoEscritorio({ label, links }: { label: string; links: EnlaceMenu[] }) {
   const [abierto, setAbierto] = useState(false);
   const temporizador = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -84,16 +85,30 @@ function GrupoEscritorio({ label, links }: { label: string; links: { label: stri
       {abierto && (
         <div className="absolute left-1/2 -translate-x-1/2 top-full">
           <div className="bg-white border border-[#EEE] shadow-xl py-2 min-w-[240px]">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setAbierto(false)}
-                className="block px-5 py-3.5 text-[15px] font-semibold text-foreground hover:text-toyota-red transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {links.map((link) =>
+              link.externo ? (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setAbierto(false)}
+                  className="flex items-center gap-1 px-5 py-3.5 text-[15px] font-semibold text-foreground hover:text-toyota-red transition-colors"
+                >
+                  {link.label}
+                  <IconoExterno />
+                </a>
+              ) : (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setAbierto(false)}
+                  className="block px-5 py-3.5 text-[15px] font-semibold text-foreground hover:text-toyota-red transition-colors"
+                >
+                  {link.label}
+                </Link>
+              ),
+            )}
           </div>
         </div>
       )}

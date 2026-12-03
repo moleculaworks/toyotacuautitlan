@@ -108,7 +108,7 @@ export const paginaContactoType = defineType({
       name: 'departamentos',
       title: 'Departamentos',
       description:
-        'Una tarjeta por departamento, en el orden en que se muestran. El teléfono es el general de "Configuración del sitio" salvo que el área tenga el suyo. IMPORTANTE: las páginas de Seguros y Refacciones muestran los contactos de su tarjeta de aquí; edítalas, pero no las borres ni las vuelvas a crear.',
+        'Una tarjeta por departamento, en el orden en que se muestran. El teléfono es el general de "Configuración del sitio" salvo que el área tenga el suyo. IMPORTANTE: las páginas de Seguros, Comonuevos y Refacciones muestran los contactos de su tarjeta de aquí; edítalas, pero no las borres ni las vuelvas a crear.',
       type: 'array',
       group: 'directorio',
       of: [

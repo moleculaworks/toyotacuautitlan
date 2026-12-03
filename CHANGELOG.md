@@ -5,6 +5,16 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-02 — Raúl (Claude Sonnet 5.5) (144)
+
+### Cambiado — cierre de Comonuevos con contacto y catálogo de seminuevos en Mercado Libre
+
+- **Cierre de Comonuevos como el de Seguros:** título "¿Quieres comprar un Comonuevo o vender tu Toyota?", párrafo de invitación a la izquierda y, a la derecha, la tarjeta de contacto del área (horario y teléfono con extensiones, del directorio de "Página: Contacto"; el WhatsApp aparecerá cuando se capture ahí). Sustituye las tarjetas "Compra un Comonuevo" y "Vende tu Toyota" con sus botones sin destino.
+- **Textos editables:** campo nuevo `cierreTexto` en "Página: Comonuevos"; sale del esquema `acciones`.
+- **Tarjeta del directorio renombrada** a "Seminuevos / Comonuevos" (Contacto y Comonuevos dicen lo mismo).
+- **Menú Seminuevos y pie:** primero **Catálogo** (enlace externo a la tienda de Mercado Libre, `https://www.mercadolibre.com.mx/pagina/toyotacuautitln`, con ↗ y pestaña nueva) y debajo **Comonuevos**. La dirección vive en `lib/enlaces.ts`. Los desplegables de grupo (escritorio y móvil) ahora admiten enlaces externos.
+- **Se eliminó la página provisional `/seminuevos/catalogo`;** redirige (temporal, 307) a Mercado Libre desde `next.config.ts`.
+
 ## 2026-12-02 — Raúl (Claude Sonnet 5.5) (143)
 
 ### Añadido — teléfonos, extensiones, WhatsApp y horarios reales de las áreas

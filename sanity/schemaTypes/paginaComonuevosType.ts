@@ -180,32 +180,14 @@ export const paginaComonuevosType = defineType({
 
     defineField({ name: 'cierreTitulo', title: 'Título del cierre', type: 'string', group: 'cierre', validation: (r) => r.required() }),
     defineField({
-      name: 'acciones',
-      title: 'Tarjetas del cierre',
-      description: 'Una tarjeta por acción (comprar, vender), con su botón. Se muestran 2 por renglón en escritorio.',
-      type: 'array',
+      name: 'cierreTexto',
+      title: 'Texto del cierre',
+      description:
+        'A la derecha de este texto se muestra la tarjeta de contacto de Seminuevos (teléfono, horario y, cuando exista, WhatsApp), que se edita en "Página: Contacto", Directorio.',
+      type: 'text',
+      rows: 4,
       group: 'cierre',
-      of: [
-        defineArrayMember({
-          type: 'object',
-          name: 'accion',
-          fields: [
-            defineField({ name: 'titulo', title: 'Título', type: 'string', validation: (r) => r.required() }),
-            defineField({ name: 'texto', title: 'Texto', type: 'text', rows: 3, validation: (r) => r.required() }),
-            defineField({ name: 'boton', title: 'Texto del botón', type: 'string', validation: (r) => r.required() }),
-            defineField({
-              name: 'enlace',
-              title: 'Destino del botón (enlace)',
-              description:
-                'Por definir. Mientras esté vacío el botón no lleva a ningún lado. Cuando se defina, escribe aquí la dirección completa (por ejemplo https://wa.me/525536728897).',
-              type: 'url',
-              validation: (r) => r.uri({ scheme: ['http', 'https', 'tel', 'mailto'], allowRelative: true }),
-            }),
-          ],
-          preview: { select: { title: 'titulo', subtitle: 'boton' } },
-        }),
-      ],
-      validation: (r) => r.required().min(1),
+      validation: (r) => r.required(),
     }),
   ],
   preview: { prepare: () => ({ title: 'Página: Comonuevos' }) },

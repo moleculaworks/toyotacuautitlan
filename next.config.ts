@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { URL_CATALOGO_SEMINUEVOS } from "./lib/enlaces";
 
 // Cabeceras de seguridad básicas para todas las rutas. Vercel ya agrega
 // Strict-Transport-Security. No se incluye Content-Security-Policy a propósito:
@@ -28,11 +29,14 @@ const nextConfig: NextConfig = {
   // La sección se llamaba /servicio y pasó a /postventa (10 nov 2026): se conservan los enlaces
   // viejos (permanentes) por si alguien guardó o compartió alguno. "Financiamiento" ya no tiene
   // página propia: /financiamiento lleva a Planes y Arrendamientos (redirección temporal, para
-  // poder darle otro uso a esa URL más adelante).
+  // poder darle otro uso a esa URL más adelante). El catálogo de seminuevos vive en Mercado Libre (2 dic 2026):
+  // la página provisional /seminuevos/catalogo se eliminó y quien tenga esa dirección llega a la tienda (temporal,
+  // por si algún día el catálogo vuelve a ser una página del sitio).
   async redirects() {
     return [
       { source: "/servicio/:path*", destination: "/postventa/:path*", permanent: true },
       { source: "/financiamiento", destination: "/financiamiento/planes-y-arrendamientos", permanent: false },
+      { source: "/seminuevos/catalogo", destination: URL_CATALOGO_SEMINUEVOS, permanent: false },
     ];
   },
   async headers() {

@@ -249,8 +249,7 @@ export async function getPaginaComonuevos() {
       requisitos[] { _key, titulo, texto, icono },
       inspeccionTitulo, inspeccionTexto,
       inspeccionGrupos[] { _key, titulo, puntos[] { _key, titulo, texto } },
-      cierreTitulo,
-      acciones[] { _key, titulo, texto, boton, enlace }
+      cierreTitulo, cierreTexto
     }
   `)
 }

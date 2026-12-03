@@ -2,9 +2,10 @@ import type { Metadata } from 'next'
 import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import { getPaginaComonuevos } from '@/lib/sanity/queries'
+import { getConfiguracion, getPaginaComonuevos, getPaginaContacto } from '@/lib/sanity/queries'
+import { datosContacto, departamentoPorClave } from '@/lib/contacto'
+import TarjetaDepartamento from '@/components/contacto/TarjetaDepartamento'
 import SectionHero from '@/components/ui/SectionHero'
-import Button from '@/components/ui/Button'
 import IconoGenerico from '@/components/ui/IconoGenerico'
 import HighlightIcon, { TAMANO_ICONO_BENEFICIOS } from '@/components/ui/HighlightIcon'
 
@@ -44,16 +45,17 @@ type Ventaja = { _key: string; titulo: string; texto: string; imagenAlt?: string
 type Requisito = { _key: string; titulo: string; texto: string; icono?: string }
 type Punto = { _key: string; titulo: string; texto: string }
 type GrupoInspeccion = { _key: string; titulo: string; puntos: Punto[] }
-type Accion = { _key: string; titulo: string; texto: string; boton: string; enlace?: string }
 
 export default async function ComonuevosPage() {
-  const p = await getPaginaComonuevos()
+  const [p, contactoPagina, configuracion] = await Promise.all([getPaginaComonuevos(), getPaginaContacto(), getConfiguracion()])
   if (!p) notFound()
 
   const ventajas: Ventaja[] = p.ventajas ?? []
   const requisitos: Requisito[] = p.requisitos ?? []
   const grupos: GrupoInspeccion[] = p.inspeccionGrupos ?? []
-  const acciones: Accion[] = p.acciones ?? []
+  // Contacto del cierre: sale de la tarjeta "Seminuevos / Comonuevos" del directorio de "Página: Contacto".
+  const contacto = datosContacto(configuracion)
+  const area = departamentoPorClave(contactoPagina?.departamentos, 'comonuevos')
 
   return (
     <div className="bg-background text-foreground antialiased">
@@ -160,31 +162,22 @@ export default async function ComonuevosPage() {
         </div>
       </section>
 
-      <section id="acciones" className="bg-white pt-20 pb-20 max-desktop:pt-[52px] max-desktop:pb-[52px]">
-        <div className={contenedor}>
-          <h2 className={h2}>{p.cierreTitulo}</h2>
-          <div className="mt-10 max-desktop:mt-8 grid grid-cols-2 max-desktop:grid-cols-1 gap-6">
-            {acciones.map((a) => (
-              <div key={a._key} className="border border-[#E8E8E8] bg-white p-8 max-desktop:p-6 flex flex-col">
-                <h3 className="text-[clamp(20px,2.5vw,26px)] font-semibold tracking-[-.02em] text-foreground leading-none">
-                  {a.titulo}
-                </h3>
-                <div className="w-7 h-[2px] bg-toyota-red mt-3.5" />
-                <p className="mt-5 text-[clamp(16px,1.2vw,18px)] text-[#555] leading-[1.7]">{a.texto}</p>
-                <div className="mt-auto pt-6">
-                  {/* Destino por definir (formulario, teléfono o WhatsApp): mientras el campo esté vacío, `#` */}
-                  <Button
-                    href={a.enlace || '#'}
-                    external={/^https?:\/\//.test(a.enlace || '')}
-                    variant="primary"
-                    className="w-full text-center text-base py-3.5"
-                  >
-                    {a.boton}
-                  </Button>
-                </div>
-              </div>
-            ))}
+      {/* Cierre como el de Seguros (2 dic 2026): texto a la izquierda y, a la derecha, la tarjeta de contacto del área,
+          que sale del directorio de "Página: Contacto" (clave `comonuevos`). */}
+      <section id="acciones" className="bg-white py-20 max-desktop:py-[52px]">
+        <div className={`${contenedor} flex items-center justify-between gap-12 max-desktop:flex-col max-desktop:items-start max-desktop:gap-8`}>
+          <div className="max-w-3xl">
+            <h2 className={h2}>{p.cierreTitulo}</h2>
+            {p.cierreTexto && (
+              <p className="mt-6 text-[clamp(16px,1.2vw,18px)] text-[#1a1a1a] leading-[1.7]">{p.cierreTexto}</p>
+            )}
           </div>
+          <TarjetaDepartamento
+            dep={area}
+            nombreRespaldo="Seminuevos / Comonuevos"
+            contacto={contacto}
+            className="w-full max-w-[460px] max-desktop:max-w-none shrink-0"
+          />
         </div>
       </section>
     </div>

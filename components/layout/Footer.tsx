@@ -4,7 +4,7 @@ import IconoExterno from "@/components/ui/IconoExterno";
 import HighlightIcon from "@/components/ui/HighlightIcon";
 import IconoRed from "@/components/ui/IconosRedes";
 import PieColumna from "@/components/layout/PieColumna";
-import { URL_PROTECCION_EXTENDIDA } from "@/lib/enlaces";
+import { URL_CATALOGO_SEMINUEVOS, URL_PROTECCION_EXTENDIDA } from "@/lib/enlaces";
 import { CATEGORIAS } from "@/lib/categorias";
 import { formatoTelefono, type DatosContacto } from "@/lib/contacto";
 
@@ -28,8 +28,8 @@ const COMPRA: EnlacePie[] = [
   { label: "Cotizar", href: "/cotizacion" },
   { label: "Planes y Arrendamientos", href: "/financiamiento/planes-y-arrendamientos" },
   { label: "Seguros", href: "/financiamiento/seguros" },
+  { label: "Catálogo de seminuevos", href: URL_CATALOGO_SEMINUEVOS, externo: true },
   { label: "Comonuevos", href: "/seminuevos/comonuevos" },
-  { label: "Catálogo de seminuevos", href: "/seminuevos/catalogo" },
 ];
 
 const POSTVENTA: EnlacePie[] = [
