@@ -29,7 +29,7 @@ export default function TarjetaDepartamento({ dep, nombreRespaldo, contacto, cla
       {/* El teléfono y el WhatsApp van dentro de los botones (ícono y número como texto del botón) */}
       <dl className="mt-6">
         <div>
-          <dt className={`${parrafo} text-[#555] leading-[1.7]`}>Horario</dt>
+          <dt className="mb-2 text-xs font-semibold uppercase tracking-[2.5px] text-[#555]">Horario</dt>
           <dd className="flex flex-col gap-3">
             {horarios.length > 0 ? (
               horarios.map((g) => (

@@ -5,6 +5,13 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-03 — Raúl (Claude Sonnet 5.5) (150)
+
+### Cambiado — "Horario" se lee como subtítulo en las tarjetas de contacto
+
+- En la tarjeta de área, "Horario" tenía el mismo tamaño que los días y se perdía. Ahora es una etiqueta pequeña en mayúsculas (12 px, semibold, gris, letras espaciadas). Aplica en Contacto, Seguros y Comonuevos, que comparten `components/contacto/TarjetaDepartamento.tsx`.
+- `SISTEMA-DE-DISENO.md` (y espejo de Obsidian): regla anotada y corregida la nota vieja de extensiones de muestra `000`.
+
 ## 2026-12-03 — Raúl (Claude Sonnet 5.5) (149)
 
 ### Documentado — reglas de fotos por versión y lista única de pendientes
