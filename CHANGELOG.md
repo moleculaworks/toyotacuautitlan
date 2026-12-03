@@ -14,6 +14,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 - **Tarjeta del directorio renombrada** a "Seminuevos / Comonuevos" (Contacto y Comonuevos dicen lo mismo).
 - **Menú Seminuevos y pie:** primero **Catálogo** (enlace externo a la tienda de Mercado Libre, `https://www.mercadolibre.com.mx/pagina/toyotacuautitln`, con ↗ y pestaña nueva) y debajo **Comonuevos**. La dirección vive en `lib/enlaces.ts`. Los desplegables de grupo (escritorio y móvil) ahora admiten enlaces externos.
 - **Se eliminó la página provisional `/seminuevos/catalogo`;** redirige (temporal, 307) a Mercado Libre desde `next.config.ts`.
+- **Subido y cargado en Sanity el 2 de diciembre de 2026** con el visto bueno de Raúl y **verificado en producción** (título, párrafo, tarjeta, nombre en Contacto, enlace a Mercado Libre y redirección 307).
 
 ## 2026-12-02 — Raúl (Claude Sonnet 5.5) (143)
 
