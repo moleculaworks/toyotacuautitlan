@@ -12,6 +12,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 - Cada modelo tiene el interruptor **"Sin prueba de manejo"** (campo `sinPruebaManejo`, apagado por defecto). Activado: sale de la lista de Prueba de manejo, sus versiones no muestran "Manéjalo" y en Cotización no se ofrece la casilla; se sigue cotizando y el resto del sitio no cambia. Lógica en `lib/prueba-manejo.ts`.
 - **Reemplaza la regla por categoría** del CHANGELOG 147. Activado en **GR Yaris y GR Corolla** (en Sanity, antes de subir el código, para que no reaparecieran).
 - **Ojo:** un modelo nuevo sin auto de prueba (por ejemplo otro GR) hay que marcarlo a mano.
+- Subido y verificado en producción el 2 de diciembre de 2026.
 
 ## 2026-12-02 — Raúl (Claude Sonnet 5.5) (147)
 
