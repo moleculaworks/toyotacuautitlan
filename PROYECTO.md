@@ -44,9 +44,57 @@
 
 ## 🔲 Pendiente
 
+### PENDIENTES VIGENTES AL 3 DE DICIEMBRE DE 2026 (ÚNICA LISTA AL DÍA; léelo primero)
+
+Revisados contra el código y Sanity ese día. `main` sincronizado, Vercel en READY, sin trabajo a medias. Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista.
+
+**A. Lo que sigue (acordado con Raúl)**
+1. **Aviso de privacidad:** hacer la página o el PDF y poner su dirección en Configuración, pestaña "Textos legales" (hoy vacía). El enlace sin destino sale en el pie, en Cotización, Prueba de manejo y Promociones. Falta el texto y quién lo revisa en lo legal.
+2. **Cita de servicio, rehacer** sobre la base de los formularios nuevos. La muestra actual **dice "¡Cita agendada!" sin enviar nada** y muestra un horario inventado ("Lun a Sáb 9:00 a 19:00, Dom 10:00 a 15:00") que contradice el real. Acordado en noviembre: bloque común, modelo con "Otro", año, tipo de servicio, kilometraje opcional, sin fecha ni horario; mover a `/postventa/cita-de-servicio` con redirección. **Por decidir:** el tipo de servicio acordado entonces (Mantenimiento, Diagnóstico, Garantía, Colisión / Hojalatería, Acción de servicio, Otro) no coincide con los 10 servicios del taller.
+
+**B. Formularios (Cotización, Prueba de manejo, Promociones)**
+3. **Destino de los envíos** (correo, CRM o ambos, y quién recibe cada uno). **Hoy no envían nada** (muestran "Formulario de muestra"). De esto dependen los puntos 4 a 6.
+4. **Confirmación con folio** (`/cotizacion/gracias`, `/prueba-de-manejo/gracias`, `/promociones/gracias`).
+5. **Antispam** (honeypot, límite por IP, captcha).
+6. **Medición** (UTM, `fbclid`/`gclid`, eventos en dataLayer, ID del Pixel de Meta, API de Conversiones). `origen` ya se captura, pero no se envía.
+7. **Financiamiento** (`/financiamiento/solicitud`) sin construir.
+8. La ruta `/api/cita` sigue existiendo solo para la muestra de Cita (valida y no guarda nada): se reemplaza al rehacerla.
+
+**C. Botones sin destino**
+9. Planes y Arrendamientos: "Cotizar ahora" de las tarjetas y "Quiero asesoría" (dependen del punto 7). Precios de servicio: los botones de agendar cita (dependen del punto 2).
+
+**D. Datos o confirmaciones de la agencia**
+10. Fecha de verificación de los datos de pago del Aviso a clientes (`pagoVerificadoEl`, vacía).
+11. **Probar las extensiones telefónicas** desde un iPhone y un Android (el botón las teclea solas; ajustar la pausa).
+12. WhatsApp de Seminuevos (cuando exista, en su tarjeta del directorio de Contacto).
+13. Confirmar que la agencia puede cumplir "o te propondrá una opción similar" del aviso del auto de prueba (editable en "Página: Prueba de manejo").
+14. Primera promoción (hoy 0 en Sanity; imagen 1080 × 1080) y poner `USAR_MUESTRA = false` en `app/promociones/page.tsx`.
+
+**E. Páginas por construir**
+15. **Inicio** (la portada actual es provisional) y **Acciones de servicio** (provisional). Nacen con textos, descripción, imagen para compartir y noindex editables.
+
+**F. Antes del lanzamiento**
+16. Dominio propio (y actualizar la URL del webhook de Sanity), reemplazar el WordPress, sitemap dinámico (omitir noindex y provisionales) y quitar `Disallow: /` de `app/robots.ts`.
+17. Pruebas en celulares reales y Core Web Vitals.
+18. Seguridad: CSP primero en modo Report-Only, Dependabot, roles de Sanity como Editor, respaldos, permisos en Vercel; Sanity 6.
+
+**G. Mantenimiento periódico**
+19. Precios contra toyota.mx (solo Sanity; última revisión 1 de diciembre). Al publicar un modelo sin auto de prueba, activar "Sin prueba de manejo".
+20. Fichas técnicas nuevas (casos abiertos: Corolla y Tundra HEV en toyota.mx) e imágenes huérfanas en Sanity tras reemplazar fotos o colores.
+
+**H. Menores**
+21. Texto alternativo fijo "vista trasera ¾" de la imagen de rendimiento; el título del hero de Planes roza el auto a 1440 px; decidir si el texto corrido pasa de `#1A1A1A` a `#000`; al abrir el menú móvil con inercia de scroll puede quedar un hueco de pocos píxeles; ESLint sin archivo de configuración; opcional `npx sanity schema deploy`.
+
+### Reglas al cambiar contenido en el Studio (3 de diciembre de 2026)
+
+- **Foto de versión:** recortada sobre blanco, 800 × 450; sirve sola para la página del modelo, Cotización y Prueba de manejo.
+- **Modelos con dos motorizaciones** (Corolla, Yaris Sedán, Corolla Cross, Tacoma y la tarjeta de RAV4 PHEV en RAV4 HEV): foto, precio y características de versiones compartidas se cambian **en los dos documentos**.
+- **Contactos:** el directorio de "Página: Contacto" alimenta Seguros, Comonuevos y Refacciones: editar esas tarjetas, no borrarlas ni recrearlas.
+- **Precios:** solo en Sanity.
+
 ### ESTADO AL CIERRE DEL 21 DE NOVIEMBRE DE 2026 (historial; el cierre vigente es el del 2 de diciembre, abajo)
 
-**CIERRE DEL 2 DE DICIEMBRE DE 2026 (LÉELO PRIMERO; CHANGELOG 142 a 148).** `main` sincronizado con GitHub (último commit de código `fdc840e`), sin ramas extra, Vercel en READY, Sanity al día; solo quedan sin seguimiento `app/preview-borrador/` y `app/preview-iconos/`. **Hecho hoy:** (142) 10 servicios del taller editables en "Página: Cita de servicio"; (143) contactos reales por área en el directorio de Contacto (fuente única; Seguros, Comonuevos y Refacciones leen de ahí); (144) cierre de Comonuevos con contacto, catálogo de seminuevos en Mercado Libre (menú y pie) y `/seminuevos/catalogo` redirigida; (145) **formularios de Cotización y Prueba de manejo** (un componente, dos direcciones; "Cotízalo" y "Manéjalo" conectados; textos en Sanity); (146) aviso del auto de prueba editable, `/api/cotizacion` eliminada y `/api/cita` sin datos en registros; (147 y 148) interruptor "Sin prueba de manejo" por modelo (activado en los dos GR).
+**CIERRE DEL 2 DE DICIEMBRE DE 2026 (qué se hizo; CHANGELOG 142 a 148).** `main` sincronizado con GitHub (último commit de código `fdc840e`), sin ramas extra, Vercel en READY, Sanity al día; solo quedan sin seguimiento `app/preview-borrador/` y `app/preview-iconos/`. **Hecho hoy:** (142) 10 servicios del taller editables en "Página: Cita de servicio"; (143) contactos reales por área en el directorio de Contacto (fuente única; Seguros, Comonuevos y Refacciones leen de ahí); (144) cierre de Comonuevos con contacto, catálogo de seminuevos en Mercado Libre (menú y pie) y `/seminuevos/catalogo` redirigida; (145) **formularios de Cotización y Prueba de manejo** (un componente, dos direcciones; "Cotízalo" y "Manéjalo" conectados; textos en Sanity); (146) aviso del auto de prueba editable, `/api/cotizacion` eliminada y `/api/cita` sin datos en registros; (147 y 148) interruptor "Sin prueba de manejo" por modelo (activado en los dos GR).
 
 **Lo que sigue (acordado por Raúl para mañana):** 1) **Aviso de privacidad** (página o PDF; su dirección va en Configuración, pestaña "Textos legales"; hoy `#`; sale en el pie y en los formularios). 2) **Cita de servicio** rehecha sobre la base de los formularios: bloque común, modelo con "Otro", año, tipo de servicio (alinear con los 10 servicios del taller), kilometraje opcional, sin fecha ni horario; mover a `/postventa/cita-de-servicio` con redirección; **la muestra actual dice "¡Cita agendada!" sin enviar nada**. **Siguen pendientes:** destino de los envíos de los formularios (correo, CRM o ambos; hoy no envían) y la confirmación con folio; probar las extensiones telefónicas con el conmutador desde iPhone y Android; WhatsApp de Seminuevos; lo demás de la lista de abajo.
 

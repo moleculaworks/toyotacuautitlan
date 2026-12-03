@@ -5,6 +5,13 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-03 — Raúl (Claude Sonnet 5.5) (149)
+
+### Documentado — reglas de fotos por versión y lista única de pendientes
+
+- **Solo documentación.** En `PROYECTO.md` (y su espejo de Obsidian) hay un bloque nuevo **"Pendientes vigentes al 3 de diciembre de 2026"** (única lista al día, revisada contra el código y Sanity) y **"Reglas al cambiar contenido en el Studio"**.
+- Guía de imágenes (Obsidian, `guia-imagenes-por-modelo.md`): foto de versión recortada sobre blanco, 800 × 450, sin recorte del Studio; se reutiliza sola en Cotización y Prueba de manejo; en modelos con dos motorizaciones se cambia en los dos documentos. Verificado: las 61 fotos de versión publicadas miden 800 × 450 con fondo blanco.
+
 ## 2026-12-02 — Raúl (Claude Sonnet 5.5) (148)
 
 ### Cambiado — "Sin prueba de manejo" se controla desde Sanity
