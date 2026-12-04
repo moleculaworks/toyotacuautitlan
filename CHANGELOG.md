@@ -5,6 +5,13 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-03 — Raúl (Claude Sonnet 5.5) (155)
+
+### Documentado — traspaso al cierre del 3 de diciembre
+
+- Solo documentación. Lista de pendientes puesta al día en `PROYECTO.md` (y su copia en Obsidian): sigue **Cita de servicio**; el aviso de privacidad queda en revisión legal. Nota nueva `seccion-aviso-de-privacidad.md` en Obsidian.
+- El texto del aviso se cargó en Sanity y se verificó en producción (página y enlaces).
+
 ## 2026-12-03 — Raúl (Claude Sonnet 5.5) (154)
 
 ### Agregado — Aviso de privacidad

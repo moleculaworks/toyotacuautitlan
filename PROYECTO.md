@@ -46,11 +46,13 @@
 
 ### PENDIENTES VIGENTES AL 3 DE DICIEMBRE DE 2026 (ÚNICA LISTA AL DÍA; léelo primero)
 
-Revisados contra el código y Sanity ese día. `main` sincronizado, Vercel en READY, sin trabajo a medias. Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista.
+Actualizada al final del 3 de diciembre. `main` sincronizado (último código `d6eb85b`), sin ramas extra ni trabajo a medias, Sanity al día; solo quedan sin seguimiento `app/preview-borrador/` y `app/preview-iconos/`. Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista.
 
-**A. Lo que sigue (acordado con Raúl)**
+**Hecho el 3 de diciembre (CHANGELOG 149 a 155):** etiqueta HORARIO en las tarjetas de contacto (150); línea de extensiones separada del botón (151); Refacciones rehecha con tarjeta de horario y contacto, entrega a domicilio con ícono nuevo y garantía de 1 año como primer punto (152, 153); **aviso de privacidad publicado** y enlazado en pie y formularios (154).
+
+**A. Lo que sigue: Cita de servicio** (punto 2; no empezar sin que Raúl lo pida). El punto 1 queda solo en revisión legal.
 1. **Aviso de privacidad: PUBLICADO el 3 dic (CHANGELOG 154)** en `/aviso-de-privacidad`. Queda que lo revise quien lleve lo legal (no bloquea): menciona al IFAI y artículos de la ley anterior a marzo de 2025; pide autorización "expresa" y los formularios no tienen casilla; confirmar que `atencionaclientes@toyotacuautitlan.com.mx` recibe correo y que el domicilio está bien escrito; erratas ("deseé", "ESPECIFICOS", "ingresos Mensuales", falta un punto tras "datos de su automóvil"). Raúl decidió no agregar apartado de cookies; si se instala el Pixel de Meta, volver a revisarlo.
-2. **Cita de servicio, rehacer** sobre la base de los formularios nuevos. La muestra actual **dice "¡Cita agendada!" sin enviar nada** y muestra un horario inventado ("Lun a Sáb 9:00 a 19:00, Dom 10:00 a 15:00") que contradice el real. Acordado en noviembre: bloque común, modelo con "Otro", año, tipo de servicio, kilometraje opcional, sin fecha ni horario; mover a `/postventa/cita-de-servicio` con redirección. **Por decidir:** el tipo de servicio acordado entonces (Mantenimiento, Diagnóstico, Garantía, Colisión / Hojalatería, Acción de servicio, Otro) no coincide con los 10 servicios del taller.
+2. **Cita de servicio, rehacer** sobre la base de los formularios nuevos. La muestra actual **dice "¡Cita agendada!" sin enviar nada** y muestra un horario inventado ("Lun a Sáb 9:00 a 19:00, Dom 10:00 a 15:00") que contradice el real. Acordado en noviembre: bloque común, modelo con "Otro", año, tipo de servicio, kilometraje opcional, sin fecha ni horario; mover a `/postventa/cita-de-servicio` con redirección. **Por decidir:** el tipo de servicio acordado entonces (Mantenimiento, Diagnóstico, Garantía, Colisión / Hojalatería, Acción de servicio, Otro) no coincide con los 10 servicios del taller. Al rehacerla, usar la misma línea de aviso de privacidad de los otros formularios (hoy la muestra dice "Consulta nuestro aviso de privacidad").
 
 **B. Formularios (Cotización, Prueba de manejo, Promociones)**
 3. **Destino de los envíos** (correo, CRM o ambos, y quién recibe cada uno). **Hoy no envían nada** (muestran "Formulario de muestra"). De esto dependen los puntos 4 a 6.
@@ -84,6 +86,7 @@ Revisados contra el código y Sanity ese día. `main` sincronizado, Vercel en RE
 
 **H. Menores**
 21. Texto alternativo fijo "vista trasera ¾" de la imagen de rendimiento; el título del hero de Planes roza el auto a 1440 px; decidir si el texto corrido pasa de `#1A1A1A` a `#000`; al abrir el menú móvil con inercia de scroll puede quedar un hueco de pocos píxeles; ESLint sin archivo de configuración; opcional `npx sanity schema deploy`.
+22. **Propuestas mías sin respuesta de Raúl (no aplicar sin su sí):** poner en el Studio, bajo los campos de foto de versión, las reglas (recortada en blanco; cambiar en los dos documentos); que "Cotízalo" desde un modelo de gasolina cambie al modelo HEV en las versiones híbridas (hoy queda, por ejemplo, modelo "Corolla" y versión "LE HEV").
 
 ### Reglas al cambiar contenido en el Studio (3 de diciembre de 2026)
 
@@ -91,6 +94,8 @@ Revisados contra el código y Sanity ese día. `main` sincronizado, Vercel en RE
 - **Modelos con dos motorizaciones** (Corolla, Yaris Sedán, Corolla Cross, Tacoma y la tarjeta de RAV4 PHEV en RAV4 HEV): foto, precio y características de versiones compartidas se cambian **en los dos documentos**.
 - **Contactos:** el directorio de "Página: Contacto" alimenta Seguros, Comonuevos y Refacciones: editar esas tarjetas, no borrarlas ni recrearlas.
 - **Precios:** solo en Sanity.
+- **Refacciones:** textos, entrega y los 4 puntos en "Página: Refacciones"; horario, teléfonos y WhatsApp en "Página: Contacto", tarjeta de Refacciones.
+- **Aviso de privacidad:** "Página: Aviso de privacidad" (texto legal: solo la versión que entregue la agencia). En Configuración, "dirección del enlace" se deja vacía.
 
 ### ESTADO AL CIERRE DEL 21 DE NOVIEMBRE DE 2026 (historial; el cierre vigente es el del 2 de diciembre, abajo)
 
