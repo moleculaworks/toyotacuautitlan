@@ -69,7 +69,6 @@ Revisados contra el código y Sanity ese día. `main` sincronizado, Vercel en RE
 12. WhatsApp de Seminuevos (cuando exista, en su tarjeta del directorio de Contacto).
 13. Confirmar que la agencia puede cumplir "o te propondrá una opción similar" del aviso del auto de prueba (editable en "Página: Prueba de manejo").
 14. Primera promoción (hoy 0 en Sanity; imagen 1080 × 1080) y poner `USAR_MUESTRA = false` en `app/promociones/page.tsx`.
-- **Refacciones (3 dic):** confirmar si la **garantía de 1 año** tiene condiciones (por ejemplo, instalación en el taller) y de dónde salió la referencia del ícono de entrega (si es de un banco de íconos, revisar su licencia).
 
 **E. Páginas por construir**
 15. **Inicio** (la portada actual es provisional) y **Acciones de servicio** (provisional). Nacen con textos, descripción, imagen para compartir y noindex editables.

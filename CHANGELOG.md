@@ -5,6 +5,13 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-03 — Raúl (Claude Sonnet 5.5) (153)
+
+### Contenido — alcance de la garantía de refacciones
+
+- El punto "Garantía de 1 año" de Refacciones ahora dice que cubre **defectos de material o fabricación** (dato confirmado por la agencia vía Raúl). Publicado en Sanity.
+- El ícono de entrega no requiere licencia (confirmado). Se cierran los dos pendientes del 152.
+
 ## 2026-12-03 — Raúl (Claude Sonnet 5.5) (152)
 
 ### Cambiado — Refacciones: tarjeta de contacto con horario, entrega a domicilio y garantía
