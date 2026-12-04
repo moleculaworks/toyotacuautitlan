@@ -290,7 +290,7 @@ export async function getPaginaContacto() {
       ubicacionTitulo, ubicacionNombre, mapaIncrustado, googleMapsEnlace, wazeEnlace,
       directorioTitulo, directorioTexto,
       departamentos[] {
-        _key, nombre, telefonoPropio, extensiones, extension, canalWhatsapp, whatsappPropio,
+        _key, nombre, descripcion, telefonoPropio, extensiones, extension, canalWhatsapp, whatsappPropio,
         horarios[] { _key, titulo, lineas[] { _key, dias, horas } }
       }
     }

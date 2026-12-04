@@ -64,6 +64,7 @@ export type GrupoHorario = { _key: string; titulo?: string; lineas: LineaHorario
 export type Departamento = {
   _key: string
   nombre: string
+  descripcion?: string // frase corta; hoy solo la usa la tarjeta ancha de Atención a clientes
   telefonoPropio?: string
   extensiones?: string[]
   extension?: string // campo anterior (una sola extensión); se lee si `extensiones` está vacío
@@ -91,7 +92,7 @@ export function contactoDeDepartamento(dep: Departamento | undefined, d: DatosCo
   }
 }
 
-// Las páginas de Seguros, Comonuevos y Refacciones buscan su área por la clave de la tarjeta (`_key`): no borrar
+// Las páginas de Seguros, Comonuevos, Refacciones, Contacto (Atención a clientes) y Aviso a clientes buscan su área por la clave de la tarjeta (`_key`): no borrar
 // ni recrear esas tarjetas en el Studio, solo editarlas.
 export const departamentoPorClave = (deps: Departamento[] | undefined | null, clave: string) =>
   deps?.find((x) => x._key === clave)

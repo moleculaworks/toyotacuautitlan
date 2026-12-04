@@ -11,10 +11,10 @@ export const TEXTOS_AVISO = {
   heroAlt: 'Toyota Cuautitlán, aviso a clientes',
   introDestacado: 'Estamos contigo cuidando tu seguridad.',
   intro:
-    'Se han detectado intentos de fraude en los que algunas personas se hacen pasar por Toyota Cuautitlán para solicitar pagos a cuentas no oficiales. Aquí encuentras los únicos canales y datos de pago de la agencia.',
+    'Se han detectado intentos de fraude en los que algunas personas se hacen pasar por Toyota Cuautitlán para solicitar pagos a cuentas no oficiales. Aquí encuentras los canales y datos de pago oficiales de la agencia.',
   consejosTitulo: 'Para que siempre estés protegido',
   canalesTitulo: 'Conoce nuestros canales oficiales de comunicación',
-  canalesTexto: 'Cualquier sitio web, perfil o número distinto a los siguientes podría ser fraudulento.',
+  canalesTexto: 'Cualquier sitio web, perfil o número que no esté publicado en este sitio podría ser fraudulento.',
   pagoTitulo: 'Realiza tus pagos únicamente a la cuenta oficial',
   pagoAviso: 'No deposites a cuentas enviadas por llamadas o mensajes no verificados.',
   pagoNota: 'Verifica siempre nuestros canales antes de compartir cualquier información.',

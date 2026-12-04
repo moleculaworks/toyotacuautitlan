@@ -5,6 +5,14 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-04 — Raúl (Claude Sonnet 5.5) (156)
+
+### Agregado — Atención a clientes y tarjetas completas en Aviso a clientes
+
+- **Contacto:** tarjeta nueva de **Atención a clientes** (55 5870 6690 ext. 1004 y 1011, WhatsApp 55 2952 9631, mismo horario que Ventas), primera del directorio y a todo lo ancho, con una frase propia (campo nuevo "Frase de la tarjeta"). Las extensiones son las mismas de Seminuevos / Comonuevos porque contestan las mismas personas.
+- **Aviso a clientes:** las tarjetas de solo WhatsApp y Recepción pasan a ser las tarjetas completas de Ventas, Servicio y Atención a clientes, leídas del directorio de Contacto. Servicio muestra ahí solo el horario de citas (Contacto conserva citas y taller). De 880 a 1279 px van una por renglón.
+- **Textos:** "Cualquier sitio web, perfil o número que no esté publicado en este sitio podría ser fraudulento", enlace "Consulta todos los números oficiales en Contacto" e introducción con "canales y datos de pago oficiales".
+
 ## 2026-12-03 — Raúl (Claude Sonnet 5.5) (155)
 
 ### Documentado — traspaso al cierre del 3 de diciembre

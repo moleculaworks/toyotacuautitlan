@@ -48,6 +48,8 @@
 
 Actualizada al final del 3 de diciembre. `main` sincronizado (último código `d6eb85b`), sin ramas extra ni trabajo a medias, Sanity al día; solo quedan sin seguimiento `app/preview-borrador/` y `app/preview-iconos/`. Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista.
 
+**Hecho el 4 de diciembre (CHANGELOG 156):** tarjeta de **Atención a clientes** en Contacto (a todo lo ancho) y tarjetas completas de Ventas, Servicio y Atención a clientes en Aviso a clientes, con sus textos ajustados.
+
 **Hecho el 3 de diciembre (CHANGELOG 149 a 155):** etiqueta HORARIO en las tarjetas de contacto (150); línea de extensiones separada del botón (151); Refacciones rehecha con tarjeta de horario y contacto, entrega a domicilio con ícono nuevo y garantía de 1 año como primer punto (152, 153); **aviso de privacidad publicado** y enlazado en pie y formularios (154).
 
 **A. Lo que sigue: Cita de servicio** (punto 2; no empezar sin que Raúl lo pida). El punto 1 queda solo en revisión legal.

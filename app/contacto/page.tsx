@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { getConfiguracion, getPaginaContacto } from '@/lib/sanity/queries'
-import { datosContacto, formatoTelefono, type Departamento } from '@/lib/contacto'
+import { datosContacto, departamentoPorClave, formatoTelefono, type Departamento } from '@/lib/contacto'
 import Link from 'next/link'
 import SectionHero from '@/components/ui/SectionHero'
 import Button from '@/components/ui/Button'
@@ -53,6 +53,9 @@ export default async function ContactoPage() {
   // El WhatsApp de Ventas y el de Servicio son los de la configuración (los mismos del menú); otro número se
   // escribe en el propio departamento.
   const departamentos: Departamento[] = p.departamentos ?? []
+  // Atención a clientes es el contacto general (4 dic 2026): va primero y a todo lo ancho, sin importar su lugar en el Studio.
+  const atencion = departamentoPorClave(departamentos, 'atencion')
+  const areas = departamentos.filter((dep) => dep !== atencion)
   const lineasDireccion = d.direccion.split('\n').filter(Boolean)
 
   return (
@@ -150,7 +153,10 @@ export default async function ContactoPage() {
             <p className="mt-4 text-[clamp(16px,1.2vw,18px)] text-[#1a1a1a] leading-[1.7]">{p.directorioTexto}</p>
           )}
           <div className="mt-12 max-desktop:mt-9 grid grid-cols-2 max-desktop:grid-cols-1 gap-6">
-            {departamentos.map((dep) => (
+            {atencion && (
+              <TarjetaDepartamento dep={atencion} nombreRespaldo="Atención a clientes" contacto={d} ancha className="col-span-2 max-desktop:col-span-1" />
+            )}
+            {areas.map((dep) => (
               <TarjetaDepartamento key={dep._key} dep={dep} nombreRespaldo={dep.nombre} contacto={d} />
             ))}
           </div>

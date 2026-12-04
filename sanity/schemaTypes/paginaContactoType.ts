@@ -108,7 +108,7 @@ export const paginaContactoType = defineType({
       name: 'departamentos',
       title: 'Departamentos',
       description:
-        'Una tarjeta por departamento, en el orden en que se muestran. El teléfono es el general de "Configuración del sitio" salvo que el área tenga el suyo. IMPORTANTE: las páginas de Seguros, Comonuevos y Refacciones muestran los contactos de su tarjeta de aquí; edítalas, pero no las borres ni las vuelvas a crear.',
+        'Una tarjeta por departamento, en el orden en que se muestran. El teléfono es el general de "Configuración del sitio" salvo que el área tenga el suyo. IMPORTANTE: las páginas de Seguros, Comonuevos, Refacciones y Aviso a clientes (Ventas, Servicio y Atención a clientes) muestran los contactos de su tarjeta de aquí; edítalas, pero no las borres ni las vuelvas a crear. Atención a clientes se muestra primero y a todo lo ancho.',
       type: 'array',
       group: 'directorio',
       of: [
@@ -117,6 +117,12 @@ export const paginaContactoType = defineType({
           name: 'departamento',
           fields: [
             defineField({ name: 'nombre', title: 'Nombre del departamento', type: 'string', validation: (r) => r.required() }),
+            defineField({
+              name: 'descripcion',
+              title: 'Frase de la tarjeta (opcional)',
+              description: 'Solo se muestra en la tarjeta ancha de Atención a clientes.',
+              type: 'string',
+            }),
             defineField({
               name: 'telefonoPropio',
               title: 'Teléfono propio del área (opcional)',

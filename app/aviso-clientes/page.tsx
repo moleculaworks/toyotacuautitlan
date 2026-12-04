@@ -1,22 +1,23 @@
 import type { Metadata } from 'next'
 import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
-import { getConfiguracion, getPaginaAvisoClientes } from '@/lib/sanity/queries'
-import { datosContacto } from '@/lib/contacto'
+import { getConfiguracion, getPaginaAvisoClientes, getPaginaContacto } from '@/lib/sanity/queries'
+import { datosContacto, departamentoPorClave } from '@/lib/contacto'
 import { CONSEJOS, TEXTOS_AVISO, fechaLarga, textosAviso, usuarioDeRed, type Consejo } from '@/lib/aviso-clientes'
 import { SITE_URL } from '@/lib/site'
 import { placeholders } from '@/lib/data/financiamiento'
 import SectionHero from '@/components/ui/SectionHero'
-import BotonContacto from '@/components/ui/BotonContacto'
+import TarjetaDepartamento from '@/components/contacto/TarjetaDepartamento'
+import Link from 'next/link'
 import HighlightIcon, { TAMANO_ICONO_BENEFICIOS } from '@/components/ui/HighlightIcon'
 import IconoGenerico from '@/components/ui/IconoGenerico'
 import IconoRed from '@/components/ui/IconosRedes'
 
-// PROPUESTA (21 nov 2026), sin subir a git. Apoya la campaña contra el fraude por suplantación de la agencia (reemplaza
+// Publicada (21 nov 2026). Apoya la campaña contra el fraude por suplantación de la agencia (reemplaza
 // la sección "Aviso Clientes" del sitio anterior). Misma estructura de las demás secciones: portada, introducción con
-// frase en negrita, consejos con íconos (franja oscura), canales oficiales (tarjetas con BotonContacto) y datos de pago
+// frase en negrita, consejos con íconos (franja oscura), canales oficiales (las tarjetas completas del directorio de Contacto) y datos de pago
 // (franja gris, en dos columnas). Sin franja final de "reportar": recepción no tiene un proceso definido para recibir
-// reportes. Los textos se editan en Sanity ("Página: Aviso a clientes"); los números de
-// contacto y las redes salen de "Configuración del sitio" para no repetirlos. Los datos bancarios viven SOLO en Sanity.
+// reportes. Los textos se editan en Sanity ("Página: Aviso a clientes"); los contactos
+// salen del directorio de "Página: Contacto" y las redes de "Configuración del sitio", para no repetirlos. Los datos bancarios viven SOLO en Sanity.
 // La dirección es la misma del sitio anterior (/aviso-clientes) para que los enlaces de la campaña sigan funcionando.
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -48,7 +49,7 @@ const tarjeta = 'border border-[#E8E8E8] bg-white p-8 max-desktop:p-6 flex flex-
 const enlaceRed = 'inline-flex items-center gap-3 py-1.5 text-[clamp(16px,1.2vw,18px)] font-semibold text-foreground hover:underline'
 
 export default async function AvisoClientesPage() {
-  const [p, configuracion] = await Promise.all([getPaginaAvisoClientes(), getConfiguracion()])
+  const [p, configuracion, contactoPagina] = await Promise.all([getPaginaAvisoClientes(), getConfiguracion(), getPaginaContacto()])
   const t = textosAviso(p)
   const contacto = datosContacto(configuracion)
   const consejos: Consejo[] = p?.consejos?.length ? p.consejos : CONSEJOS
@@ -80,6 +81,20 @@ export default async function AvisoClientesPage() {
     { red: 'tiktok', nombre: 'TikTok', href: contacto.redes.tiktok, usuario: usuarioDeRed(contacto.redes.tiktok, true) },
   ] as const
   const dominio = SITE_URL.replace(/^https?:\/\//, '')
+  // Las tres áreas que se muestran como canales (4 dic 2026), con la misma tarjeta del directorio de Contacto.
+  const canales = [
+    { clave: 'ventas', nombre: 'Ventas' },
+    { clave: 'servicio', nombre: 'Servicio' },
+    { clave: 'atencion', nombre: 'Atención a clientes' },
+  ]
+  // En esta página Servicio muestra solo el horario de citas, sin subtítulo, para verse igual que las otras dos tarjetas
+  // (4 dic 2026). En Contacto siguen los dos horarios (citas y taller). Si el grupo se recrea en el Studio, se toma el primero.
+  const departamento = (clave: string) => {
+    const dep = departamentoPorClave(contactoPagina?.departamentos, clave)
+    if (clave !== 'servicio' || !dep?.horarios?.length) return dep
+    const citas = dep.horarios.find((g) => g._key === 'servicio-citas') ?? dep.horarios[0]
+    return { ...dep, horarios: [{ ...citas, titulo: undefined }] }
+  }
 
   return (
     <div className="bg-background text-foreground antialiased">
@@ -125,30 +140,25 @@ export default async function AvisoClientesPage() {
           <h2 className={h2}>{t.canalesTitulo}</h2>
           <p className="mt-4 text-[clamp(16px,1.2vw,18px)] text-[#1a1a1a] leading-[1.7]">{t.canalesTexto}</p>
 
-          {/* Los números salen de "Configuración del sitio": el mismo que usan el menú, el pie y Contacto. */}
-          <div className="mt-10 max-desktop:mt-8 grid grid-cols-3 max-desktop:grid-cols-1 gap-6">
-            <div className={tarjeta}>
-              <h3 className="text-lg font-semibold text-foreground tracking-tight">Ventas</h3>
-              <p className="mt-3 text-[clamp(16px,1.2vw,18px)] text-[#555] leading-[1.7]">WhatsApp oficial de Ventas.</p>
-              <div className="mt-auto pt-6">
-                <BotonContacto tipo="whatsapp" numero={contacto.whatsappVentas} accion="Escribir por WhatsApp" contexto="Ventas" />
-              </div>
-            </div>
-            <div className={tarjeta}>
-              <h3 className="text-lg font-semibold text-foreground tracking-tight">Servicio</h3>
-              <p className="mt-3 text-[clamp(16px,1.2vw,18px)] text-[#555] leading-[1.7]">WhatsApp oficial de Servicio.</p>
-              <div className="mt-auto pt-6">
-                <BotonContacto tipo="whatsapp" numero={contacto.whatsappServicio} accion="Escribir por WhatsApp" contexto="Servicio" />
-              </div>
-            </div>
-            <div className={tarjeta}>
-              <h3 className="text-lg font-semibold text-foreground tracking-tight">Recepción</h3>
-              <p className="mt-3 text-[clamp(16px,1.2vw,18px)] text-[#555] leading-[1.7]">Teléfono general de la agencia.</p>
-              <div className="mt-auto pt-6">
-                <BotonContacto tipo="telefono" numero={contacto.telefono} accion="Llamar" contexto="Recepción" />
-              </div>
-            </div>
+          {/* Horario, teléfono con extensión y WhatsApp salen del directorio de "Página: Contacto": un solo lugar para editarlos. */}
+          <div className="mt-10 max-desktop:mt-8 grid grid-cols-1 xl:grid-cols-3 gap-6">
+            {canales.map((c) => (
+              <TarjetaDepartamento
+                key={c.clave}
+                dep={departamento(c.clave)}
+                nombreRespaldo={c.nombre}
+                contacto={contacto}
+                filaEnMedianas
+              />
+            ))}
           </div>
+          <p className="mt-6 text-[clamp(16px,1.2vw,18px)] text-[#1a1a1a] leading-[1.7]">
+            ¿Buscas otra área? Consulta todos los números oficiales en{' '}
+            <Link href="/contacto#directorio" className="font-semibold text-toyota-red hover:underline">
+              Contacto
+            </Link>
+            .
+          </p>
 
           <div className="mt-6 grid grid-cols-2 max-desktop:grid-cols-1 gap-6">
             <div className={tarjeta}>

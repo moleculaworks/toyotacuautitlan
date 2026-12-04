@@ -3,9 +3,9 @@ import { noIndexField, seoImagenField } from './camposSeo'
 
 // Página /aviso-clientes (documento único, sin lista: ver sanity/structure.ts), 21 nov 2026. Apoya la campaña contra
 // el fraude por suplantación de la agencia: consejos, canales oficiales y datos de pago (sin franja final de reportes:
-// recepción no tiene un proceso definido para recibirlos). Los números de contacto
-// (teléfono, WhatsApp de Ventas y de Servicio) y las redes sociales NO se repiten aquí: salen de "Configuración
-// del sitio", para que esta página, el pie y Contacto nunca digan cosas distintas. Cada campo vacío usa el texto
+// recepción no tiene un proceso definido para recibirlos). Los contactos (tarjetas de
+// Ventas, Servicio y Atención a clientes) salen del directorio de "Página: Contacto" y las redes sociales de
+// "Configuración del sitio": no se repiten aquí, para que el sitio nunca diga cosas distintas. Cada campo vacío usa el texto
 // de siempre (lib/aviso-clientes.ts). Los datos de pago son sensibles para el fraude: revisarlos con cuidado antes
 // de publicar y actualizar la fecha de verificación cada vez que se revisen. Sin guion largo (—) en ningún texto,
 // ver SISTEMA-DE-DISENO.md sección 6.
@@ -98,7 +98,7 @@ export const paginaAvisoClientesType = defineType({
     defineField({
       name: 'canalesTexto',
       title: 'Frase bajo el título de canales',
-      description: 'Ejemplo: Cualquier sitio web, perfil o número distinto a los siguientes podría ser fraudulento.',
+      description: 'Ejemplo: Cualquier sitio web, perfil o número que no esté publicado en este sitio podría ser fraudulento. Las tarjetas de contacto se editan en "Página: Contacto".',
       type: 'text',
       rows: 2,
       group: 'canales',
