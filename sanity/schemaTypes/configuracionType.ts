@@ -122,7 +122,7 @@ export const configuracionType = defineType({
     defineField({
       name: 'privacidadUrl',
       title: 'Aviso de privacidad: dirección del enlace',
-      description: 'Dirección de la página o del PDF del aviso. Mientras no exista, déjala vacía (el enlace queda sin destino).',
+      description: 'Déjala vacía para usar la página del sitio (/aviso-de-privacidad). Solo llénala si el aviso vive en otra dirección.',
       type: 'string',
       group: 'legales',
     }),

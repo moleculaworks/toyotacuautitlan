@@ -387,6 +387,10 @@ Reglas acordadas con Raúl para las tablas de precios (`components/postventa/`, 
 - **Franja del auto** (gris `bg-toyota-gray`, solo cuando hay modelo): foto de versión recortada con `mix-blend-multiply`, nombre, línea roja corta (`w-7 h-[2px]`), versión en negro semibold 17-20 px y precio. "Desde", "Versión por definir" y la categoría van en gris. En celular el precio ocupa su propio renglón.
 - **Campos:** altura 48 px, borde `#CFCFCF`, etiqueta 14 px semibold y asterisco rojo; error en rojo bajo el campo (el rojo en formularios significa "falta algo": no usarlo para resaltar texto). Bloques separados con línea `#E8E8E8`. Botón "Enviar" `primary` a todo el ancho y aviso de privacidad sin casilla.
 
+## 18. Aviso de privacidad (3 de diciembre de 2026)
+
+`app/aviso-de-privacidad/page.tsx`. Documento de lectura: sin portada, encabezado centrado como el de los formularios (h1 `uppercase font-black`, razón social en semibold), línea `#E8E8E8` y texto en columna `max-w-3xl`; apartados como `h2` de 18 px semibold separados con línea. Enlaces subrayados; los externos abren en otra pestaña. Texto en Sanity ("Página: Aviso de privacidad").
+
 ## Pendientes (a propósito, no resueltos hoy)
 
 - **Header y Footer no están cerrados.** Son genéricos por ahora; el diseño

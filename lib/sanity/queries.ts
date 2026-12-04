@@ -1,3 +1,4 @@
+import type { PortableTextBlock } from '@portabletext/react'
 import { client } from './client'
 import { groq } from 'next-sanity'
 import type { Modelo } from '@/types'
@@ -204,6 +205,12 @@ export async function getPaginaFormulario(
     groq`*[_id == $id][0] { titulo, introDestacado, intro, avisoAuto, seoDescripcion, noIndex, seoImagen { asset->{ url } } }`,
     { id },
   )
+}
+
+export async function getPaginaPrivacidad(): Promise<(PaginaSeo & Record<string, unknown> & { contenido?: PortableTextBlock[] }) | null> {
+  return client.fetch(groq`*[_type == "paginaPrivacidad" && _id == "paginaPrivacidad"][0] {
+    titulo, razonSocial, contenido, seoDescripcion, noIndex, seoImagen { asset->{ url } }
+  }`)
 }
 
 export async function getPaginaCitaServicio(): Promise<(PaginaSeo & Record<string, unknown>) | null> {

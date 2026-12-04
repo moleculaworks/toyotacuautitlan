@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import CitaForm from '@/components/forms/CitaForm'
 import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
-import { getPaginaCitaServicio } from '@/lib/sanity/queries'
-import { serviciosTaller, textosCita } from '@/lib/textos'
+import { getConfiguracion, getPaginaCitaServicio } from '@/lib/sanity/queries'
+import { serviciosTaller, textosCita, textosLegales } from '@/lib/textos'
 
 // Página provisional (formulario de muestra, sin enviar datos). Los textos y la lista de servicios del taller se
 // editan en Sanity ("Página: Cita de servicio"); lo escrito en lib/textos.ts es el respaldo. Las etiquetas del
@@ -20,7 +20,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CitaPage() {
-  const pagina = await getPaginaCitaServicio()
+  const [pagina, configuracion] = await Promise.all([getPaginaCitaServicio(), getConfiguracion()])
+  const legales = textosLegales(configuracion)
   const t = textosCita(pagina)
   const servicios = serviciosTaller(pagina)
 
@@ -33,7 +34,7 @@ export default async function CitaPage() {
         </div>
 
         <div className="bg-white border border-[#E8E8E8] p-6 sm:p-8">
-          <CitaForm />
+          <CitaForm privacidad={{ antes: legales.privacidadAntes, enlace: legales.privacidadEnlace, url: legales.privacidadUrl }} />
         </div>
 
         <div className="mt-6 bg-white border border-[#E8E8E8] p-4">

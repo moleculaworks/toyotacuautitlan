@@ -5,6 +5,14 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-03 — Raúl (Claude Sonnet 5.5) (154)
+
+### Agregado — Aviso de privacidad
+
+- Página `/aviso-de-privacidad` con el texto que entregó la agencia, editable en Sanity ("Página: Aviso de privacidad"; respaldo en `lib/aviso-privacidad.ts`). Ajustes aprobados al texto: el párrafo del apartado II sin comillas ni paréntesis de plantilla, y "Aviso de Privacidad de Toyota México" enlazado a https://www.toyota.mx/ayuda/aviso-de-privacidad/.
+- Enlazado en el pie, Cotización, Prueba de manejo, Promociones y Cita de servicio (muestra). En los formularios abre en otra pestaña para no perder lo escrito. En Configuración, "dirección del enlace" vacía = esta página.
+- Decisión de Raúl: **no** se agrega apartado de cookies ni de medición.
+
 ## 2026-12-03 — Raúl (Claude Sonnet 5.5) (153)
 
 ### Contenido — alcance de la garantía de refacciones

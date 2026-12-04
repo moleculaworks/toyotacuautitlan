@@ -15,7 +15,7 @@ const minDate = new Date()
 minDate.setDate(minDate.getDate() + 1)
 const minDateStr = minDate.toISOString().split('T')[0]
 
-export default function CitaForm() {
+export default function CitaForm({ privacidad }: { privacidad: { antes: string; enlace: string; url: string } }) {
   const [enviado, setEnviado] = useState(false)
   const [enviando, setEnviando] = useState(false)
 
@@ -169,6 +169,15 @@ export default function CitaForm() {
       >
         {enviando ? 'Enviando...' : 'Agendar cita'}
       </Button>
+
+      {/* El botón de esta muestra dice "Agendar cita", por eso no se usa el texto "Al dar clic en Enviar" de los demás. */}
+      <p className="text-sm text-[#555] leading-[1.5]">
+        Consulta nuestro{' '}
+        <a href={privacidad.url} target="_blank" rel="noopener" className="underline hover:text-foreground">
+          {privacidad.enlace}
+        </a>
+        .
+      </p>
 
       <p className="text-xs text-gray-400 text-center">
         Lun–Sáb 9:00–19:00 · Dom 10:00–15:00 · (55) 5870-6655

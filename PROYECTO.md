@@ -49,7 +49,7 @@
 Revisados contra el código y Sanity ese día. `main` sincronizado, Vercel en READY, sin trabajo a medias. Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista.
 
 **A. Lo que sigue (acordado con Raúl)**
-1. **Aviso de privacidad:** hacer la página o el PDF y poner su dirección en Configuración, pestaña "Textos legales" (hoy vacía). El enlace sin destino sale en el pie, en Cotización, Prueba de manejo y Promociones. Falta el texto y quién lo revisa en lo legal.
+1. **Aviso de privacidad: PUBLICADO el 3 dic (CHANGELOG 154)** en `/aviso-de-privacidad`. Queda que lo revise quien lleve lo legal (no bloquea): menciona al IFAI y artículos de la ley anterior a marzo de 2025; pide autorización "expresa" y los formularios no tienen casilla; confirmar que `atencionaclientes@toyotacuautitlan.com.mx` recibe correo y que el domicilio está bien escrito; erratas ("deseé", "ESPECIFICOS", "ingresos Mensuales", falta un punto tras "datos de su automóvil"). Raúl decidió no agregar apartado de cookies; si se instala el Pixel de Meta, volver a revisarlo.
 2. **Cita de servicio, rehacer** sobre la base de los formularios nuevos. La muestra actual **dice "¡Cita agendada!" sin enviar nada** y muestra un horario inventado ("Lun a Sáb 9:00 a 19:00, Dom 10:00 a 15:00") que contradice el real. Acordado en noviembre: bloque común, modelo con "Otro", año, tipo de servicio, kilometraje opcional, sin fecha ni horario; mover a `/postventa/cita-de-servicio` con redirección. **Por decidir:** el tipo de servicio acordado entonces (Mantenimiento, Diagnóstico, Garantía, Colisión / Hojalatería, Acción de servicio, Otro) no coincide con los 10 servicios del taller.
 
 **B. Formularios (Cotización, Prueba de manejo, Promociones)**

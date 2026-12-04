@@ -14,10 +14,10 @@ export const TEXTOS_LEGALES = {
   legalRendimiento:
     '**IMPORTANTE: los valores de rendimiento de combustible son informativos y se obtuvieron en condiciones controladas de laboratorio. El rendimiento real puede variar según condiciones de manejo, infraestructura, climatología y otros factores.',
   legalPromociones: 'Aplican restricciones. Consulta términos, condiciones y modelos participantes con tu asesor Toyota.',
-  // Aviso de los formularios: "<antes> <enlace>." (el enlace va subrayado). Sin URL, el enlace queda en "#".
+  // Aviso de los formularios: "<antes> <enlace>." (el enlace va subrayado). Sin URL en Sanity, lleva a la página del sitio.
   privacidadAntes: 'Al dar clic en “Enviar” aceptas nuestro',
   privacidadEnlace: 'aviso de privacidad',
-  privacidadUrl: '#',
+  privacidadUrl: '/aviso-de-privacidad',
 }
 
 export const TEXTOS_MODELO = {

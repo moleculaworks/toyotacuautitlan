@@ -131,7 +131,7 @@ export default function PromocionForm({ modelos, modeloInicial, origen, privacid
 
       <p className="text-sm text-[#555] leading-[1.5]">
         {privacidad.antes}{' '}
-        <a href={privacidad.url || '#'} className="underline hover:text-foreground">
+        <a href={privacidad.url || '#'} target="_blank" rel="noopener" className="underline hover:text-foreground">
           {privacidad.enlace}
         </a>
         .
