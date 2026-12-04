@@ -66,40 +66,18 @@ export const paginaRefaccionesType = defineType({
     noIndexField('portada'),
 
     defineField({ name: 'contactoTitulo', title: 'Título de la sección de contacto', type: 'string', group: 'contacto', validation: (r) => r.required() }),
+    // La tarjeta (horario, teléfono, extensiones y WhatsApp) sale de "Refacciones" en el directorio de "Página: Contacto".
     defineField({
-      name: 'canales',
-      title: 'Formas de contacto',
+      name: 'contactoTexto',
+      title: 'Texto de apoyo de la sección de contacto',
       description:
-        'Se muestran en tarjetas, una junto a la otra. El tipo define el ícono y el enlace (llamada o WhatsApp). Los números, las extensiones y el WhatsApp salen de la tarjeta de Refacciones en "Página: Contacto", Directorio, para que nunca se desalineen; si esa tarjeta no tiene WhatsApp, la tarjeta de WhatsApp no se muestra.',
-      type: 'array',
+        'La tarjeta de al lado (horario, teléfono, extensiones y WhatsApp) se edita en "Página: Contacto", Directorio, tarjeta de Refacciones.',
+      type: 'text',
+      rows: 3,
       group: 'contacto',
-      of: [
-        defineArrayMember({
-          type: 'object',
-          name: 'canal',
-          fields: [
-            defineField({
-              name: 'tipo',
-              title: 'Tipo',
-              type: 'string',
-              options: {
-                list: [
-                  { title: 'Teléfono', value: 'telefono' },
-                  { title: 'WhatsApp', value: 'whatsapp' },
-                ],
-                layout: 'radio',
-              },
-              validation: (r) => r.required(),
-            }),
-            defineField({ name: 'titulo', title: 'Título de la tarjeta', type: 'string', validation: (r) => r.required() }),
-            defineField({ name: 'texto', title: 'Texto de apoyo', type: 'text', rows: 3, validation: (r) => r.required() }),
-            defineField({ name: 'boton', title: 'Texto del botón', type: 'string', validation: (r) => r.required() }),
-          ],
-          preview: { select: { title: 'titulo', subtitle: 'tipo' } },
-        }),
-      ],
-      validation: (r) => r.required().min(1).max(2),
     }),
+    defineField({ name: 'entregaTitulo', title: 'Entrega a domicilio: título', type: 'string', group: 'contacto' }),
+    defineField({ name: 'entregaTexto', title: 'Entrega a domicilio: texto', type: 'text', rows: 2, group: 'contacto' }),
 
     defineField({ name: 'ventajasTitulo', title: 'Título de la franja gris', type: 'string', group: 'ventajas', validation: (r) => r.required() }),
     defineField({

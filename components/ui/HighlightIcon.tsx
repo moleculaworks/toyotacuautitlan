@@ -261,6 +261,15 @@ const icons: Record<string, ReactNode> = {
       <path d="M11.84 10.01H17.17M11.84 13.99H17.17M11.84 17.94H17.17M6.45 10.01L7.47 10.72L9.21 9.24M6.45 13.99L7.47 14.7L9.21 13.22M6.45 17.94L7.47 18.64L9.21 17.17" />
     </svg>
   ),
+  // Camioneta en movimiento (3 dic 2026), trazada de la referencia de Raúl: entrega a domicilio en Refacciones.
+  entrega: (
+    <svg {...commonProps}>
+      <path d="M6.55 5.45H15.7Q15.94 5.45 15.94 5.7V10.3Q15.94 10.55 16.19 10.55H20.45M15.94 6.56H18.02C18.52 6.56 18.84 6.79 19.01 7.24L20.45 10.55L21.81 11.78Q22 11.97 22 12.26V16.68Q22 16.88 21.79 16.88H19.94" />
+      <circle cx="10.45" cy="16.84" r="1.71" />
+      <circle cx="18.23" cy="16.84" r="1.71" />
+      <path d="M6.55 16.88H8.75M12.16 16.88H16.52M4.39 8.31H10.17M2 11.17H10.17M3.4 14.01H6.92" />
+    </svg>
+  ),
 }
 
 // Tamaño de los íconos de las franjas de beneficios/ventajas de las páginas de sección

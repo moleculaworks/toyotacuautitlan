@@ -79,6 +79,14 @@ export const TEXTOS_PRUEBA = {
     'El auto de prueba está sujeto a disponibilidad. Tu asesor te confirmará el modelo y la hora, o te propondrá una opción similar.',
 }
 
+// Sección de contacto de /postventa/refacciones: texto de apoyo y entrega a domicilio, junto a la tarjeta del área.
+export const TEXTOS_REFACCIONES = {
+  contactoTexto:
+    'Llama o escríbenos con los datos de tu vehículo y la pieza que buscas, y un asesor de refacciones te atenderá.',
+  entregaTitulo: 'Entrega a domicilio',
+  entregaTexto: 'Pregunta a tu asesor si aplica para tu pedido.',
+}
+
 type Fuente = Record<string, unknown> | null | undefined
 
 // Mezcla el documento de Sanity con el respaldo: un campo vacío o con solo espacios usa el texto de siempre.

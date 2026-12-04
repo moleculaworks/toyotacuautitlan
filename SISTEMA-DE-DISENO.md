@@ -251,6 +251,8 @@ pasar un `nombre` de la lista.
 
 **12 nov 2026: el diccionario llega a 29 íconos** con los 3 nuevos de la franja de requisitos de Comonuevos, dibujados a partir de referencias de Raúl con el mismo método: `distribuidor` (agencia con toldo y puerta, un solo trazo), `mantenimiento` (llave de boca en U cruzada con una herramienta de boca abierta, 3 trazos; geometría construida limpia en un marco girado 45°) e `inspeccion` (portapapeles con tres casillas marcadas, 4 trazos). Trazo 1.0, remates redondos, sin relleno, lado mayor de 19 en la cuadrícula de 24, 48 px en la franja. En esa misma franja se reutiliza `velocimetro`. Referencias y trazos finales en `Secciones/Comonuevos/iconos/`.
 
+**3 dic 2026: el diccionario llega a 30 íconos** con `entrega` (camioneta en movimiento, a partir de una referencia de Raúl), a la izquierda de "Entrega a domicilio" en Refacciones, a 48 px.
+
 **Otros SVG puntuales del sitio no pasan por este componente** (ej. el
 check rojo de "Características Generales" en `page.tsx`, la flecha del
 Hero, el ícono de descarga de "Ficha Técnica") — son de un solo uso, con
@@ -327,11 +329,11 @@ Reglas acordadas con Raúl para las tablas de precios (`components/postventa/`, 
 
 ## 12. Sección Postventa: Refacciones (10 de noviembre de 2026)
 
-`app/postventa/refacciones/page.tsx`. Hero heredado (`SectionHero`, imágenes en `public/images/postventa/refacciones-hero-*.webp`), texto de invitación (primera frase en semibold), luego **"Cotiza tus refacciones"** con dos tarjetas de contacto y al final la franja gris **"Por qué elegir refacciones originales"**. Orden acordado con Raúl: el contacto va justo después del texto que invita a escribir o llamar, y las ventajas cierran como refuerzo (antes iban primero y el contacto quedaba lejos).
+`app/postventa/refacciones/page.tsx`. Hero heredado (`SectionHero`, imágenes en `public/images/postventa/refacciones-hero-*.webp`), texto de invitación (primera frase en semibold), luego **"Cotiza tus refacciones"** y al final la franja gris **"Por qué elegir refacciones originales"**. Orden acordado con Raúl: el contacto va justo después del texto que invita a escribir o llamar, y las ventajas cierran como refuerzo (antes iban primero y el contacto quedaba lejos).
 
-- **Tarjetas de contacto:** `border border-[#E8E8E8]`, sin sombra ni redondeo; título 18 px semibold, texto de apoyo y **un solo botón de contorno con el ícono y el número dentro** (`BotonContacto`, ver sección 15; desde el 13 nov 2026, antes ícono de 48 px arriba, número grande en rojo y botón rojo `primary` con verbo). Son canales de igual peso y por eso comparten estilo.
+- **Contacto (3 dic 2026):** mismo armado que el cierre de Seguros, sobre blanco: a la izquierda título, texto de apoyo y, bajo una línea `#E8E8E8`, **Entrega a domicilio** con el ícono `entrega` (48 px) a su izquierda; a la derecha la tarjeta del área (`TarjetaDepartamento`: horario, teléfono con extensiones y WhatsApp). En móvil se apila. Antes había una tarjeta por canal.
 - **Ventajas:** 4 columnas (2×2 en tableta, 1 en móvil), mismo patrón que los beneficios de Financiamiento (icono 48 px, título 18 px, texto `clamp(16px,1.2vw,18px)`), título del `h2` sin tope de ancho para que quepa en una línea en escritorio.
-- **Datos:** todo se edita en Sanity (documento único "Página: Refacciones", `revalidate = 60`). Las tarjetas se definen por `tipo` (Teléfono o WhatsApp) y un número de 10 dígitos; el sitio arma el formato, el enlace, el ícono y el estilo del botón. **Pendiente:** los números siguen siendo ficticios (`55 0000 0000`); ponerlos reales en el Studio, pestaña Contacto.
+- **Datos:** textos y ventajas en Sanity ("Página: Refacciones"); la tarjeta sale de "Refacciones" en el directorio de "Página: Contacto". La **garantía de 1 año** es la primera ventaja (ícono `sello`): un dato así va como motivo para elegir, no junto a los teléfonos.
 
 ## 13. Sección Seguros (11 de noviembre de 2026)
 

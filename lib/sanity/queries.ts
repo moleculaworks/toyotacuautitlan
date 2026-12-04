@@ -234,8 +234,7 @@ export async function getPaginaRefacciones() {
       heroTitulo, heroSubtitulo, heroAlt, introDestacado, intro, seoDescripcion, noIndex, seoImagen { asset->{ url } },
       heroDesktop { asset->{ url } },
       heroMobile { asset->{ url } },
-      contactoTitulo,
-      canales[] { _key, tipo, titulo, texto, boton },
+      contactoTitulo, contactoTexto, entregaTitulo, entregaTexto,
       ventajasTitulo,
       ventajas[] { _key, titulo, texto, icono }
     }
