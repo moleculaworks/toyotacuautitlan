@@ -46,7 +46,7 @@
 
 ### PENDIENTES VIGENTES AL 4 DE DICIEMBRE DE 2026 (ÚNICA LISTA AL DÍA; léelo primero)
 
-**Lista única, acordada con Raúl el 4 de diciembre (CHANGELOG 160):** junta su checklist con lo que ya estaba documentado, en orden de trabajo: primero lo que depende solo de nosotros, luego las conexiones y al final el lanzamiento. Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista. `main` sin ramas extra; sin seguimiento solo `app/preview-borrador/` y `app/preview-iconos/`. El siguiente número de CHANGELOG es el **162**.
+**Lista única, acordada con Raúl el 4 de diciembre (CHANGELOG 160):** junta su checklist con lo que ya estaba documentado, en orden de trabajo: primero lo que depende solo de nosotros, luego las conexiones y al final el lanzamiento. Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista. `main` sin ramas extra; sin seguimiento solo `app/preview-borrador/` y `app/preview-iconos/`. El siguiente número de CHANGELOG es el **163**.
 
 **Con fecha:** las vigencias de **Precios de servicio vencen el 31 de diciembre de 2026**. Los precios nuevos los compartirán apenas un par de días antes de fin de año; Raúl decidirá qué hacer conforme se acerque la fecha.
 
@@ -54,12 +54,12 @@
 
 **Sitio actual:** está en `toyotacuautitlan.com.mx`, ya **no es WordPress**; es temporal, con otra tecnología, y no lo administramos nosotros: no se puede obtener nada de él. Al final solo se redirecciona el dominio al sitio nuevo.
 
-**Siguiente paso:** fase 1, empezando por las imágenes (en local).
+**Siguiente paso:** fase 2, empezando por **Inicio**.
 
-**Fase 1. Base técnica**
-1. **Confirmar el plan de Vercel** (Settings → Billing). El gratuito (Hobby) no permite uso comercial. No se pudo ver desde el conector.
-2. **Imágenes y caché, para no saturar Vercel.** Hoy casi todas las fotos (heros, tarjetas, menú, versiones, galería) pasan por el optimizador de Vercel; solo el visor 360° llega directo desde la CDN de Sanity (`lib/sanity/image.ts`). Propuesta: que Sanity las entregue ya redimensionadas (revisar también la cuota de Sanity).
-3. **Páginas que hoy se generan en cada visita:** `/modelos`, `/cotizacion`, `/prueba-de-manejo` y `/postventa/cita-de-servicio` (leen datos de la dirección en el servidor).
+**Fase 1. Base técnica: cerrada el 4 de diciembre** (puntos 1 a 3)
+- **Plan de Vercel:** es **Hobby**. Pasar a Pro queda en el lanzamiento (punto 25b).
+- **Imágenes y caché: se descartó cambiar nada.** Medido el 4 dic: 343 fotos pasan por el optimizador de Vercel, unas 3,300 versiones posibles como máximo contra 5,000 al mes en Hobby, cada una guardada 30 días (las visitas no multiplican el gasto). Moverlas a Sanity solo trasladaría el consumo (Sanity gratuito: 100 GB de transferencia; último mes 0.6 GB; ahí ya va el visor 360°). Vigilar **Usage** (punto 30b).
+- **Páginas que se generan en cada visita:** no urge; pasa a la revisión final (punto 21b).
 
 **Fase 2. Páginas que faltan** (nacen con textos, descripción, imagen para compartir y noindex editables)
 4. **Inicio** (la portada actual es provisional), con las **reseñas de Google** embebidas desde GHL: hace falta el código del widget **antes** de esta fase.
@@ -89,12 +89,14 @@
 **Fase 6. Revisión final**
 20. **Open Graph:** ya está en casi todo. Falta en Inicio y Acciones, y convertir la imagen de los modelos a JPG 1200 × 630 como en las secciones (hoy va el archivo de la tarjeta tal cual); probar en WhatsApp y Facebook.
 21. **Celulares reales y velocidad** (Core Web Vitals, objetivo mayor a 90): en particular Cita y desplegables en Safari / iPhone, y las **extensiones telefónicas** en iPhone y Android, incluida la 1004.
+21b. **Opcional, rendimiento:** `/modelos`, `/cotizacion`, `/prueba-de-manejo` y `/postventa/cita-de-servicio` se generan en cada visita; el visor 360° precarga el color activo al abrir la página (unos 33 KB por ángulo).
 22. **Seguridad:** CSP primero en Report-Only, Dependabot, roles de Sanity como Editor, respaldos, permisos de Vercel; Sanity 6 (opcional).
 23. **Datos de la agencia:** fecha de verificación de los datos de pago (`pagoVerificadoEl`), WhatsApp de Seminuevos, confirmar "o te propondrá una opción similar" (Prueba de manejo) y qué modelos vende realmente Cuautitlán.
 24. **Revisión legal del aviso:** IFAI y ley anterior a marzo de 2025; autorización "expresa" sin casilla; correo `atencionaclientes@toyotacuautitlan.com.mx`; domicilio; erratas ("deseé", "ESPECIFICOS", "ingresos Mensuales", punto tras "datos de su automóvil").
 25. **Precios contra toyota.mx** (solo Sanity; última revisión 1 de diciembre).
 
 **Fase 7. Lanzamiento** (detalle en "Dominio", más abajo)
+25b. **Plan Pro de Vercel antes de lanzar:** las condiciones limitan Hobby a uso personal o no comercial. 20 USD al mes (incluye 20 USD de consumo y 1 usuario que publica); **cada usuario adicional que publique cuesta otros 20 USD**: antes de contratar, decidir quién publica (Raúl y Beto suben cambios) y revisar la opción de Vercel que agrega solo a quien hace commits. Avisar a quien lo pague.
 26. **Dominio** `toyotacuautitlan.com.mx` y `www` en Vercel y DNS: acordar fecha con quien lo controla y **no tocar los registros de correo (MX)**.
 27. Mismo día: URL del **webhook de Sanity**, `IMAGEN_COMPARTIR_URL` a `SITE_URL`, orígenes del Studio (CORS) y redirigir `toyotacuautitlan.vercel.app`.
 28. **Sitemap dinámico** (omite noindex y provisionales) y quitar `Disallow: /` de `app/robots.ts`.
@@ -102,6 +104,7 @@
 
 **Después**
 30. **Mantenimiento:** precios, fichas técnicas nuevas (casos abiertos: Corolla y Tundra HEV), imágenes huérfanas en Sanity y activar "Sin prueba de manejo" en modelos sin auto de prueba.
+30b. **Revisar Usage** en Vercel y en Sanity a la semana y al mes de lanzar.
 31. **Menores:** texto alternativo "vista trasera ¾" de rendimiento; título del hero de Planes a 1440 px; texto corrido `#1A1A1A` contra `#000`; hueco en el menú móvil con inercia; ESLint sin configuración; opcional `npx sanity schema deploy`.
 32. **Propuestas sin respuesta (no aplicar sin su sí):** reglas de foto de versión visibles en el Studio; que "Cotízalo" de versiones HEV cambie al modelo HEV cuando se toca desde el de gasolina.
 

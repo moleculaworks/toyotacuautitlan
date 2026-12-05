@@ -5,6 +5,14 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-04 — Raúl (Claude Sonnet 5.5) (162)
+
+### Documentado — fase 1 cerrada sin cambios de código; sigue Inicio
+
+- Medido el consumo de imágenes: 343 fotos por el optimizador de Vercel (unas 3,300 versiones posibles contra 5,000 al mes) y 0.6 GB de transferencia en Sanity en el último mes. **No se cambia cómo se sirven las imágenes.**
+- La cuenta de Vercel es **Hobby**, que no permite uso comercial: el paso a **Pro** queda anotado en el lanzamiento.
+- Sigue la fase 2, empezando por **Inicio**.
+
 ## 2026-12-04 — Raúl (Claude Sonnet 5.5) (161)
 
 ### Documentado — Promociones con varias imágenes, Grand Highlander y precios de servicio
