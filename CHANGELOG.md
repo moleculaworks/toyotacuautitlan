@@ -5,6 +5,16 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-05 — Raúl (Claude Sonnet 5.5) (164)
+
+### Agregado — foto de encabezado en los formularios
+
+- Cotización, Prueba de manejo y Cita de servicio pueden llevar una **foto oscura detrás del título**. En las dos primeras la tarjeta del formulario se monta sobre la foto y empieza a la misma altura que antes; en Cita de servicio la foto va solo detrás del título y los botones, el horario y la lista siguen sobre blanco.
+- Campos nuevos en el Studio, pestaña **"Foto del encabezado"** de cada página: escritorio (1920 × 420) y móvil (1200 × 900). Se necesitan las dos; si falta una, el encabezado queda blanco.
+- Las seis fotos ya están cargadas y publicadas.
+- La foto de móvil es además la **imagen para compartir** de esas tres páginas, recortada desde abajo (`recorteAbajo` en `lib/seo.ts`).
+- Las fotos del futuro formulario de Financiamiento quedaron listas en la carpeta local `Formularios/Financiamiento/`.
+
 ## 2026-12-05 — Raúl (Claude Sonnet 5.5) (163)
 
 ### Agregado — nueva página de Inicio

@@ -54,7 +54,7 @@
 
 **Sitio actual:** está en `toyotacuautitlan.com.mx`, ya **no es WordPress**; es temporal, con otra tecnología, y no lo administramos nosotros: no se puede obtener nada de él. Al final solo se redirecciona el dominio al sitio nuevo.
 
-**Siguiente paso:** fase 2, **Acciones de servicio** (Inicio quedó publicada el 5 de diciembre, CHANGELOG 163).
+**Siguiente paso:** fase 2, **Acciones de servicio** (Inicio quedó publicada el 5 de diciembre, CHANGELOG 163). Los tres formularios ya tienen foto de encabezado, editable en el Studio (CHANGELOG 164).
 
 **Fase 1. Base técnica: cerrada el 4 de diciembre** (puntos 1 a 3)
 - **Plan de Vercel:** es **Hobby**. Pasar a Pro queda en el lanzamiento (punto 25b).
@@ -72,7 +72,7 @@
 8. **Origen y atribución** en cada envío (`origen`, UTM, `fbclid`/`gclid`, página de entrada y de referencia).
 9. **Envío en un solo lugar y ficha de campos** de cada formulario, para que Beto solo conecte GHL. Preguntarle antes cómo quiere recibir los datos.
 10. **Páginas de gracias** con folio (`COT-`, `PRU-`, `SER-`, `PRO-`, `FIN-`); reglas en Obsidian `formularios-del-sitio.md`.
-11. **Formulario de Financiamiento** (`/financiamiento/solicitud`) y su página de gracias.
+11. **Formulario de Financiamiento** (`/financiamiento/solicitud`) y su página de gracias. Sus fotos de encabezado ya están en `Formularios/Financiamiento/` (CHANGELOG 164); usar `MarcoSolicitud` y agregar los campos de `camposFoto.ts`.
 12. **Botones de Planes y Arrendamientos** "Cotizar ahora" y "Quiero asesoría" (hoy `#`).
 13. **Eventos de medición** en `dataLayer` desde los componentes compartidos (Obsidian `plan-de-medicion.md`).
 
