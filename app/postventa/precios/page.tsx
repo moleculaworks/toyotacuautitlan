@@ -30,9 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
 // Misma estructura que Financiamiento (acordado 10 nov 2026): hero y párrafo inicial heredados,
 // línea gris entre secciones blancas, línea roja corta solo en móvil, h2 de sección sin etiqueta
 // roja. De ahí en adelante, una sección por bloque de Sanity, con tablas de kilometrado o de frenos.
-// Destino de las franjas de cita. Todavía no hay a dónde llevarlo (formulario real de cita o WhatsApp de
-// servicio): queda en '#', igual que los botones "Cotizar ahora" de Financiamiento. Cambiar cuando exista.
-const ENLACE_CITA = '#'
+// Destino del botón de cita (arriba y en las dos franjas); `origen` dice desde cuál se llegó (plan de medición).
+const enlaceCita = (origen: string) => `/postventa/cita-de-servicio?origen=${origen}`
 
 // Textos de las franjas rojas: se editan en Sanity (grupo "Franjas de cita"). Estos son el respaldo si un
 // campo está vacío. Sin prometer confirmaciones ni procesos que todavía no están definidos.
@@ -155,7 +154,7 @@ export default async function PreciosServicioPage() {
               </div>
             )}
             <Button
-              href={ENLACE_CITA}
+              href={enlaceCita('precios-arriba')}
               variant="primary"
               className="flex-shrink-0 text-base py-3 px-8 whitespace-nowrap"
             >
@@ -208,7 +207,7 @@ export default async function PreciosServicioPage() {
           </section>
           {/* Franja del medio: después de los dos bloques generales (kilometrado y frenos), antes de
               los modelos con precios propios */}
-          {i === 1 && bloques.length > 2 && <FranjaCta id="cita-medio" titulo={franjaMedio.titulo} apoyo={franjaMedio.apoyo} boton={textoBoton} href={ENLACE_CITA} />}
+          {i === 1 && bloques.length > 2 && <FranjaCta id="cita-medio" titulo={franjaMedio.titulo} apoyo={franjaMedio.apoyo} boton={textoBoton} href={enlaceCita('precios-medio')} />}
           </Fragment>
         )
       })}
@@ -223,7 +222,7 @@ export default async function PreciosServicioPage() {
       )}
 
       {/* Franja del final, antes del pie de página */}
-      <FranjaCta id="cita-final" titulo={franjaFinal.titulo} apoyo={franjaFinal.apoyo} boton={textoBoton} href={ENLACE_CITA} />
+      <FranjaCta id="cita-final" titulo={franjaFinal.titulo} apoyo={franjaFinal.apoyo} boton={textoBoton} href={enlaceCita('precios-final')} />
     </div>
   )
 }

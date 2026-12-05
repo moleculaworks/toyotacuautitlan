@@ -24,13 +24,13 @@
 - [x] Detalle de modelo genérico (/modelos/[slug]) — plantilla de respaldo simple para modelos sin página dedicada (no confundir con /modelos/corolla, la página rica que es el patrón a replicar)
 - [x] Promociones (/promociones) — cards con vigencia
 - [x] Cotización (/cotizacion) — formulario validado
-- [x] Cita de servicio (/cita-de-servicio) — formulario validado
+- [x] Cita de servicio (/postventa/cita-de-servicio) — rehecha el 4 dic 2026 (CHANGELOG 157); el formulario aún no envía
 - [x] Contacto (/contacto) — directorio por departamento, mapa de Google, horarios en Sanity (13 nov 2026; extensiones reales pendientes)
 - [~] Financiamiento, hoy "Planes y Arrendamientos" (/financiamiento/planes-y-arrendamientos; /financiamiento redirige, CHANGELOG 119) — construida el 10 de noviembre de 2026 con textos editables en Sanity (documento "Página: Financiamiento"), hero heredado del modelo y móvil con las reglas del sitio. Imágenes ya cargadas en Sanity (10 nov 2026). Íconos de la franja gris ya definitivos (6, CHANGELOG 101). **Pendiente:** ajustar el peso de las tarjetas si Raúl lo decide y subirla a `main`. Ver `CHANGELOG.md` (100).
 
 ### Formularios
-- [x] Validación con Zod (cotización y cita)
-- [x] API route /api/cita (de la muestra de Cita de servicio; valida y no guarda nada). `/api/cotizacion` se eliminó el 2 dic 2026 (CHANGELOG 146): el envío de los formularios se define y construye junto con su destino
+- [x] Validación con Zod (cotización, prueba de manejo y cita)
+- [x] Sin rutas de envío todavía: `/api/cotizacion` (CHANGELOG 146) y `/api/cita` (CHANGELOG 157) se eliminaron; el envío se construye junto con su destino
 
 ### Equipo
 - [x] Raúl invitado a GitHub (moleculaworks/toyotacuautitlan) — acceso de escritura confirmado.
@@ -48,24 +48,26 @@
 
 Actualizada al final del 3 de diciembre. `main` sincronizado (último código `d6eb85b`), sin ramas extra ni trabajo a medias, Sanity al día; solo quedan sin seguimiento `app/preview-borrador/` y `app/preview-iconos/`. Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista.
 
+**Hecho el 4 de diciembre (CHANGELOG 157):** **Cita de servicio rehecha** y publicada en `/postventa/cita-de-servicio` (menú, pie y botones de Precios de servicio conectados), avisos de error de los formularios corregidos y flecha propia en los desplegables.
+
 **Hecho el 4 de diciembre (CHANGELOG 156):** tarjeta de **Atención a clientes** en Contacto (a todo lo ancho) y tarjetas completas de Ventas, Servicio y Atención a clientes en Aviso a clientes, con sus textos ajustados.
 
 **Hecho el 3 de diciembre (CHANGELOG 149 a 155):** etiqueta HORARIO en las tarjetas de contacto (150); línea de extensiones separada del botón (151); Refacciones rehecha con tarjeta de horario y contacto, entrega a domicilio con ícono nuevo y garantía de 1 año como primer punto (152, 153); **aviso de privacidad publicado** y enlazado en pie y formularios (154).
 
-**A. Lo que sigue: Cita de servicio** (punto 2; no empezar sin que Raúl lo pida). El punto 1 queda solo en revisión legal.
+**A. Revisión legal** (no bloquea).
 1. **Aviso de privacidad: PUBLICADO el 3 dic (CHANGELOG 154)** en `/aviso-de-privacidad`. Queda que lo revise quien lleve lo legal (no bloquea): menciona al IFAI y artículos de la ley anterior a marzo de 2025; pide autorización "expresa" y los formularios no tienen casilla; confirmar que `atencionaclientes@toyotacuautitlan.com.mx` recibe correo y que el domicilio está bien escrito; erratas ("deseé", "ESPECIFICOS", "ingresos Mensuales", falta un punto tras "datos de su automóvil"). Raúl decidió no agregar apartado de cookies; si se instala el Pixel de Meta, volver a revisarlo.
-2. **Cita de servicio, rehacer** sobre la base de los formularios nuevos. La muestra actual **dice "¡Cita agendada!" sin enviar nada** y muestra un horario inventado ("Lun a Sáb 9:00 a 19:00, Dom 10:00 a 15:00") que contradice el real. Acordado en noviembre: bloque común, modelo con "Otro", año, tipo de servicio, kilometraje opcional, sin fecha ni horario; mover a `/postventa/cita-de-servicio` con redirección. **Por decidir:** el tipo de servicio acordado entonces (Mantenimiento, Diagnóstico, Garantía, Colisión / Hojalatería, Acción de servicio, Otro) no coincide con los 10 servicios del taller. Al rehacerla, usar la misma línea de aviso de privacidad de los otros formularios (hoy la muestra dice "Consulta nuestro aviso de privacidad").
+2. ~~Cita de servicio~~: hecha (CHANGELOG 157).
 
-**B. Formularios (Cotización, Prueba de manejo, Promociones)**
+**B. Formularios (Cotización, Prueba de manejo, Cita de servicio, Promociones)**
 3. **Destino de los envíos** (correo, CRM o ambos, y quién recibe cada uno). **Hoy no envían nada** (muestran "Formulario de muestra"). De esto dependen los puntos 4 a 6.
-4. **Confirmación con folio** (`/cotizacion/gracias`, `/prueba-de-manejo/gracias`, `/promociones/gracias`).
+4. **Confirmación con folio** (`/cotizacion/gracias`, `/prueba-de-manejo/gracias`, `/promociones/gracias`, `/postventa/cita-de-servicio/gracias` con folio `SER-`).
 5. **Antispam** (honeypot, límite por IP, captcha).
 6. **Medición** (UTM, `fbclid`/`gclid`, eventos en dataLayer, ID del Pixel de Meta, API de Conversiones). `origen` ya se captura, pero no se envía.
 7. **Financiamiento** (`/financiamiento/solicitud`) sin construir.
-8. La ruta `/api/cita` sigue existiendo solo para la muestra de Cita (valida y no guarda nada): se reemplaza al rehacerla.
+8. Cita de servicio: confirmar que en el WhatsApp de Servicio sí se agendan citas.
 
 **C. Botones sin destino**
-9. Planes y Arrendamientos: "Cotizar ahora" de las tarjetas y "Quiero asesoría" (dependen del punto 7). Precios de servicio: los botones de agendar cita (dependen del punto 2).
+9. Planes y Arrendamientos: "Cotizar ahora" de las tarjetas y "Quiero asesoría" (dependen del punto 7).
 
 **D. Datos o confirmaciones de la agencia**
 10. Fecha de verificación de los datos de pago del Aviso a clientes (`pagoVerificadoEl`, vacía).
@@ -155,7 +157,7 @@ Los 24 modelos están publicados con precios iguales a toyota.mx, las 27 fichas 
 
 **B. Formularios y leads (todo pospuesto a propósito hasta terminar el desarrollo)**
 1. Construir de verdad los formularios de Cotización y Prueba de Manejo: hoy son solo muestras sin revisar. Las decisiones ya tomadas están en Obsidian (`formularios-del-sitio.md`): selects de modelo y versión en cascada desde Sanity, slug de versión automático, versión obligatoria sin opción "todas" y precio visible al elegir versión.
-2. Definir qué CRMs conectar (Zeenvia, Seekop, SaleU, propio), integrarlos en `/api/cotizacion` y `/api/cita` y avisar por correo al equipo de ventas cuando llegue un lead.
+2. Definir qué CRMs conectar (Zeenvia, Seekop, SaleU, propio), integrarlos en las rutas de envío (por construir) y avisar por correo al equipo de ventas cuando llegue un lead.
 3. **Antes de conectar** esas rutas: límite de intentos (rate limit) y captcha invisible (por ejemplo Cloudflare Turnstile).
 4. **Promociones (16 de noviembre de 2026):** página de aterrizaje de campañas de Meta (imagen de la promoción más formulario de 7 campos, sin otro medio de contacto). **Subida a `main` el 16 nov (CHANGELOG 136)** con el formulario de muestra (todavía no envía datos) y una imagen de muestra. Pendiente: cargar la primera promoción en Sanity (imagen cuadrada 1080×1080) y poner `USAR_MUESTRA = false` en `app/promociones/page.tsx` (borrar `public/images/promociones/muestra-promocion.webp`), confirmar Promociones como **quinto formulario** (folio `PRO-`) y conectar el envío. Detalle y decisiones en Obsidian `formularios-del-sitio.md`.
 5. **Plan de medición de todo el sitio (16 de noviembre de 2026, solo planeación):** atribución de campañas en todos los formularios, eventos en una capa de datos común desde los componentes compartidos y conversión `generate_lead` en las cinco páginas `/gracias`; **Google Analytics y Tag Manager se instalan al final**. Por decidir: destino de los envíos y campos del registro, IDs de Tag Manager, GA4 y Pixel de Meta, API de Conversiones, consentimiento y aviso de cookies, nombres de campañas. Hoy el sitio no tiene analítica instalada. Detalle en Obsidian `plan-de-medicion.md`.
@@ -304,7 +306,7 @@ Los 24 modelos están publicados con precios iguales a toyota.mx, las 27 fichas 
 - [x] **Tres retoques de textos** (29 de octubre de 2026) — galería del Corolla HEV y textos de seguridad con plantilla de Raize, Corolla Cross, Corolla Cross HEV y RAV4 HEV. Ver `CHANGELOG.md` (74).
 - [x] **Revisar los HEX de los colores de los modelos 1 a 12** (1 de noviembre de 2026) — comparados contra las fotos del 360° y corregidos en Sanity en 10 modelos (Corolla HEV y RAV4 HEV sin cambio); los hex de toyota.mx son marcadores genéricos. Ver `CHANGELOG.md` (77). Quedan dudas menores: Yaris Sedán HEV "Gris" y "Negro" (reflejos fuertes en las fotos), y las platas de Corolla y Corolla HEV (`#BEBFC1`, la foto es más oscura).
 - [x] **Seguridad: Next.js 16.4.5, Zod 4.6.7 y cabeceras** (9 de noviembre de 2026) — el sitio no usa PHP; se actualizaron `next` y `zod` por avisos de seguridad y se agregaron cabeceras básicas (sin `Content-Security-Policy`). Comparadas 25 páginas antes y después: sin diferencias. Ver `CHANGELOG.md` (78).
-- [ ] **Seguridad, pendientes:** (1) `Content-Security-Policy` en modo Report-Only y, si no rompe nada, activarla; (2) antes de conectar `/api/cotizacion` y `/api/cita` al CRM o al correo, agregar límite de intentos (rate limit) y captcha; (3) opcional: subir a Sanity 6 (cambio mayor) para limpiar los avisos de las herramientas del Studio; (4) repetir `npm audit --omit=dev` cada cierto tiempo y antes de cada gran cambio.
+- [ ] **Seguridad, pendientes:** (1) `Content-Security-Policy` en modo Report-Only y, si no rompe nada, activarla; (2) antes de conectar las rutas de envío (por construir) al CRM o al correo, agregar límite de intentos (rate limit) y captcha; (3) opcional: subir a Sanity 6 (cambio mayor) para limpiar los avisos de las herramientas del Studio; (4) repetir `npm audit --omit=dev` cada cierto tiempo y antes de cada gran cambio.
 - [x] **Subir las fichas técnicas (PDF) y enlazarlas a cada modelo** (9 de noviembre de 2026) — 27 PDF para los 24 modelos (Tacoma HEV, 4Runner HEV y Tundra HEV con dos) subidos con la CLI de Sanity y vinculados en `fichasTecnicas`; antes se unificaron los nombres al estilo de Toyota (`Ficha_Tecnica_<MODELO>_<AA>_web.pdf`, registro en Obsidian) y se descartaron las fichas `_26` de Corolla y Corolla HEV por existir las `_27`. Las 27 URL responden como PDF y ningún botón conserva `href="#"`. Ver `CHANGELOG.md` (87).
 - [x] **Comparar el contenido de Corolla y Corolla HEV contra su ficha 2027** (9 de noviembre de 2026) — datos técnicos idénticos a la 2026; cambios de equipo (antena de aleta de tiburón, Connected Services y cargador Qi de 10 W en XLE/SE) aplicados en parte por indicación de Raúl, ver `CHANGELOG.md` (88). Aparte: toyota.mx todavía enlaza para el Tundra HEV la ficha `TUNDRA_HV_25`, más antigua que la que usamos.
 - [ ] Vista previa de borradores **ya publicados en Sanity** (Next.js Draft Mode) — pendiente, no urgente todavía. No confundir con `/preview-borrador` (ya construido): ese resuelve revisar copy/specs de un JSON *antes* de tocar Sanity con fotos prestadas; esto otro resolvería ver un borrador que *ya está en Sanity* (ej. un refresh de año-modelo sobre un documento existente) con el diseño real antes de publicar. Hoy eso solo se puede ver en el editor de Sanity Studio (campos sueltos). Construirlo antes del primer refresh de año-modelo (ej. Corolla 2026 → 2027). Ver Obsidian `catalogo-de-modelos.md`.
@@ -351,7 +353,7 @@ Los 24 modelos están publicados con precios iguales a toyota.mx, las 27 fichas 
 
 ### Formularios y CRM — pospuesto a propósito hasta terminar el desarrollo
 - [ ] Definir qué CRMs conectar en el lanzamiento (Zeenvia, Seekop, SaleU, propio)
-- [ ] Integrar API de CRM(s) en /api/cotizacion y /api/cita
+- [ ] Integrar API de CRM(s) en las rutas de envío (por construir)
 - [ ] Notificación por email al equipo de ventas cuando llega un lead
 - [ ] **Medición (planeada el 16 nov 2026, ver Obsidian `plan-de-medicion.md`):** campos de atribución y eventos junto con los formularios y componentes compartidos; al final, instalar Tag Manager, GA4, Pixel de Meta, API de Conversiones, conversiones de Google Ads, Search Console y aviso de cookies/consentimiento
 - [ ] Página de Promociones (campañas de Meta, en `main` desde el 16 nov con formulario e imagen de muestra): cargar la primera promoción, quitar la muestra y definir su confirmación `/promociones/gracias` con folio `PRO-`

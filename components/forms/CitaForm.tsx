@@ -1,187 +1,125 @@
 'use client'
 
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
-import { citaSchema, type CitaData } from '@/lib/validations/cita'
-import Button from '@/components/ui/Button'
+import { useForm, useWatch } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { accesible, Campo, DatosPersonales, PieEnvio, subtitulo } from '@/components/forms/campos'
+import {
+  citaSchema,
+  OTRO_MODELO,
+  OTRO_SERVICIO,
+  SERVICIOS_CITA,
+  type CitaData,
+  type CitaEntrada,
+} from '@/lib/validations/cita'
 
-function FieldError({ message }: { message?: string }) {
-  if (!message) return null
-  return <p className="mt-1 text-xs text-red-500">{message}</p>
+// 4 dic 2026. Misma tarjeta que Cotización, sin foto del auto (el cliente puede tener un modelo de hace años y la foto
+// mostraría el actual) y sin fecha ni horario. De muestra: valida pero NO envía nada (el destino sigue sin definirse).
+
+type Props = {
+  aviso: string // cómo se asigna la fecha: solo aplica a quien llena el formulario
+  modelos: { nombre: string; slug: string }[] // ya en orden alfabético
+  anios: string[]
+  origen: string
+  privacidad: { antes: string; enlace: string; url: string }
 }
 
-const minDate = new Date()
-minDate.setDate(minDate.getDate() + 1)
-const minDateStr = minDate.toISOString().split('T')[0]
-
-export default function CitaForm({ privacidad }: { privacidad: { antes: string; enlace: string; url: string } }) {
+export default function CitaForm({ aviso, modelos, anios, origen, privacidad }: Props) {
   const [enviado, setEnviado] = useState(false)
-  const [enviando, setEnviando] = useState(false)
-
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
-  } = useForm<CitaData>({ resolver: zodResolver(citaSchema) })
+  } = useForm<CitaEntrada, unknown, CitaData>({
+    resolver: zodResolver(citaSchema),
+    defaultValues: { modelo: '', anio: '', servicio: '', valet: false, origen },
+  })
 
-  async function onSubmit(data: CitaData) {
-    setEnviando(true)
-    try {
-      const res = await fetch('/api/cita', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      })
-      if (res.ok) setEnviado(true)
-    } finally {
-      setEnviando(false)
-    }
-  }
-
-  if (enviado) {
-    return (
-      <div className="text-center py-12">
-        <div className="text-5xl mb-4">✓</div>
-        <h2 className="text-2xl font-semibold text-[#1A1A1A]">¡Cita agendada!</h2>
-        <p className="mt-2 text-gray-500">Te confirmaremos tu cita por teléfono a la brevedad.</p>
-        <p className="mt-1 text-sm text-gray-400">¿Dudas? Llámanos al (55) 5870-6655</p>
-      </div>
-    )
-  }
+  const otroModelo = useWatch({ control, name: 'modelo' }) === OTRO_MODELO
+  const otroServicio = useWatch({ control, name: 'servicio' }) === OTRO_SERVICIO
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div>
-          <label className="block text-sm font-semibold text-[#1A1A1A] mb-1">
-            Nombre completo <span className="text-red-500">*</span>
-          </label>
-          <input
-            {...register('nombre')}
-            className="w-full border border-gray-200 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-[#EB0A1E]"
-            placeholder="Tu nombre"
-          />
-          <FieldError message={errors.nombre?.message} />
-        </div>
-        <div>
-          <label className="block text-sm font-semibold text-[#1A1A1A] mb-1">
-            Teléfono <span className="text-red-500">*</span>
-          </label>
-          <input
-            {...register('telefono')}
-            type="tel"
-            className="w-full border border-gray-200 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-[#EB0A1E]"
-            placeholder="55 1234 5678"
-          />
-          <FieldError message={errors.telefono?.message} />
-        </div>
-      </div>
+    <form
+      noValidate
+      onSubmit={handleSubmit(() => setEnviado(true))}
+      className="mx-auto max-w-3xl bg-white border border-[#E8E8E8] p-8 max-desktop:p-5 flex flex-col gap-8"
+    >
+      <input type="hidden" {...register('origen')} />
 
-      <div>
-        <label className="block text-sm font-semibold text-[#1A1A1A] mb-1">
-          Correo electrónico <span className="text-red-500">*</span>
+      <p className="text-base text-[#1a1a1a] leading-[1.7]">{aviso}</p>
+
+      <fieldset>
+        <legend className="sr-only">Tu Toyota</legend>
+        <p aria-hidden="true" className={`${subtitulo} mb-5`}>Tu Toyota</p>
+        <div className="grid grid-cols-2 max-[560px]:grid-cols-1 gap-x-4 gap-y-5">
+          <Campo id="c-modelo" texto="Modelo" error={errors.modelo?.message}>
+            <select {...register('modelo')} {...accesible('c-modelo', errors.modelo)}>
+              <option value="" disabled>
+                Selecciona un modelo
+              </option>
+              {modelos.map((m) => (
+                <option key={m.slug} value={m.slug}>
+                  {m.nombre}
+                </option>
+              ))}
+              <option value={OTRO_MODELO}>Otro</option>
+            </select>
+          </Campo>
+          {otroModelo && (
+            <Campo id="c-modelo-otro" texto="¿Cuál?" error={errors.modeloOtro?.message}>
+              <input {...register('modeloOtro')} {...accesible('c-modelo-otro', errors.modeloOtro)} />
+            </Campo>
+          )}
+          <Campo id="c-anio" texto="Año" error={errors.anio?.message}>
+            <select {...register('anio')} {...accesible('c-anio', errors.anio)}>
+              <option value="" disabled>
+                Selecciona el año
+              </option>
+              {anios.map((a) => (
+                <option key={a} value={a}>
+                  {a}
+                </option>
+              ))}
+            </select>
+          </Campo>
+          <Campo id="c-kilometraje" texto="Kilometraje" error={errors.kilometraje?.message} opcional>
+            <input {...register('kilometraje')} {...accesible('c-kilometraje', errors.kilometraje)} inputMode="numeric" />
+          </Campo>
+        </div>
+      </fieldset>
+
+      <fieldset className="border-t border-[#E8E8E8] pt-8">
+        <legend className="sr-only">Tu servicio</legend>
+        <p aria-hidden="true" className={`${subtitulo} mb-5`}>Tu servicio</p>
+        <div className="grid grid-cols-2 max-[560px]:grid-cols-1 gap-x-4 gap-y-5">
+          <Campo id="c-servicio" texto="Tipo de servicio" error={errors.servicio?.message} ancho={!otroServicio}>
+            <select {...register('servicio')} {...accesible('c-servicio', errors.servicio)}>
+              <option value="" disabled>
+                Selecciona una opción
+              </option>
+              {SERVICIOS_CITA.map((o) => (
+                <option key={o} value={o}>
+                  {o}
+                </option>
+              ))}
+            </select>
+          </Campo>
+          {otroServicio && (
+            <Campo id="c-servicio-otro" texto="¿Cuál?" error={errors.servicioOtro?.message}>
+              <input {...register('servicioOtro')} {...accesible('c-servicio-otro', errors.servicioOtro)} />
+            </Campo>
+          )}
+        </div>
+        <label htmlFor="c-valet" className="mt-5 flex items-center gap-3 cursor-pointer text-base font-semibold text-foreground">
+          <input id="c-valet" type="checkbox" {...register('valet')} className="w-5 h-5 shrink-0 accent-toyota-red" />
+          Me interesa el servicio de valet
         </label>
-        <input
-          {...register('email')}
-          type="email"
-          className="w-full border border-gray-200 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-[#EB0A1E]"
-          placeholder="correo@ejemplo.com"
-        />
-        <FieldError message={errors.email?.message} />
-      </div>
+      </fieldset>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div>
-          <label className="block text-sm font-semibold text-[#1A1A1A] mb-1">
-            Modelo del vehículo <span className="text-red-500">*</span>
-          </label>
-          <input
-            {...register('modelo')}
-            className="w-full border border-gray-200 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-[#EB0A1E]"
-            placeholder="Ej: Corolla, Hilux..."
-          />
-          <FieldError message={errors.modelo?.message} />
-        </div>
-        <div>
-          <label className="block text-sm font-semibold text-[#1A1A1A] mb-1">
-            Año <span className="text-red-500">*</span>
-          </label>
-          <input
-            {...register('anio')}
-            type="number"
-            min="2000"
-            max="2026"
-            className="w-full border border-gray-200 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-[#EB0A1E]"
-            placeholder="2024"
-          />
-          <FieldError message={errors.anio?.message} />
-        </div>
-      </div>
+      <DatosPersonales register={register} errors={errors} />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div>
-          <label className="block text-sm font-semibold text-[#1A1A1A] mb-1">
-            Tipo de servicio <span className="text-red-500">*</span>
-          </label>
-          <select
-            {...register('servicio')}
-            className="w-full border border-gray-200 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-[#EB0A1E] bg-white"
-          >
-            <option value="">Selecciona</option>
-            <option value="mantenimiento">Mantenimiento</option>
-            <option value="revision">Revisión general</option>
-            <option value="garantia">Garantía</option>
-            <option value="colision">Colisión / Hojalatería</option>
-            <option value="otro">Otro</option>
-          </select>
-          <FieldError message={errors.servicio?.message} />
-        </div>
-        <div>
-          <label className="block text-sm font-semibold text-[#1A1A1A] mb-1">
-            Fecha preferida <span className="text-red-500">*</span>
-          </label>
-          <input
-            {...register('fecha')}
-            type="date"
-            min={minDateStr}
-            className="w-full border border-gray-200 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-[#EB0A1E]"
-          />
-          <FieldError message={errors.fecha?.message} />
-        </div>
-      </div>
-
-      <div>
-        <label className="block text-sm font-semibold text-[#1A1A1A] mb-1">Comentarios</label>
-        <textarea
-          {...register('comentarios')}
-          rows={3}
-          className="w-full border border-gray-200 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-[#EB0A1E] resize-none"
-          placeholder="Describe el problema o servicio que necesitas"
-        />
-      </div>
-
-      <Button
-        type="submit"
-        variant="primary"
-        disabled={enviando}
-        className="w-full py-3 disabled:opacity-60 disabled:cursor-not-allowed"
-      >
-        {enviando ? 'Enviando...' : 'Agendar cita'}
-      </Button>
-
-      {/* El botón de esta muestra dice "Agendar cita", por eso no se usa el texto "Al dar clic en Enviar" de los demás. */}
-      <p className="text-sm text-[#555] leading-[1.5]">
-        Consulta nuestro{' '}
-        <a href={privacidad.url} target="_blank" rel="noopener" className="underline hover:text-foreground">
-          {privacidad.enlace}
-        </a>
-        .
-      </p>
-
-      <p className="text-xs text-gray-400 text-center">
-        Lun–Sáb 9:00–19:00 · Dom 10:00–15:00 · (55) 5870-6655
-      </p>
+      <PieEnvio privacidad={privacidad} enviado={enviado} />
     </form>
   )
 }

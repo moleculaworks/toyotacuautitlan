@@ -5,6 +5,22 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-04 — Raúl (Claude Sonnet 5.5) (157)
+
+### Cambiado — Cita de servicio rehecha en `/postventa/cita-de-servicio`
+
+- **Dirección nueva**, con redirección desde `/cita-de-servicio`. Vuelve al menú (Postventa) y los tres botones de cita de Precios de servicio ya llevan a ella (con `origen`).
+- **Arriba:** las tres formas de agendar (teléfono, WhatsApp o formulario), botones de Servicio con el horario de citas (salen del directorio de "Página: Contacto") y lo que ofrece el taller: en escritorio en dos columnas separadas por una línea; en celular, en una barra que se despliega.
+- **Formulario:** modelo (los 24 y "Otro"), año (2027 a 2002), kilometraje opcional, tipo de servicio (9 opciones), casilla de valet y el mismo bloque "Tus datos" de Cotización. Sin fecha ni horario. **Todavía no envía datos** (muestra).
+- Se eliminan la muestra anterior ("¡Cita agendada!", fecha preferida, horario inventado) y la ruta `/api/cita`.
+- Lista del taller: "Seguimiento con historial", "Estética con nanotecnología" y sin "Venta de refacciones". Textos nuevos editables en Sanity ("Página: Cita de servicio"); se quita el campo "Línea bajo el título".
+
+### Cambiado — Formularios
+
+- Campos compartidos en `components/forms/campos.tsx` y `lib/validations/comun.ts` (Cotización y Prueba de manejo se generan igual que antes).
+- **Corregido:** en Cotización y Prueba de manejo, los avisos de versión, "cuándo" y "horario" salían solo después de llenar todo lo demás; ahora salen juntos.
+- **Desplegables:** flecha propia a 16 px del borde en todos (Cita, Cotización, Prueba de manejo y Promociones).
+
 ## 2026-12-04 — Raúl (Claude Sonnet 5.5) (156)
 
 ### Agregado — Atención a clientes y tarjetas completas en Aviso a clientes

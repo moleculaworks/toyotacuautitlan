@@ -35,6 +35,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/servicio/:path*", destination: "/postventa/:path*", permanent: true },
+      { source: "/cita-de-servicio", destination: "/postventa/cita-de-servicio", permanent: true },
       { source: "/financiamiento", destination: "/financiamiento/planes-y-arrendamientos", permanent: false },
       { source: "/seminuevos/catalogo", destination: URL_CATALOGO_SEMINUEVOS, permanent: false },
     ];

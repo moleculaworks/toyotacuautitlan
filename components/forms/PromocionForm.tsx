@@ -11,7 +11,7 @@ import Button from '@/components/ui/Button'
 // "origen" es el campo automático acordado: dice de qué promoción llegó el contacto.
 
 const campo =
-  'w-full h-12 border border-[#CFCFCF] bg-white px-3 text-base text-foreground placeholder:text-[#9A9A9A] focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground'
+  'campo-formulario w-full h-12 border border-[#CFCFCF] bg-white px-3 text-base text-foreground placeholder:text-[#9A9A9A] focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground'
 const etiqueta = 'block text-sm font-semibold text-foreground mb-1.5'
 
 const Asterisco = () => (

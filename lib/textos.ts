@@ -42,12 +42,17 @@ export const TEXTOS_PROMOCIONES = {
   formApoyo: 'Déjanos tus datos y te contactamos con los detalles de la promoción y tu cotización.',
 }
 
-// Página de Cita de servicio: documento "Página: Cita de servicio". Los servicios son los que compartió la agencia
-// (2 dic 2026; Hojalatería y pintura la confirmó Raúl el mismo día); una lista vacía en Sanity usa estos.
+// Página de Cita de servicio (/postventa/cita-de-servicio): documento "Página: Cita de servicio". Los servicios son los que compartió la agencia
+// (2 dic 2026; Hojalatería y pintura la confirmó Raúl el mismo día; el 4 dic acortó dos nombres y quitó la venta de
+// refacciones, que tiene su propia página); una lista vacía en Sanity usa estos.
 export const TEXTOS_CITA = {
-  titulo: 'Agenda tu cita de servicio',
-  apoyo: 'Servicio certificado Toyota. Te confirmaremos tu cita por teléfono.',
-  serviciosTitulo: 'Nuestro taller ofrece:',
+  titulo: 'Cita de servicio',
+  introDestacado: 'Cuida tu Toyota con quien lo conoce.',
+  intro: 'Agenda como prefieras: llámanos, escríbenos por WhatsApp o llena el formulario.',
+  // Primera línea de la tarjeta del formulario.
+  formularioTexto: 'Déjanos tus datos y un asesor te contactará para asignar fecha y horario.',
+  // Renglón que se abre para ver la lista.
+  serviciosTitulo: 'Conoce lo que ofrece nuestro taller',
 }
 
 export const SERVICIOS_TALLER = [
@@ -57,10 +62,9 @@ export const SERVICIOS_TALLER = [
   'Hojalatería y pintura',
   'Diagnóstico',
   'Servicio de valet',
-  'Seguimiento con historial de unidades',
+  'Seguimiento con historial',
   'Afinaciones',
-  'Estética premium con nanotecnología',
-  'Venta de refacciones',
+  'Estética con nanotecnología',
 ]
 
 // Respaldo de los textos de /cotizacion y /prueba-de-manejo: documentos "Página: Cotización" y "Página: Prueba de manejo".

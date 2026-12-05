@@ -96,3 +96,12 @@ export function contactoDeDepartamento(dep: Departamento | undefined, d: DatosCo
 // ni recrear esas tarjetas en el Studio, solo editarlas.
 export const departamentoPorClave = (deps: Departamento[] | undefined | null, clave: string) =>
   deps?.find((x) => x._key === clave)
+
+// Tarjeta de Servicio donde solo importan las citas (Aviso a clientes y Cita de servicio, 4 dic 2026): deja el horario de
+// citas, sin subtítulo. En Contacto siguen los dos horarios (citas y taller). Si el grupo se recrea en el Studio, se toma el
+// primero.
+export function soloHorarioDeCitas(dep: Departamento | undefined): Departamento | undefined {
+  if (!dep?.horarios?.length) return dep
+  const citas = dep.horarios.find((g) => g._key === 'servicio-citas') ?? dep.horarios[0]
+  return { ...dep, horarios: [{ ...citas, titulo: undefined }] }
+}

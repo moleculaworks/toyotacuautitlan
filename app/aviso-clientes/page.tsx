@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
 import { getConfiguracion, getPaginaAvisoClientes, getPaginaContacto } from '@/lib/sanity/queries'
-import { datosContacto, departamentoPorClave } from '@/lib/contacto'
+import { datosContacto, departamentoPorClave, soloHorarioDeCitas } from '@/lib/contacto'
 import { CONSEJOS, TEXTOS_AVISO, fechaLarga, textosAviso, usuarioDeRed, type Consejo } from '@/lib/aviso-clientes'
 import { SITE_URL } from '@/lib/site'
 import { placeholders } from '@/lib/data/financiamiento'
@@ -87,13 +87,10 @@ export default async function AvisoClientesPage() {
     { clave: 'servicio', nombre: 'Servicio' },
     { clave: 'atencion', nombre: 'Atención a clientes' },
   ]
-  // En esta página Servicio muestra solo el horario de citas, sin subtítulo, para verse igual que las otras dos tarjetas
-  // (4 dic 2026). En Contacto siguen los dos horarios (citas y taller). Si el grupo se recrea en el Studio, se toma el primero.
+  // En esta página Servicio muestra solo el horario de citas, para verse igual que las otras dos tarjetas.
   const departamento = (clave: string) => {
     const dep = departamentoPorClave(contactoPagina?.departamentos, clave)
-    if (clave !== 'servicio' || !dep?.horarios?.length) return dep
-    const citas = dep.horarios.find((g) => g._key === 'servicio-citas') ?? dep.horarios[0]
-    return { ...dep, horarios: [{ ...citas, titulo: undefined }] }
+    return clave === 'servicio' ? soloHorarioDeCitas(dep) : dep
   }
 
   return (

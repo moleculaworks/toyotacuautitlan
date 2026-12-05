@@ -385,9 +385,12 @@ Reglas acordadas con Raúl para las tablas de precios (`components/postventa/`, 
 
 ## 17. Formularios: Cotización y Prueba de manejo (2 de diciembre de 2026)
 
-- **Un solo componente** (`components/forms/SolicitudBloque.tsx`) con dos puertas. Encabezado **centrado** (h1 `uppercase font-black`, frase con inicio en negrita), sin hero, sobre franja gris una **sola tarjeta** `max-w-3xl`. Sin teléfono ni WhatsApp dentro de la página.
+- **Un solo componente** (`components/forms/SolicitudBloque.tsx`) con dos puertas. Encabezado **centrado** (h1 `uppercase font-black`, frase con inicio en negrita), sin hero, sobre franja gris una **sola tarjeta** `max-w-3xl`. Sin teléfono ni WhatsApp dentro de la página (Cita de servicio es la excepción, ver abajo).
 - **Franja del auto** (gris `bg-toyota-gray`, solo cuando hay modelo): foto de versión recortada con `mix-blend-multiply`, nombre, línea roja corta (`w-7 h-[2px]`), versión en negro semibold 17-20 px y precio. "Desde", "Versión por definir" y la categoría van en gris. En celular el precio ocupa su propio renglón.
-- **Campos:** altura 48 px, borde `#CFCFCF`, etiqueta 14 px semibold y asterisco rojo; error en rojo bajo el campo (el rojo en formularios significa "falta algo": no usarlo para resaltar texto). Bloques separados con línea `#E8E8E8`. Botón "Enviar" `primary` a todo el ancho y aviso de privacidad sin casilla.
+- **Campos:** altura 48 px, borde `#CFCFCF`, etiqueta 14 px semibold y asterisco rojo; error en rojo bajo el campo (el rojo en formularios significa "falta algo": no usarlo para resaltar texto). Bloques separados con línea `#E8E8E8`. Botón "Enviar" `primary` a todo el ancho y aviso de privacidad sin casilla. Las piezas comunes viven en `components/forms/campos.tsx` y el armazón de la página en `components/forms/MarcoSolicitud.tsx`.
+- **Desplegables (4 dic 2026):** clase `campo-formulario` (en `app/globals.css`): flecha propia a 16 px del borde, trazo 1.5 en `#1A1A1A` y gris `#9A9A9A` si está bloqueado. Todo `select` nuevo la usa.
+- **Campo opcional:** sin asterisco y con "(opcional)" en peso normal junto a la etiqueta.
+- **Cita de servicio (4 dic 2026, `/postventa/cita-de-servicio`):** mismo armazón y misma tarjeta, **con teléfono y WhatsApp** en el encabezado (`BotonContacto` de contorno, bajo una frase que anuncia las tres formas de agendar) y el horario de citas con la etiqueta "Horario". En escritorio, dos columnas (máx. 880 px): a la izquierda lo que ofrece el taller (título, línea roja corta, lista en dos columnas, sin recuadro) separado por una línea `#E8E8E8` de los botones (280 px). En celular: botones, horario y una barra desplegable (`details`, fondo gris, borde `#CFCFCF`, flecha roja). Sin foto del auto ni fecha u horario.
 
 ## 18. Aviso de privacidad (3 de diciembre de 2026)
 

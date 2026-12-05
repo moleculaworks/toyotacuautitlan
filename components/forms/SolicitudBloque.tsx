@@ -1,15 +1,14 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import Image from 'next/image'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import Button from '@/components/ui/Button'
+import { accesible, Campo, DatosPersonales, PieEnvio, subtitulo } from '@/components/forms/campos'
 import { aSlug } from '@/lib/slug'
 import { tienePruebaDeManejo } from '@/lib/prueba-manejo'
 import {
   CUANDO_PRUEBA,
-  FORMAS_CONTACTO,
   HORARIOS_PRUEBA,
   solicitudSchema,
   VERSION_SIN_DEFINIR,
@@ -33,43 +32,7 @@ export type ModeloCotizacion = {
   versiones?: VersionCotizacion[]
 }
 
-const campo =
-  'w-full h-12 border bg-white px-3 text-base text-foreground placeholder:text-[#9A9A9A] focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground disabled:bg-[#F5F5F5] disabled:text-[#9A9A9A]'
-const etiqueta = 'block text-sm font-semibold text-foreground mb-1.5'
-const subtitulo = 'text-lg font-semibold text-foreground tracking-tight'
 const pesos = (n: number) => `$${n.toLocaleString('es-MX')} M.N.`
-
-function Campo({
-  id,
-  texto,
-  error,
-  ancho = false,
-  children,
-}: {
-  id: string
-  texto: string
-  error?: string
-  ancho?: boolean
-  children: ReactNode
-}) {
-  return (
-    <div className={ancho ? 'col-span-2 max-[560px]:col-span-1' : ''}>
-      <label htmlFor={id} className={etiqueta}>
-        {texto}
-        <span className="text-toyota-red" aria-hidden="true">
-          {' '}
-          *
-        </span>
-      </label>
-      {children}
-      {error && (
-        <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-toyota-red">
-          {error}
-        </p>
-      )}
-    </div>
-  )
-}
 
 type Props = {
   tipo: 'cotizacion' | 'prueba'
@@ -131,14 +94,6 @@ export default function SolicitudBloque({
   const sinDefinir = slugVersion === VERSION_SIN_DEFINIR
   // Texto de la tarjeta del auto: en Cotización, la versión y su precio; en Prueba de manejo, la categoría.
   const detalle = !esCotizacion ? modelo?.categoria : version ? version.nombre : sinDefinir ? 'Versión por definir, desde' : 'Desde'
-
-  const borde = (hayError: unknown) => (hayError ? 'border-toyota-red' : 'border-[#CFCFCF]')
-  const accesible = (id: string, error?: { message?: string }) => ({
-    id,
-    'aria-invalid': !!error,
-    'aria-describedby': error ? `${id}-error` : undefined,
-    className: `${campo} ${borde(error)}`,
-  })
 
   return (
     // Una sola tarjeta centrada (Raúl, 2 dic 2026): el auto y su selección van juntos al principio, para que al cambiar de
@@ -234,39 +189,7 @@ export default function SolicitudBloque({
         {!esCotizacion && <p className="mt-3 text-sm text-[#555] leading-[1.5]">{avisoAuto}</p>}
       </fieldset>
 
-        <fieldset className="border-t border-[#E8E8E8] pt-8">
-          <legend className="sr-only">Tus datos</legend>
-          <p aria-hidden="true" className={`${subtitulo} mb-5`}>Tus datos</p>
-          <div className="grid grid-cols-2 max-[560px]:grid-cols-1 gap-x-4 gap-y-5">
-            <Campo id="c-nombre" texto="Nombre(s)" error={errors.nombre?.message} ancho>
-              <input {...register('nombre')} {...accesible('c-nombre', errors.nombre)} autoComplete="given-name" />
-            </Campo>
-            <Campo id="c-paterno" texto="Apellido paterno" error={errors.apellidoPaterno?.message}>
-              <input {...register('apellidoPaterno')} {...accesible('c-paterno', errors.apellidoPaterno)} autoComplete="family-name" />
-            </Campo>
-            <Campo id="c-materno" texto="Apellido materno" error={errors.apellidoMaterno?.message}>
-              <input {...register('apellidoMaterno')} {...accesible('c-materno', errors.apellidoMaterno)} />
-            </Campo>
-            <Campo id="c-telefono" texto="Teléfono (10 dígitos)" error={errors.telefono?.message}>
-              <input {...register('telefono')} {...accesible('c-telefono', errors.telefono)} type="tel" inputMode="numeric" autoComplete="tel-national" />
-            </Campo>
-            <Campo id="c-email" texto="Email" error={errors.email?.message}>
-              <input {...register('email')} {...accesible('c-email', errors.email)} type="email" autoComplete="email" />
-            </Campo>
-            <Campo id="c-contacto" texto="¿Cómo prefieres que te contactemos?" error={errors.formaContacto?.message} ancho>
-              <select {...register('formaContacto')} {...accesible('c-contacto', errors.formaContacto)} defaultValue="">
-                <option value="" disabled>
-                  Selecciona una opción
-                </option>
-                {FORMAS_CONTACTO.map((o) => (
-                  <option key={o} value={o}>
-                    {o}
-                  </option>
-                ))}
-              </select>
-            </Campo>
-          </div>
-        </fieldset>
+        <DatosPersonales register={register} errors={errors} />
 
         <fieldset className={`border-t border-[#E8E8E8] pt-8 ${ofrecePrueba ? '' : 'hidden'}`}>
           {esCotizacion ? (
@@ -310,23 +233,7 @@ export default function SolicitudBloque({
           )}
         </fieldset>
 
-        <div className="flex flex-col gap-4">
-          <Button type="submit" variant="primary" className="w-full text-base py-3.5">
-            Enviar
-          </Button>
-          <p className="text-sm text-[#555] leading-[1.5]">
-            {privacidad.antes}{' '}
-            <a href={privacidad.url || '#'} target="_blank" rel="noopener" className="underline hover:text-foreground">
-              {privacidad.enlace}
-            </a>
-            .
-          </p>
-          {enviado && (
-            <p role="status" className="text-sm font-semibold text-foreground border border-[#E8E8E8] bg-[#F5F5F5] px-3 py-2">
-              Formulario de muestra: todavía no envía datos.
-            </p>
-          )}
-        </div>
+        <PieEnvio privacidad={privacidad} enviado={enviado} />
     </form>
   )
 }

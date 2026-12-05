@@ -52,11 +52,11 @@ toyotacuautitlan/
 │   │   ├── corolla/        → Página específica del Corolla (/modelos/corolla)
 │   │   └── [slug]/         → Plantilla genérica para cualquier otro modelo (/modelos/lo-que-sea)
 │   ├── cotizacion/         → Formulario de cotización
-│   ├── cita-de-servicio/   → Formulario de cita
+│   ├── postventa/          → Precios de servicio, Refacciones, Acciones y Cita de servicio
 │   ├── contacto/           → Página de contacto
 │   ├── promociones/        → Listado de promociones
 │   ├── studio/              → Panel de edición de contenido (Sanity Studio embebido)
-│   ├── api/                → Endpoints que reciben los formularios (cotización, cita)
+│   ├── api/                → Aviso de publicación de Sanity (revalidate); el envío de formularios aún no existe
 │   ├── fonts/               → Archivos de la tipografía de marca (ToyotaType)
 │   └── fonts.ts             → Carga la fuente de marca una sola vez, aplicada a todo el sitio en layout.tsx
 │

@@ -15,7 +15,6 @@ import { formatoTelefono, type DatosContacto } from "@/lib/contacto";
 
 // Orden del menú: Modelos (mega menú), y luego ITEMS_MENU en este orden. Un elemento con `links` es un
 // GRUPO (encabezado SIN página propia que solo despliega sus páginas); uno con `href` es un enlace directo.
-// La página /cita-de-servicio (formulario de muestra) ya no está en el menú.
 type EnlaceMenu = { label: string; href: string; externo?: boolean };
 type ItemMenu = EnlaceMenu | { label: string; links: EnlaceMenu[] };
 const ITEMS_MENU: ItemMenu[] = [
@@ -40,6 +39,7 @@ const ITEMS_MENU: ItemMenu[] = [
       { label: "Precios de servicio", href: "/postventa/precios" },
       { label: "Refacciones", href: "/postventa/refacciones" },
       { label: "Acciones de servicio", href: "/postventa/acciones-de-servicio" },
+      { label: "Cita de servicio", href: "/postventa/cita-de-servicio" },
     ],
   },
   // Enlace EXTERNO: sale del sitio, se abre en otra pestaña y lleva el ícono ↗.

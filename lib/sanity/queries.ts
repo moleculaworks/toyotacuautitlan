@@ -215,7 +215,7 @@ export async function getPaginaPrivacidad(): Promise<(PaginaSeo & Record<string,
 
 export async function getPaginaCitaServicio(): Promise<(PaginaSeo & Record<string, unknown>) | null> {
   return client.fetch(groq`*[_type == "paginaCitaServicio" && _id == "paginaCitaServicio"][0] {
-    titulo, apoyo, serviciosTitulo, servicios,
+    titulo, introDestacado, intro, formularioTexto, serviciosTitulo, servicios,
     seoDescripcion, noIndex, seoImagen { asset->{ url } }
   }`)
 }

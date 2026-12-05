@@ -51,6 +51,24 @@ main > * {
   }
 }
 
+/* Desplegables de los formularios (4 dic 2026): la flecha del navegador queda pegada al borde y cambia entre
+   dispositivos, así que se usa una propia a 16 px del borde, con el mismo trazo de las demás flechas del sitio. Al tocar
+   el campo se sigue abriendo la lista normal de cada dispositivo. Va fuera de las capas de Tailwind a propósito, para que
+   su `padding-right` gane sobre `px-3`. No usar la forma corta `background`: borraría el color de fondo del campo. */
+select.campo-formulario {
+  appearance: none;
+  padding-right: 40px;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%231A1A1A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 14px 14px;
+}
+
+select.campo-formulario:disabled {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%239A9A9A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
 /* Oculta el scrollbar nativo en listas con scroll horizontal propio
    (carrusel de versiones, colores) que ya muestran su propia barra de
    progreso — evita que aparezcan las dos barras superpuestas al deslizar. */

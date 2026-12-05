@@ -368,7 +368,7 @@ export const paginaPreciosServicioType = defineType({
     defineField({
       name: 'franjaBoton',
       title: 'Texto del botón (el mismo en las dos franjas)',
-      description: 'Ej: "Agenda tu cita de servicio". A dónde lleva el botón todavía se define en el código.',
+      description: 'Ej: "Agenda tu cita de servicio". Lleva a la página de Cita de servicio.',
       type: 'string',
       group: 'franjas',
     }),
