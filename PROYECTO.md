@@ -19,7 +19,7 @@
 - [x] Studio registrado y conectado al proyecto
 
 ### Páginas
-- [x] Homepage (/) — hero con CTA
+- [x] Inicio (/) — carrusel de campañas, accesos, modelos al azar, franja de servicios y reseñas (5 dic 2026, CHANGELOG 163; imágenes de portada de muestra)
 - [x] Catálogo (/modelos) — grid con filtros por categoría
 - [x] Detalle de modelo genérico (/modelos/[slug]) — plantilla de respaldo simple para modelos sin página dedicada (no confundir con /modelos/corolla, la página rica que es el patrón a replicar)
 - [x] Promociones (/promociones) — cards con vigencia
@@ -46,7 +46,7 @@
 
 ### PENDIENTES VIGENTES AL 4 DE DICIEMBRE DE 2026 (ÚNICA LISTA AL DÍA; léelo primero)
 
-**Lista única, acordada con Raúl el 4 de diciembre (CHANGELOG 160):** junta su checklist con lo que ya estaba documentado, en orden de trabajo: primero lo que depende solo de nosotros, luego las conexiones y al final el lanzamiento. Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista. `main` sin ramas extra; sin seguimiento solo `app/preview-borrador/` y `app/preview-iconos/`. El siguiente número de CHANGELOG es el **163**.
+**Lista única, acordada con Raúl el 4 de diciembre (CHANGELOG 160):** junta su checklist con lo que ya estaba documentado, en orden de trabajo: primero lo que depende solo de nosotros, luego las conexiones y al final el lanzamiento. Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista. `main` sin ramas extra; sin seguimiento solo `app/preview-borrador/` y `app/preview-iconos/`. El siguiente número de CHANGELOG es el **164**.
 
 **Con fecha:** las vigencias de **Precios de servicio vencen el 31 de diciembre de 2026**. Los precios nuevos los compartirán apenas un par de días antes de fin de año; Raúl decidirá qué hacer conforme se acerque la fecha.
 
@@ -54,7 +54,7 @@
 
 **Sitio actual:** está en `toyotacuautitlan.com.mx`, ya **no es WordPress**; es temporal, con otra tecnología, y no lo administramos nosotros: no se puede obtener nada de él. Al final solo se redirecciona el dominio al sitio nuevo.
 
-**Siguiente paso:** fase 2, empezando por **Inicio**.
+**Siguiente paso:** fase 2, **Acciones de servicio** (Inicio quedó publicada el 5 de diciembre, CHANGELOG 163).
 
 **Fase 1. Base técnica: cerrada el 4 de diciembre** (puntos 1 a 3)
 - **Plan de Vercel:** es **Hobby**. Pasar a Pro queda en el lanzamiento (punto 25b).
@@ -62,7 +62,7 @@
 - **Páginas que se generan en cada visita:** no urge; pasa a la revisión final (punto 21b).
 
 **Fase 2. Páginas que faltan** (nacen con textos, descripción, imagen para compartir y noindex editables)
-4. **Inicio** (la portada actual es provisional), con las **reseñas de Google** embebidas desde GHL: hace falta el código del widget **antes** de esta fase.
+4. **Inicio: hecha el 5 de diciembre** (CHANGELOG 163), con las reseñas de Google de GHL. **Falta:** cambiar en "Página: Inicio" las 4 imágenes de portada, que son de muestra (campañas vencidas), por artes vigentes de 1920 × 680 y 1600 × 1200.
 5. **Acciones de servicio** (provisional).
 6. **Promociones:** el módulo debe aceptar **una o varias imágenes** (lo normal será una); con más de una se vuelve **carrusel con botones** (pedido de Raúl, 4 dic; hoy el documento de promoción solo admite una). Además, primera promoción real (1080 × 1080) y `USAR_MUESTRA = false` en `app/promociones/page.tsx`. **Por confirmar:** si las imágenes son de una misma promoción (una vigencia, una leyenda; recomendado) o de promociones distintas.
 6b. **Modelo nuevo: Grand Highlander** (aún no publicado por Toyota; la información sale, en teoría, la semana del 7 de diciembre). Debe quedar en el sitio **antes de terminarlo**. Definir cuando salga: motorización (si hay gasolina e híbrido son dos documentos y de ahí sale el slug; crear `Imagenes por Modelo/<slug>/` al empezar), categoría, versiones, precios, colores y 360°, galería, ficha técnica y si hay auto de prueba. Menú, catálogo, pie y formularios lo toman solos de Sanity; revisar que el mega menú se acomode y los textos del Studio que dicen "los 24".
@@ -87,11 +87,11 @@
 19. **Aviso de privacidad:** actualizarlo por la medición y decidir si habrá aviso de cookies (el "sin apartado de cookies" se decidió cuando no había medición).
 
 **Fase 6. Revisión final**
-20. **Open Graph:** ya está en casi todo. Falta en Inicio y Acciones, y convertir la imagen de los modelos a JPG 1200 × 630 como en las secciones (hoy va el archivo de la tarjeta tal cual); probar en WhatsApp y Facebook.
+20. **Open Graph:** ya está en casi todo. Falta en Acciones (Inicio usa la imagen general mientras no se suba una propia), y convertir la imagen de los modelos a JPG 1200 × 630 como en las secciones (hoy va el archivo de la tarjeta tal cual); probar en WhatsApp y Facebook.
 21. **Celulares reales y velocidad** (Core Web Vitals, objetivo mayor a 90): en particular Cita y desplegables en Safari / iPhone, y las **extensiones telefónicas** en iPhone y Android, incluida la 1004.
 21b. **Opcional, rendimiento:** `/modelos`, `/cotizacion`, `/prueba-de-manejo` y `/postventa/cita-de-servicio` se generan en cada visita; el visor 360° precarga el color activo al abrir la página (unos 33 KB por ángulo).
 22. **Seguridad:** CSP primero en Report-Only, Dependabot, roles de Sanity como Editor, respaldos, permisos de Vercel; Sanity 6 (opcional).
-23. **Datos de la agencia:** fecha de verificación de los datos de pago (`pagoVerificadoEl`), WhatsApp de Seminuevos, confirmar "o te propondrá una opción similar" (Prueba de manejo) y qué modelos vende realmente Cuautitlán.
+23. **Datos de la agencia:** fecha de verificación de los datos de pago (`pagoVerificadoEl`), WhatsApp de Seminuevos, confirmar "o te propondrá una opción similar" (Prueba de manejo) y qué modelos vende realmente Cuautitlán. El sitio de Molécula (enlace del pie) tiene el certificado `https` autofirmado: cuando lo corrijan, cambiar el enlace a `https`.
 24. **Revisión legal del aviso:** IFAI y ley anterior a marzo de 2025; autorización "expresa" sin casilla; correo `atencionaclientes@toyotacuautitlan.com.mx`; domicilio; erratas ("deseé", "ESPECIFICOS", "ingresos Mensuales", punto tras "datos de su automóvil").
 25. **Precios contra toyota.mx** (solo Sanity; última revisión 1 de diciembre).
 
@@ -353,7 +353,7 @@ Los 24 modelos están publicados con precios iguales a toyota.mx, las 27 fichas 
 - [ ] **DNS en el registrador:** poner los registros que indique Vercel (A para el dominio raíz y CNAME para `www`). El SSL lo emite Vercel solo; esperar a que el dominio marque "Valid".
 - [ ] **Cambiar la URL del webhook de Sanity** (sanity.io/manage → proyecto `tuhugumb` → API → Webhooks → "Regenerar sitio al publicar", id `UIsupdIwqZDIwP9R`) a `https://toyotacuautitlan.com.mx/api/revalidate`. Si no, Sanity sigue avisando a la URL de Vercel. Comprobar con un cambio de prueba: debe verse en segundos. La ruta no debe quedar detrás de una redirección (el aviso de Sanity no las sigue bien); usar el dominio exacto que no redirige.
 - [ ] **`app/robots.ts`:** quitar el `Disallow: /` (hoy bloquea todo a propósito) y declarar el sitemap. Si se olvida, Google nunca indexa el sitio. Conviene dejar bloqueadas `/studio` y `/api`.
-- [ ] **Sitemap dinámico** (`app/sitemap.ts`): los 24 modelos y las secciones publicadas, con `SITE_URL`. **Debe omitir las páginas con `noIndex` activado** (interruptor del Studio) y las páginas provisionales (Inicio, Cotización, Cita de servicio, Acciones de servicio, Catálogo de seminuevos) hasta que sean definitivas. Declararlo dentro de `app/robots.ts`.
+- [ ] **Sitemap dinámico** (`app/sitemap.ts`): los 24 modelos y las secciones publicadas, con `SITE_URL`. **Debe omitir las páginas con `noIndex` activado** (interruptor del Studio) y las páginas provisionales (Acciones de servicio) hasta que sean definitivas. Declararlo dentro de `app/robots.ts`.
 - [ ] **Interruptor noindex ("Ocultar esta página de Google"):** ya existe en cada página de sección y en cada modelo (subido el 21 nov 2026). Mientras `robots.ts` bloquee todo el sitio no cambia nada; al quitar el bloqueo, Google lee la etiqueta. Una página con noindex **no** debe bloquearse además en `robots.txt`, porque entonces Google no vería la etiqueta. Probar con una página real después del lanzamiento (Google tarda unos días en retirarla).
 - [ ] **Texto alternativo de imágenes:** auditado el 21 de noviembre de 2026. Los modelos lo generan solo desde el código (no hay campo en Sanity) y los heros y tarjetas de las secciones lo traen de Sanity; ninguno está vacío. Se quitó el año del alt del hero del modelo (decía "2026" aun en modelos 2027). **`heroAlt` de Contacto: HECHO** (21 nov 2026, aprobado por Raúl y publicado en Sanity: "Fachada de la agencia Toyota Cuautitlán"). **Pendiente:** confirmar que el alt de la imagen de rendimiento ("vista trasera ¾", fijo en el código) describe bien la foto de cada modelo.
 - [ ] **Pie de página rediseñado (21 nov 2026, CHANGELOG 137):** 4 columnas en escritorio (marca y contacto, Modelos, Compra, Postventa) con el mismo orden y nombres que el menú; en móvil, el contacto primero y las tres listas como acordeón (`components/layout/Footer.tsx` y `PieColumna.tsx`). Las categorías llevan a `/modelos?categoria=...` (opción A: no hay página propia por categoría; las páginas propias con su SEO quedan para después del lanzamiento). El catálogo ahora muestra el nombre de la categoría y la cuenta correcta de modelos, escrita solo como "24 modelos" (sin "disponibles" ni "en Toyota Cuautitlán": hay modelos que tardan en llegar o son sobre pedido y la palabra sugería existencias; decisión de Raúl, 21 nov 2026). **Pendientes del pie:** (a) **redes sociales: HECHO** (Facebook, Instagram y TikTok en el pie, editables en "Configuración del sitio", y como `sameAs` en los datos para Google); **colores y íconos del pie ajustados** (21 nov 2026): títulos en blanco, enlaces en gris claro, teléfono y WhatsApp con los íconos rojos de la familia (los dos WhatsApp llevan "Ventas" y "Servicio" porque el ícono solo no los distingue); (b) dirección del aviso de privacidad: hoy el enlace va a `#` (se edita en "Configuración del sitio", pestaña "Textos legales", campo "dirección del enlace"); (c) las etiquetas "Suv's" y "Pickup's" se quedan con el apóstrofo: así están en toyota.mx (decisión de Raúl, 21 nov 2026); (d) el bloque de contacto del pie repite los datos de "Configuración del sitio"; el horario sigue solo en `/contacto`.

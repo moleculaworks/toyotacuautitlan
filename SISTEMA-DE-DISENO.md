@@ -51,7 +51,7 @@ Tailwind vía `@theme inline`). Nunca escribir el hex a mano — usar la clase o
 | `--foreground` | `#1A1A1A` | `text-foreground` | Texto principal (párrafos), negro casi puro. Ya no se usa para fondos de franja: para eso está `--toyota-dark` |
 | `--toyota-red` | `#EB0A1E` | `bg-toyota-red` / `text-toyota-red` / `border-toyota-red` | Rojo de marca — CTAs, acentos, íconos |
 | `--toyota-red-dark` | `#C5091A` | `hover:bg-toyota-red-dark` | Tono hover/presionado del rojo de marca |
-| `--toyota-dark` | `#000000` | `bg-toyota-dark` | **Negro oficial del manual de marca (desde el 13 nov 2026; antes `#1A1A1A`).** Todos los fondos oscuros: pie de página, franja de Seguridad y franja final de los modelos, y las franjas oscuras de ventajas (Seguros, Comonuevos) |
+| `--toyota-dark` | `#000000` | `bg-toyota-dark` | **Negro oficial del manual de marca (desde el 13 nov 2026; antes `#1A1A1A`).** Todos los fondos oscuros: pie de página, franja de Seguridad y franja final de los modelos, y las franjas oscuras de ventajas (Seguros, Comonuevos, Inicio) |
 | `--toyota-gray` | `#F5F5F5` | `bg-toyota-gray` | Fondo gris de secciones alternas |
 
 **Negro (13 nov 2026, decisión de Raúl):** los **fondos** oscuros van en `#000` (`bg-toyota-dark`, el color que marca el manual de marca); los **títulos** ya iban en `#000` (`text-black`) y el **texto corrido** sigue en `#1A1A1A` (`text-foreground`), una jerarquía por tono. Sigue pendiente decidir si los párrafos también pasan a `#000` y si los negros de interfaz que usan `foreground` (relleno de los botones secundarios al pasar el cursor y las barras de desplazamiento del selector de colores y del carrusel de versiones) se unifican. **Regla de la franja oscura:** máximo una por página, nunca la última antes del pie de página ni pegada a una franja roja que cierre (se fundiría con el pie).
@@ -290,7 +290,7 @@ lo que el diseño trae fuera de ellos se consulta antes de construirlo.
 | Títulos de sección | `h2` `clamp(28px,4vw,44px)` semibold, **sin etiqueta roja encima** (los modelos la llevan, las páginas de sección no) |
 | Tarjetas con "Ver detalles" | `components/financiamiento/PlanCard.tsx` (nuevo): foto 3.5:1, `h3`, línea roja corta, texto y despliegue con viñetas. Solo usa valores de las tarjetas de "Modelos similares". |
 | Franja gris de beneficios | `bg-toyota-gray`, 3 columnas (2 en tablet, 1 en móvil), ícono + `h3` + texto |
-| Franja oscura de ventajas (13 nov 2026) | Misma estructura que la gris con `bg-toyota-dark` (`#000`), título, `h3` y texto en blanco; los íconos rojos no cambian y ganan contraste (de unos 3.8:1 a unos 4.6:1). La llevan **Seguros** ("Por qué asegurar") y **Comonuevos** ("Por qué elegir un Comonuevo"), en medio de la página. **Se probó en Planes y Arrendamientos y se descartó** (negro, franja roja y pie oscuro seguidos pesaban demasiado) y **no se aplica en Refacciones** (su franja de ventajas es la última antes del pie). Las demás franjas grises (cierre de Seguros, inspección de Comonuevos) se quedan como están |
+| Franja oscura de ventajas (13 nov 2026) | Misma estructura que la gris con `bg-toyota-dark` (`#000`), título, `h3` y texto en blanco; los íconos rojos no cambian y ganan contraste (de unos 3.8:1 a unos 4.6:1). La llevan **Seguros** ("Por qué asegurar"), **Comonuevos** ("Por qué elegir un Comonuevo") e **Inicio** ("Te acompañamos en cada etapa"), en medio de la página. **Se probó en Planes y Arrendamientos y se descartó** (negro, franja roja y pie oscuro seguidos pesaban demasiado) y **no se aplica en Refacciones** (su franja de ventajas es la última antes del pie). Las demás franjas grises (cierre de Seguros, inspección de Comonuevos) se quedan como están |
 | Íconos de beneficios | `components/ui/IconoGenerico.tsx` solo marca la posición de un ícono aún no dibujado. Los definitivos se dibujan uno por uno con referencia de Raúl, mismo trazo (1.0), a 48 px en las franjas de beneficios y ventajas. |
 | CTA | Sin franja de cierre (se quitó el 10 nov 2026: el negro se fundía con el pie de página). Cada tarjeta lleva un botón "Cotizar ahora" (`primary`, ancho completo, `text-base`: los botones del sitio solo usan 14 px o 16 px, nunca más) al final de sus viñetas, con `href="#"` hasta que exista el formulario |
 | Separadores entre secciones blancas | La **línea fina gris** `border-t border-[#E8E8E8]` (de borde a borde) arriba de cada sección blanca que sigue a otra blanca, como en las páginas de modelo. En móvil, **línea roja corta** (28×2 px, la de las tarjetas) **centrada** entre el subtítulo del hero y el párrafo introductorio; en escritorio no se muestra. En el párrafo introductorio de los modelos, el relleno superior en móvil es 0 (`max-desktop:pt-0`): del botón del hero al párrafo quedan 44 px. |
@@ -395,6 +395,23 @@ Reglas acordadas con Raúl para las tablas de precios (`components/postventa/`, 
 ## 18. Aviso de privacidad (3 de diciembre de 2026)
 
 `app/aviso-de-privacidad/page.tsx`. Documento de lectura: sin portada, encabezado centrado como el de los formularios (h1 `uppercase font-black`, razón social en semibold), línea `#E8E8E8` y texto en columna `max-w-3xl`; apartados como `h2` de 18 px semibold separados con línea. Enlaces subrayados; los externos abren en otra pestaña. Texto en Sanity ("Página: Aviso de privacidad").
+
+## 19. Inicio (5 de diciembre de 2026)
+
+`app/page.tsx`. Orden: carrusel de campañas, cuatro accesos, bienvenida, modelos, franja negra y reseñas. Sin hero de sección ni mapa.
+
+- **Carrusel** (`components/ui/Carrusel.tsx`): imágenes completas, sin texto encima, 1920 × 680 en escritorio y 1600 × 1200 en móvil. Se desliza, avanza solo cada 6 s, tiene pausa, flechas rojas en escritorio y puntos; respeta "reducir movimiento". Solo la primera imagen carga al abrir.
+- **Accesos:** 4 botones en fila (2 × 2 en móvil); solo Cotizar es `primary`.
+- **Bienvenida:** el `h1` usa el estilo de los `h2` (sin mayúsculas ni `font-black`), centrado.
+- **Modelos:** franja gris, categorías con nombre corto y 4 tarjetas (`ModeloCard` con `sinCategoria`); en móvil se deslizan.
+- **Franja negra** (la única de la página): patrón de ventajas con imagen (§14), 3 columnas con foto 16:9 y botón `invert-black`.
+- **Reseñas** (`components/inicio/ResenasGoogle.tsx`): widget de GHL en carrusel. Se recortan sus vacíos con márgenes negativos (40 px arriba; abajo 40 px en escritorio y 28 px en móvil); revisar si cambia el diseño en GHL.
+
+## 20. Créditos del pie de página (5 de diciembre de 2026)
+
+- **Grupo de la agencia:** "Una agencia de" (14 px, gris claro) + `grupo-alonso-logo.svg` a **26 px** de alto, sin enlace. Escritorio: abajo a la derecha, centrado con las redes. Móvil: centrado, después de los acordeones.
+- **Desarrollador:** "Sitio desarrollado por" (12 px) + `molecula-logo.svg` a **24 px**, con enlace en otra pestaña. Escritorio: al centro del renglón final. Móvil: hasta abajo.
+- Ninguno debe competir con el logo de Toyota Cuautitlán.
 
 ## Pendientes (a propósito, no resueltos hoy)
 

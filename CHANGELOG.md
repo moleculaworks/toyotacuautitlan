@@ -5,6 +5,22 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-05 — Raúl (Claude Sonnet 5.5) (163)
+
+### Agregado — nueva página de Inicio
+
+- Inicio reemplaza a la portada provisional: carrusel de campañas (de 1 a 4), cuatro accesos (Cotizar, Prueba de manejo, Cita de servicio, Planes), bienvenida ("Pasión por servir"), cuatro modelos al azar, franja negra con Planes, Servicio y refacciones y Comonuevos, y reseñas de Google. Sin bloque de mapa (probado y descartado).
+- Documento nuevo en el Studio: **"Página: Inicio"** (imágenes de portada, textos, fotos opcionales, descripción, imagen para compartir y noindex). Ya está cargado y publicado.
+- Componente `Carrusel` (se podrá reutilizar en Promociones).
+- Los modelos se sortean solos al regenerarse la página (máximo cada hora), sin Gazoo Racing: un sedán o hatchback, dos SUV y una pickup. El campo "¿Mostrar en homepage?" queda oculto porque ya no se usa.
+- Reseñas: widget de GHL en carrusel, cargado solo al acercarse a la sección; se recortan los vacíos que trae arriba y abajo.
+- **Pendiente antes del lanzamiento:** las 4 imágenes de portada son de muestra (campañas del Toyotathon ya vencidas).
+
+### Agregado — créditos en el pie de página (en todas las páginas)
+
+- "Una agencia de" + logo de **Grupo Alonso Concesionarios**, sin enlace.
+- "Sitio desarrollado por" + logo de **Molécula**, con enlace a `http://agenciamolecula.com/` (se usa `http` porque su certificado `https` está autofirmado).
+
 ## 2026-12-04 — Raúl (Claude Sonnet 5.5) (162)
 
 ### Documentado — fase 1 cerrada sin cambios de código; sigue Inicio
