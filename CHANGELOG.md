@@ -5,6 +5,12 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-04 — Raúl (Claude Sonnet 5.5) (161)
+
+### Documentado — Promociones con varias imágenes, Grand Highlander y precios de servicio
+
+- Solo documentación, en la lista única de pendientes: Promociones debe aceptar una o varias imágenes (con carrusel y botones cuando haya más de una); se agrega el modelo **Grand Highlander**, que debe publicarse antes de terminar el sitio; los precios de servicio nuevos llegarán un par de días antes de fin de año.
+
 ## 2026-12-04 — Raúl (Claude Sonnet 5.5) (160)
 
 ### Documentado — lista única de pendientes en orden de trabajo

@@ -46,9 +46,9 @@
 
 ### PENDIENTES VIGENTES AL 4 DE DICIEMBRE DE 2026 (ÚNICA LISTA AL DÍA; léelo primero)
 
-**Lista única, acordada con Raúl el 4 de diciembre (CHANGELOG 160):** junta su checklist con lo que ya estaba documentado, en orden de trabajo: primero lo que depende solo de nosotros, luego las conexiones y al final el lanzamiento. Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista. `main` sin ramas extra; sin seguimiento solo `app/preview-borrador/` y `app/preview-iconos/`. El siguiente número de CHANGELOG es el **161**.
+**Lista única, acordada con Raúl el 4 de diciembre (CHANGELOG 160):** junta su checklist con lo que ya estaba documentado, en orden de trabajo: primero lo que depende solo de nosotros, luego las conexiones y al final el lanzamiento. Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista. `main` sin ramas extra; sin seguimiento solo `app/preview-borrador/` y `app/preview-iconos/`. El siguiente número de CHANGELOG es el **162**.
 
-**Con fecha:** las vigencias de **Precios de servicio vencen el 31 de diciembre de 2026**; hay que actualizarlas antes, en la fase que sea.
+**Con fecha:** las vigencias de **Precios de servicio vencen el 31 de diciembre de 2026**. Los precios nuevos los compartirán apenas un par de días antes de fin de año; Raúl decidirá qué hacer conforme se acerque la fecha.
 
 **Quién hace qué:** **Beto configura únicamente las conexiones de GHL**, nada más: no asignarle Salesforce, medición ni código de los formularios.
 
@@ -64,7 +64,8 @@
 **Fase 2. Páginas que faltan** (nacen con textos, descripción, imagen para compartir y noindex editables)
 4. **Inicio** (la portada actual es provisional), con las **reseñas de Google** embebidas desde GHL: hace falta el código del widget **antes** de esta fase.
 5. **Acciones de servicio** (provisional).
-6. **Promociones:** imágenes del carrusel y primera promoción real (1080 × 1080), poniendo `USAR_MUESTRA = false` en `app/promociones/page.tsx`. **Por confirmar:** el 16 nov se decidió mostrar una sola promoción; ¿el carrusel cambia eso?
+6. **Promociones:** el módulo debe aceptar **una o varias imágenes** (lo normal será una); con más de una se vuelve **carrusel con botones** (pedido de Raúl, 4 dic; hoy el documento de promoción solo admite una). Además, primera promoción real (1080 × 1080) y `USAR_MUESTRA = false` en `app/promociones/page.tsx`. **Por confirmar:** si las imágenes son de una misma promoción (una vigencia, una leyenda; recomendado) o de promociones distintas.
+6b. **Modelo nuevo: Grand Highlander** (aún no publicado por Toyota; la información sale, en teoría, la semana del 7 de diciembre). Debe quedar en el sitio **antes de terminarlo**. Definir cuando salga: motorización (si hay gasolina e híbrido son dos documentos y de ahí sale el slug; crear `Imagenes por Modelo/<slug>/` al empezar), categoría, versiones, precios, colores y 360°, galería, ficha técnica y si hay auto de prueba. Menú, catálogo, pie y formularios lo toman solos de Sanity; revisar que el mega menú se acomode y los textos del Studio que dicen "los 24".
 
 **Fase 3. Formularios listos para conectar** (los cuatro actuales y Financiamiento; hoy no envían nada)
 7. **Antispam y límite de envíos** (honeypot, límite por IP, captcha tipo Turnstile), antes de conectar nada.
