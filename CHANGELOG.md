@@ -5,6 +5,13 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-04 — Raúl (Claude Sonnet 5.5) (160)
+
+### Documentado — lista única de pendientes en orden de trabajo
+
+- Solo documentación. El checklist de Raúl y los pendientes ya anotados quedan en una sola lista por fases en `PROYECTO.md` (y su copia en Obsidian): base técnica, páginas, formularios listos para conectar, conexiones, medición, revisión final y lanzamiento.
+- Acordado: los envíos van a **GHL** (Beto configura únicamente esas conexiones) y Financiamiento a **Salesforce**; el sitio actual en `toyotacuautitlan.com.mx` es temporal, ya no es WordPress y al final solo se redirecciona.
+
 ## 2026-12-04 — Raúl (Claude Sonnet 5.5) (159)
 
 ### Cambiado — Teléfono del aviso de privacidad

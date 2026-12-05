@@ -46,51 +46,63 @@
 
 ### PENDIENTES VIGENTES AL 4 DE DICIEMBRE DE 2026 (ÚNICA LISTA AL DÍA; léelo primero)
 
-Actualizada al final del 4 de diciembre. `main` sincronizado (último cambio: CHANGELOG 159, teléfono del aviso de privacidad; el siguiente es el **160**), sin ramas extra ni trabajo a medias, Sanity al día; solo quedan sin seguimiento `app/preview-borrador/` y `app/preview-iconos/`. **Nada en curso:** lo siguiente lo decide Raúl (la recomendación es el destino de los envíos, punto 3). Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista.
+**Lista única, acordada con Raúl el 4 de diciembre (CHANGELOG 160):** junta su checklist con lo que ya estaba documentado, en orden de trabajo: primero lo que depende solo de nosotros, luego las conexiones y al final el lanzamiento. Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista. `main` sin ramas extra; sin seguimiento solo `app/preview-borrador/` y `app/preview-iconos/`. El siguiente número de CHANGELOG es el **161**.
 
-**Hecho el 4 de diciembre (CHANGELOG 157):** **Cita de servicio rehecha** y publicada en `/postventa/cita-de-servicio` (menú, pie y botones de Precios de servicio conectados), avisos de error de los formularios corregidos y flecha propia en los desplegables.
+**Con fecha:** las vigencias de **Precios de servicio vencen el 31 de diciembre de 2026**; hay que actualizarlas antes, en la fase que sea.
 
-**Hecho el 4 de diciembre (CHANGELOG 156):** tarjeta de **Atención a clientes** en Contacto (a todo lo ancho) y tarjetas completas de Ventas, Servicio y Atención a clientes en Aviso a clientes, con sus textos ajustados.
+**Quién hace qué:** **Beto configura únicamente las conexiones de GHL**, nada más: no asignarle Salesforce, medición ni código de los formularios.
 
-**Hecho el 3 de diciembre (CHANGELOG 149 a 155):** etiqueta HORARIO en las tarjetas de contacto (150); línea de extensiones separada del botón (151); Refacciones rehecha con tarjeta de horario y contacto, entrega a domicilio con ícono nuevo y garantía de 1 año como primer punto (152, 153); **aviso de privacidad publicado** y enlazado en pie y formularios (154).
+**Sitio actual:** está en `toyotacuautitlan.com.mx`, ya **no es WordPress**; es temporal, con otra tecnología, y no lo administramos nosotros: no se puede obtener nada de él. Al final solo se redirecciona el dominio al sitio nuevo.
 
-**A. Revisión legal** (no bloquea).
-1. **Aviso de privacidad: PUBLICADO el 3 dic (CHANGELOG 154)** en `/aviso-de-privacidad`. Queda que lo revise quien lleve lo legal (no bloquea): menciona al IFAI y artículos de la ley anterior a marzo de 2025; pide autorización "expresa" y los formularios no tienen casilla; confirmar que `atencionaclientes@toyotacuautitlan.com.mx` recibe correo y que el domicilio está bien escrito; el teléfono del aviso ya es el de Atención a clientes, 55 5870 6690 ext. 1004 y 1011 (cambiado el 4 dic por indicación de Raúl, CHANGELOG 159); erratas ("deseé", "ESPECIFICOS", "ingresos Mensuales", falta un punto tras "datos de su automóvil"). Raúl decidió no agregar apartado de cookies; si se instala el Pixel de Meta, volver a revisarlo.
-2. ~~Cita de servicio~~: hecha (CHANGELOG 157).
+**Siguiente paso:** fase 1, empezando por las imágenes (en local).
 
-**B. Formularios (Cotización, Prueba de manejo, Cita de servicio, Promociones)**
-3. **Destino de los envíos** (correo, CRM o ambos, y quién recibe cada uno). **Hoy no envían nada** (muestran "Formulario de muestra"). De esto dependen los puntos 4 a 6.
-4. **Confirmación con folio** (`/cotizacion/gracias`, `/prueba-de-manejo/gracias`, `/promociones/gracias`, `/postventa/cita-de-servicio/gracias` con folio `SER-`).
-5. **Antispam** (honeypot, límite por IP, captcha).
-6. **Medición** (UTM, `fbclid`/`gclid`, eventos en dataLayer, ID del Pixel de Meta, API de Conversiones). `origen` ya se captura, pero no se envía.
-7. **Financiamiento** (`/financiamiento/solicitud`) sin construir.
-8. ~~Citas por WhatsApp~~: confirmado por Raúl el 4 dic, en el WhatsApp de Servicio (55 1291 6207) sí se agendan citas.
+**Fase 1. Base técnica**
+1. **Confirmar el plan de Vercel** (Settings → Billing). El gratuito (Hobby) no permite uso comercial. No se pudo ver desde el conector.
+2. **Imágenes y caché, para no saturar Vercel.** Hoy casi todas las fotos (heros, tarjetas, menú, versiones, galería) pasan por el optimizador de Vercel; solo el visor 360° llega directo desde la CDN de Sanity (`lib/sanity/image.ts`). Propuesta: que Sanity las entregue ya redimensionadas (revisar también la cuota de Sanity).
+3. **Páginas que hoy se generan en cada visita:** `/modelos`, `/cotizacion`, `/prueba-de-manejo` y `/postventa/cita-de-servicio` (leen datos de la dirección en el servidor).
 
-**C. Botones sin destino**
-9. Planes y Arrendamientos: "Cotizar ahora" de las tarjetas y "Quiero asesoría" (dependen del punto 7).
+**Fase 2. Páginas que faltan** (nacen con textos, descripción, imagen para compartir y noindex editables)
+4. **Inicio** (la portada actual es provisional), con las **reseñas de Google** embebidas desde GHL: hace falta el código del widget **antes** de esta fase.
+5. **Acciones de servicio** (provisional).
+6. **Promociones:** imágenes del carrusel y primera promoción real (1080 × 1080), poniendo `USAR_MUESTRA = false` en `app/promociones/page.tsx`. **Por confirmar:** el 16 nov se decidió mostrar una sola promoción; ¿el carrusel cambia eso?
 
-**D. Datos o confirmaciones de la agencia**
-10. Fecha de verificación de los datos de pago del Aviso a clientes (`pagoVerificadoEl`, vacía).
-11. **Probar las extensiones telefónicas** desde un iPhone y un Android (el botón las teclea solas; ajustar la pausa), incluida la 1004 de Atención a clientes.
-12. WhatsApp de Seminuevos (cuando exista, en su tarjeta del directorio de Contacto).
-13. Confirmar que la agencia puede cumplir "o te propondrá una opción similar" del aviso del auto de prueba (editable en "Página: Prueba de manejo").
-14. Primera promoción (hoy 0 en Sanity; imagen 1080 × 1080) y poner `USAR_MUESTRA = false` en `app/promociones/page.tsx`.
+**Fase 3. Formularios listos para conectar** (los cuatro actuales y Financiamiento; hoy no envían nada)
+7. **Antispam y límite de envíos** (honeypot, límite por IP, captcha tipo Turnstile), antes de conectar nada.
+8. **Origen y atribución** en cada envío (`origen`, UTM, `fbclid`/`gclid`, página de entrada y de referencia).
+9. **Envío en un solo lugar y ficha de campos** de cada formulario, para que Beto solo conecte GHL. Preguntarle antes cómo quiere recibir los datos.
+10. **Páginas de gracias** con folio (`COT-`, `PRU-`, `SER-`, `PRO-`, `FIN-`); reglas en Obsidian `formularios-del-sitio.md`.
+11. **Formulario de Financiamiento** (`/financiamiento/solicitud`) y su página de gracias.
+12. **Botones de Planes y Arrendamientos** "Cotizar ahora" y "Quiero asesoría" (hoy `#`).
+13. **Eventos de medición** en `dataLayer` desde los componentes compartidos (Obsidian `plan-de-medicion.md`).
 
-**E. Páginas por construir**
-15. **Inicio** (la portada actual es provisional) y **Acciones de servicio** (provisional). Nacen con textos, descripción, imagen para compartir y noindex editables.
+**Fase 4. Conexiones**
+14. **GHL** (lo configura **Beto**): Cotización, Prueba de manejo, Cita de servicio y Promociones.
+15. **Salesforce** para el formulario de Financiamiento (no es de Beto). Falta saber de quién es, quién lo administra, cómo recibe datos, si pide solo contacto o una solicitud de crédito completa (exige más cuidado legal) y si además va a GHL.
 
-**F. Antes del lanzamiento**
-16. Dominio propio (y actualizar la URL del webhook de Sanity), reemplazar el WordPress, sitemap dinámico (omitir noindex y provisionales) y quitar `Disallow: /` de `app/robots.ts`.
-17. Pruebas en celulares reales y Core Web Vitals. En particular, Cita de servicio y los desplegables de los formularios en Safari y iPhone (la flecha propia y la barra del taller no se han probado ahí).
-18. Seguridad: CSP primero en modo Report-Only, Dependabot, roles de Sanity como Editor, respaldos, permisos en Vercel; Sanity 6.
+**Fase 5. Medición** (después de las conexiones, para probarla con envíos reales)
+16. **Google Tag Manager.**
+17. **Google Analytics 4**, a través de Tag Manager.
+18. **Pixel de Meta y API de Conversiones (CAPI).** La CAPI puede salir del sitio o de GHL, pero solo de uno, con el folio como identificador para no contar doble.
+19. **Aviso de privacidad:** actualizarlo por la medición y decidir si habrá aviso de cookies (el "sin apartado de cookies" se decidió cuando no había medición).
 
-**G. Mantenimiento periódico**
-19. Precios contra toyota.mx (solo Sanity; última revisión 1 de diciembre). Al publicar un modelo sin auto de prueba, activar "Sin prueba de manejo".
-20. Fichas técnicas nuevas (casos abiertos: Corolla y Tundra HEV en toyota.mx) e imágenes huérfanas en Sanity tras reemplazar fotos o colores.
+**Fase 6. Revisión final**
+20. **Open Graph:** ya está en casi todo. Falta en Inicio y Acciones, y convertir la imagen de los modelos a JPG 1200 × 630 como en las secciones (hoy va el archivo de la tarjeta tal cual); probar en WhatsApp y Facebook.
+21. **Celulares reales y velocidad** (Core Web Vitals, objetivo mayor a 90): en particular Cita y desplegables en Safari / iPhone, y las **extensiones telefónicas** en iPhone y Android, incluida la 1004.
+22. **Seguridad:** CSP primero en Report-Only, Dependabot, roles de Sanity como Editor, respaldos, permisos de Vercel; Sanity 6 (opcional).
+23. **Datos de la agencia:** fecha de verificación de los datos de pago (`pagoVerificadoEl`), WhatsApp de Seminuevos, confirmar "o te propondrá una opción similar" (Prueba de manejo) y qué modelos vende realmente Cuautitlán.
+24. **Revisión legal del aviso:** IFAI y ley anterior a marzo de 2025; autorización "expresa" sin casilla; correo `atencionaclientes@toyotacuautitlan.com.mx`; domicilio; erratas ("deseé", "ESPECIFICOS", "ingresos Mensuales", punto tras "datos de su automóvil").
+25. **Precios contra toyota.mx** (solo Sanity; última revisión 1 de diciembre).
 
-**H. Menores**
-21. Texto alternativo fijo "vista trasera ¾" de la imagen de rendimiento; el título del hero de Planes roza el auto a 1440 px; decidir si el texto corrido pasa de `#1A1A1A` a `#000`; al abrir el menú móvil con inercia de scroll puede quedar un hueco de pocos píxeles; ESLint sin archivo de configuración; opcional `npx sanity schema deploy`.
-22. **Propuestas mías sin respuesta de Raúl (no aplicar sin su sí):** poner en el Studio, bajo los campos de foto de versión, las reglas (recortada en blanco; cambiar en los dos documentos); que "Cotízalo" desde un modelo de gasolina cambie al modelo HEV en las versiones híbridas (hoy queda, por ejemplo, modelo "Corolla" y versión "LE HEV").
+**Fase 7. Lanzamiento** (detalle en "Dominio", más abajo)
+26. **Dominio** `toyotacuautitlan.com.mx` y `www` en Vercel y DNS: acordar fecha con quien lo controla y **no tocar los registros de correo (MX)**.
+27. Mismo día: URL del **webhook de Sanity**, `IMAGEN_COMPARTIR_URL` a `SITE_URL`, orígenes del Studio (CORS) y redirigir `toyotacuautitlan.vercel.app`.
+28. **Sitemap dinámico** (omite noindex y provisionales) y quitar `Disallow: /` de `app/robots.ts`.
+29. **Search Console** y envío del sitemap; actualizar el Perfil de Negocio de Google; revisar ahí si algún enlace del sitio anterior da error y redirigirlo.
+
+**Después**
+30. **Mantenimiento:** precios, fichas técnicas nuevas (casos abiertos: Corolla y Tundra HEV), imágenes huérfanas en Sanity y activar "Sin prueba de manejo" en modelos sin auto de prueba.
+31. **Menores:** texto alternativo "vista trasera ¾" de rendimiento; título del hero de Planes a 1440 px; texto corrido `#1A1A1A` contra `#000`; hueco en el menú móvil con inercia; ESLint sin configuración; opcional `npx sanity schema deploy`.
+32. **Propuestas sin respuesta (no aplicar sin su sí):** reglas de foto de versión visibles en el Studio; que "Cotízalo" de versiones HEV cambie al modelo HEV cuando se toca desde el de gasolina.
 
 ### Reglas al cambiar contenido en el Studio (3 de diciembre de 2026)
 
@@ -151,7 +163,7 @@ Los 24 modelos están publicados con precios iguales a toyota.mx, las 27 fichas 
 **A. Para poder lanzar el sitio**
 1. **Dominio:** conectar `toyotacuautitlan.com.mx` a Vercel, configurar el DNS en el registrador y confirmar el SSL (Vercel lo hace solo). Pospuesto a propósito hasta terminar el desarrollo.
 2. **Quitar el bloqueo de `app/robots.ts`** (hoy `Disallow: /`, a propósito): si se olvida, Google nunca indexa el sitio. Y construir un **sitemap dinámico** una vez conectado el dominio.
-3. **Reemplazar el sitio WordPress actual** con el nuevo, pruebas en mobile (iOS y Android) y Core Web Vitals (objetivo mayor a 90 en PageSpeed).
+3. **Reemplazar el sitio actual** (temporal, ya no es WordPress) con el nuevo, pruebas en mobile (iOS y Android) y Core Web Vitals (objetivo mayor a 90 en PageSpeed).
 4. **Configuración del sitio en Sanity:** (ACTUALIZADO 11 nov 2026: el documento YA EXISTE con teléfono, 2 WhatsApp y dirección, ver H.14; lo demás está en revisión). Antes: el documento `configuracion` **no existía** (verificado el 9 de noviembre). Faltan teléfono, WhatsApp, horario y redes; revisar qué muestra el sitio mientras tanto (datos del concesionario en el pie y en el JSON-LD).
 5. **Promociones:** hay **0** promociones cargadas en Sanity.
 6. **Inicio:** diseño de la homepage con el hero real (imagen de auto) y el rediseño de las tarjetas de modelo según el wireframe aprobado (verificar con Raúl si ese wireframe sigue vigente).
@@ -330,7 +342,7 @@ Los 24 modelos están publicados con precios iguales a toyota.mx, las 27 fichas 
 - [ ] **Coordinar con quien atiende hoy el dominio.** `toyotacuautitlan.com.mx` lo sirve otro servidor (el sitio actual de la agencia). Al apuntar el DNS a Vercel ese sitio deja de verse: acordar fecha y hora, y **no tocar los registros de correo (MX)** del dominio para no cortar el correo de la agencia.
 - [ ] **Reemplazar los marcadores antes del lanzamiento:** extensiones `000` de los departamentos de Contacto (o vaciar el campo), números `55 0000 0000` de Refacciones, horario de Seguros ("Por confirmar"), botones que apuntan a `#`.
 - [ ] **Decidir qué sale público.** Las páginas provisionales (Catálogo de seminuevos, Acciones de servicio; Comonuevos ya está construida desde el 12 nov) y las muestras (Cotización, Cita de servicio; Contacto ya está construida desde el 13 nov) deben estar revisadas o escondidas. Revisar también: botones que apuntan a `#` ("Cotizar", "Cotizar ahora", "Cotiza tu seguro", "Comprar un Comonuevo", "Vender mi Toyota", cita de servicio), formularios y CRM, números de Refacciones (hoy 55 0000 0000), la imagen de muestra y el formulario sin envío de Promociones, pie de página completo.
-- [ ] **Si el sitio anterior tenía páginas con tráfico en Google**, armar un mapa de redirecciones 301 (URL vieja → URL nueva) en `next.config.ts` antes del cambio, para no perder posicionamiento.
+- [ ] **Sitio actual:** temporal y no administrado por nosotros; no se puede sacar su lista de páginas (4 dic 2026). Solo se redirecciona el dominio; después, revisar errores en Search Console.
 
 *El día del cambio*
 - [ ] **Vercel:** agregar `toyotacuautitlan.com.mx` y `www.toyotacuautitlan.com.mx` (una redirige a la otra) en el proyecto `toyotacuautitlan` → Domains.
@@ -381,7 +393,7 @@ Los 24 modelos están publicados con precios iguales a toyota.mx, las 27 fichas 
 ### Antes del lanzamiento
 - [ ] Pruebas en mobile (iOS y Android)
 - [ ] Velocidad y Core Web Vitals (objetivo: >90 en PageSpeed)
-- [ ] Reemplazar sitio WordPress actual con el nuevo
+- [ ] Reemplazar el sitio actual (temporal, ya no es WordPress) con el nuevo
 - [ ] **Quitar el bloqueo de `app/robots.ts`** (permitir "/") — hoy bloquea toda indexación a propósito
 
 ### Seguridad — CRÍTICO, pendiente de implementar
