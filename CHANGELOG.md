@@ -5,6 +5,13 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-05 — Raúl (Claude Sonnet 5.5) (165)
+
+### Quitado — Acciones de servicio
+
+- Se **omite la sección** (decisión de Raúl): todavía no hay información relevante para crearla.
+- Sale del grupo Postventa del menú (escritorio y móvil) y del pie de página. Se borraron su página provisional (`/postventa/acciones-de-servicio`) y `components/ui/SeccionProvisional.tsx`, que solo usaba esa página. Quedan en el historial de git si se retoma.
+
 ## 2026-12-05 — Raúl (Claude Sonnet 5.5) (164)
 
 ### Agregado — foto de encabezado en los formularios

@@ -36,7 +36,6 @@ const COMPRA: EnlacePie[] = [
 const POSTVENTA: EnlacePie[] = [
   { label: "Precios de servicio", href: "/postventa/precios" },
   { label: "Refacciones", href: "/postventa/refacciones" },
-  { label: "Acciones de servicio", href: "/postventa/acciones-de-servicio" },
   { label: "Cita de servicio", href: "/postventa/cita-de-servicio" },
   { label: "Protección extendida", href: URL_PROTECCION_EXTENDIDA, externo: true },
 ];
