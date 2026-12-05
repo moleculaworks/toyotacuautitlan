@@ -27,7 +27,7 @@ export interface Promocion {
   vigenciaHasta?: string
   activa: boolean
   destacada?: boolean
-  imagen?: { asset: { url: string; metadata: { lqip: string } } }
+  imagen?: { asset: { url: string; metadata: { lqip: string; dimensions?: { width: number; height: number } } } }
   modelo?: { nombre: string; slug: { current: string } }
 }
 

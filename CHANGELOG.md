@@ -5,6 +5,15 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-05 — Raúl (Claude Sonnet 5.5) (166)
+
+### Cambiado — Promociones con la pieza 4:5 de redes y primera promoción real
+
+- La imagen de la promoción se muestra **completa, con su propia proporción** (antes se recortaba a cuadrado). Lo normal es 4:5, la misma pieza de redes. En computadora no pasa de 700 px de alto (4:5 = 560 × 700) y el formulario ocupa el resto.
+- La **descripción** de la promoción es ahora el texto alternativo de la imagen, y el origen del formulario es el slug (`promociones-enero-2027`, sin el prefijo `promocion-`).
+- **Publicada en Sanity** "Promociones enero 2027" (vigente al 31 de enero de 2027, sin modelo). Convención: una ficha por mes, título con mes y año.
+- Se retiraron la promoción de muestra del código y su imagen. Sin promoción vigente, la página muestra el mensaje de siempre.
+
 ## 2026-12-05 — Raúl (Claude Sonnet 5.5) (165)
 
 ### Quitado — Acciones de servicio

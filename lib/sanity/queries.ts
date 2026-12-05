@@ -119,7 +119,7 @@ export async function getPromociones() {
   return client.fetch(groq`
     *[_type == "promocion" && activa == true] | order(_createdAt desc) {
       _id, titulo, slug, descripcion, etiqueta, vigenciaHasta, destacada,
-      imagen { asset->{ url, metadata { lqip } } },
+      imagen { asset->{ url, metadata { lqip, dimensions { width, height } } } },
       modelo->{ nombre, slug }
     }
   `)

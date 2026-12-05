@@ -27,6 +27,7 @@ export const promocionType = defineType({
     defineField({
       name: 'imagen',
       title: 'Imagen',
+      description: 'La misma pieza de redes, en 4:5 (1080 × 1350 px o más). Se muestra completa, sin recorte.',
       type: 'image',
       options: { hotspot: true },
       validation: (r) => r.required(),
@@ -34,6 +35,7 @@ export const promocionType = defineType({
     defineField({
       name: 'descripcion',
       title: 'Descripción corta',
+      description: 'Resume la oferta. No se ve en la página: la leen Google y los lectores de pantalla en lugar de la imagen.',
       type: 'text',
       rows: 2,
       validation: (r) => r.required().max(200),

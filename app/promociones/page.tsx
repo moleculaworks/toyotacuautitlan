@@ -6,7 +6,7 @@ import PromocionesBloque, { type PromocionVista } from '@/components/promociones
 import Button from '@/components/ui/Button'
 import type { Promocion } from '@/types'
 
-// PROPUESTA (16 nov 2026), sin subir a git. Estructura de la página de Xalapa: la imagen de la promoción y un
+// Estructura de la página de Xalapa: la imagen de la promoción y un
 // formulario, sin hero grande (la imagen es la protagonista y el formulario queda a la vista al abrir la
 // página). Recibe tráfico de anuncios de Meta y la promoción cambia cada mes, así que se muestra UNA: la activa
 // más reciente cuya vigencia no ha terminado. Sin promoción vigente, un mensaje breve (no se anuncia una oferta
@@ -26,16 +26,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const contenedor = 'max-w-7xl mx-auto px-6 max-desktop:px-4'
-
-// Muestra para ver el diseño mientras Sanity no tenga promociones. Quitar (USAR_MUESTRA = false) al cargar la primera.
-const USAR_MUESTRA = true
-const MUESTRA: PromocionVista = {
-  id: 'muestra',
-  titulo: 'Promoción de muestra',
-  slug: 'muestra',
-  imagenUrl: '/images/promociones/muestra-promocion.webp',
-  vigenciaHasta: '2026-11-30',
-}
 
 // Fecha de hoy en México (AAAA-MM-DD), para no mostrar promociones vencidas.
 const hoyMx = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date())
@@ -62,13 +52,15 @@ export default async function PromocionesPage() {
         titulo: vigente.titulo,
         slug: vigente.slug.current,
         imagenUrl: vigente.imagen!.asset.url,
+        // La imagen se muestra con su propia proporción; sin medidas se asume la de siempre (4:5).
+        ancho: vigente.imagen!.asset.metadata?.dimensions?.width ?? 1080,
+        alto: vigente.imagen!.asset.metadata?.dimensions?.height ?? 1350,
+        descripcion: vigente.descripcion,
         lqip: vigente.imagen!.asset.metadata?.lqip,
         vigenciaHasta: vigente.vigenciaHasta!,
         modelo: vigente.modelo?.nombre,
       }
-    : USAR_MUESTRA && promos.length === 0
-      ? MUESTRA
-      : undefined
+    : undefined
 
   // Lista alfabética de modelos (decisión de Raúl para todos los formularios).
   const modelos = modelosSanity.map((m) => m.nombre).sort((a, b) => a.localeCompare(b, 'es'))

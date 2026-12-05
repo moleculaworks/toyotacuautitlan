@@ -505,3 +505,10 @@ Reglas acordadas con Raúl para las tablas de precios (`components/postventa/`, 
   `app/`+`components/` ya no encuentra nada fuera de las excepciones
   documentadas arriba** (formularios de muestra, chips `rounded-full`,
   overlay del mega-menú).
+
+## 20. Promociones (5 de diciembre de 2026)
+
+- La imagen es la **pieza de redes en 4:5** (1080 × 1350 px o más) y se muestra **completa, sin recorte**, con su propia proporción.
+- En computadora (desde 880 px) va a la izquierda con un ancho de `min(700 × proporción px, 57%)`, para que no pase de 700 px de alto (4:5 = 560 × 700; cuadrada = 700 × 700). El formulario ocupa el resto.
+- Por debajo de 880 px la imagen va arriba, centrada y de máximo 560 px de ancho.
+- Debajo se conserva la línea de vigencia y la leyenda legal en texto real: la letra chica de la pieza no se lee en celular.
