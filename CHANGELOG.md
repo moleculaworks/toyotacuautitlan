@@ -5,6 +5,13 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-04 — Raúl (Claude Sonnet 5.5) (159)
+
+### Cambiado — Teléfono del aviso de privacidad
+
+- En las tres menciones del aviso, 55 5870 6655 pasa a ser el de **Atención a clientes: 55 5870 6690 ext. 1004 y 1011** (en Sanity y en el respaldo `lib/aviso-privacidad.ts`). El resto del texto legal no se tocó. El teléfono general del sitio sigue igual.
+- Raúl confirmó que en el WhatsApp de Servicio (55 1291 6207) **sí se agendan citas**: pendiente cerrado.
+
 ## 2026-12-04 — Raúl (Claude Sonnet 5.5) (158)
 
 ### Documentado — cierre del 4 de diciembre

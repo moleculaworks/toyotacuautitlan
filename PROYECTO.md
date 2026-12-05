@@ -46,7 +46,7 @@
 
 ### PENDIENTES VIGENTES AL 4 DE DICIEMBRE DE 2026 (ÚNICA LISTA AL DÍA; léelo primero)
 
-Actualizada al final del 4 de diciembre. `main` sincronizado (último código `2e0b99e`, CHANGELOG 157; el 158 es solo documentación, el siguiente es el **159**), sin ramas extra ni trabajo a medias, Sanity al día; solo quedan sin seguimiento `app/preview-borrador/` y `app/preview-iconos/`. **Nada en curso:** lo siguiente lo decide Raúl (la recomendación es el destino de los envíos, punto 3). Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista.
+Actualizada al final del 4 de diciembre. `main` sincronizado (último cambio: CHANGELOG 159, teléfono del aviso de privacidad; el siguiente es el **160**), sin ramas extra ni trabajo a medias, Sanity al día; solo quedan sin seguimiento `app/preview-borrador/` y `app/preview-iconos/`. **Nada en curso:** lo siguiente lo decide Raúl (la recomendación es el destino de los envíos, punto 3). Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista.
 
 **Hecho el 4 de diciembre (CHANGELOG 157):** **Cita de servicio rehecha** y publicada en `/postventa/cita-de-servicio` (menú, pie y botones de Precios de servicio conectados), avisos de error de los formularios corregidos y flecha propia en los desplegables.
 
@@ -55,7 +55,7 @@ Actualizada al final del 4 de diciembre. `main` sincronizado (último código `2
 **Hecho el 3 de diciembre (CHANGELOG 149 a 155):** etiqueta HORARIO en las tarjetas de contacto (150); línea de extensiones separada del botón (151); Refacciones rehecha con tarjeta de horario y contacto, entrega a domicilio con ícono nuevo y garantía de 1 año como primer punto (152, 153); **aviso de privacidad publicado** y enlazado en pie y formularios (154).
 
 **A. Revisión legal** (no bloquea).
-1. **Aviso de privacidad: PUBLICADO el 3 dic (CHANGELOG 154)** en `/aviso-de-privacidad`. Queda que lo revise quien lleve lo legal (no bloquea): menciona al IFAI y artículos de la ley anterior a marzo de 2025; pide autorización "expresa" y los formularios no tienen casilla; confirmar que `atencionaclientes@toyotacuautitlan.com.mx` recibe correo y que el domicilio está bien escrito; el aviso manda llamar al 55 5870 6655 para el "Departamento de Relaciones con los Clientes" y quizá deba ser Atención a clientes, 55 5870 6690 ext. 1004 (no se cambió por ser texto legal); erratas ("deseé", "ESPECIFICOS", "ingresos Mensuales", falta un punto tras "datos de su automóvil"). Raúl decidió no agregar apartado de cookies; si se instala el Pixel de Meta, volver a revisarlo.
+1. **Aviso de privacidad: PUBLICADO el 3 dic (CHANGELOG 154)** en `/aviso-de-privacidad`. Queda que lo revise quien lleve lo legal (no bloquea): menciona al IFAI y artículos de la ley anterior a marzo de 2025; pide autorización "expresa" y los formularios no tienen casilla; confirmar que `atencionaclientes@toyotacuautitlan.com.mx` recibe correo y que el domicilio está bien escrito; el teléfono del aviso ya es el de Atención a clientes, 55 5870 6690 ext. 1004 y 1011 (cambiado el 4 dic por indicación de Raúl, CHANGELOG 159); erratas ("deseé", "ESPECIFICOS", "ingresos Mensuales", falta un punto tras "datos de su automóvil"). Raúl decidió no agregar apartado de cookies; si se instala el Pixel de Meta, volver a revisarlo.
 2. ~~Cita de servicio~~: hecha (CHANGELOG 157).
 
 **B. Formularios (Cotización, Prueba de manejo, Cita de servicio, Promociones)**
@@ -64,7 +64,7 @@ Actualizada al final del 4 de diciembre. `main` sincronizado (último código `2
 5. **Antispam** (honeypot, límite por IP, captcha).
 6. **Medición** (UTM, `fbclid`/`gclid`, eventos en dataLayer, ID del Pixel de Meta, API de Conversiones). `origen` ya se captura, pero no se envía.
 7. **Financiamiento** (`/financiamiento/solicitud`) sin construir.
-8. Cita de servicio: confirmar con la agencia que en el WhatsApp de Servicio (55 1291 6207) sí se agendan citas; la página lo invita a hacerlo (se le preguntó a Raúl el 4 dic, sin respuesta).
+8. ~~Citas por WhatsApp~~: confirmado por Raúl el 4 dic, en el WhatsApp de Servicio (55 1291 6207) sí se agendan citas.
 
 **C. Botones sin destino**
 9. Planes y Arrendamientos: "Cotizar ahora" de las tarjetas y "Quiero asesoría" (dependen del punto 7).

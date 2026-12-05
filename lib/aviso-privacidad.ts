@@ -216,7 +216,7 @@ export const CONTENIDO_PRIVACIDAD: PortableTextBlock[] = [
       {
         "_type": "span",
         "_key": "s11x0",
-        "text": "En caso de que usted desee oponerse al tratamiento de sus datos personales para recibir publicidad y ofertas o desea limitar el uso o divulgación de sus datos personales, usted deberá contactar a nuestro Departamento de Relaciones con los Clientes al teléfono 55 5870 6655 a través del correo electrónico ",
+        "text": "En caso de que usted desee oponerse al tratamiento de sus datos personales para recibir publicidad y ofertas o desea limitar el uso o divulgación de sus datos personales, usted deberá contactar a nuestro Departamento de Relaciones con los Clientes al teléfono 55 5870 6690 ext. 1004 y 1011 a través del correo electrónico ",
         "marks": []
       },
       {
@@ -264,7 +264,7 @@ export const CONTENIDO_PRIVACIDAD: PortableTextBlock[] = [
       {
         "_type": "span",
         "_key": "s13x0",
-        "text": "Todos sus datos personales son tratados de acuerdo a la legislación aplicable y vigente en el país, por ello le informamos que usted tiene en todo momento el derecho de acceder, rectificar, cancelar u oponerse al tratamiento que le damos a sus datos personales (los “Derechos ARCO”), así como revocar el consentimiento otorgado para el tratamiento de los mismos; derecho que podrá hacer valer a través del Centro de Atención al Cliente de la Agencia en sus teléfonos: 55 5870 6655 o por medio de su correo electrónico: ",
+        "text": "Todos sus datos personales son tratados de acuerdo a la legislación aplicable y vigente en el país, por ello le informamos que usted tiene en todo momento el derecho de acceder, rectificar, cancelar u oponerse al tratamiento que le damos a sus datos personales (los “Derechos ARCO”), así como revocar el consentimiento otorgado para el tratamiento de los mismos; derecho que podrá hacer valer a través del Centro de Atención al Cliente de la Agencia en sus teléfonos: 55 5870 6690 ext. 1004 y 1011 o por medio de su correo electrónico: ",
         "marks": []
       },
       {
@@ -390,7 +390,7 @@ export const CONTENIDO_PRIVACIDAD: PortableTextBlock[] = [
       {
         "_type": "span",
         "_key": "s21x0",
-        "text": "La Agencia, es una sociedad de nacionalidad mexicana con domicilio matriz en Calzada de Guadalupe Lote 12 Int 7 Parque, Industrial Cuamatla, 54730 Cuautitlán Izcalli, Mex. Misma que no forma parte del grupo corporativo de Toyota México, por lo que Toyota México no será en ningún caso responsable del cumplimiento del presente Aviso de Privacidad por parte de la Agencia. Para cualquier duda o aclaración así como para el ejercicio de sus Derechos ARCO, favor de comunicarse al Centro de Atención al Cliente de la Agencia, en su teléfono: 55 5870 6655 por medio de su correo electrónico: ",
+        "text": "La Agencia, es una sociedad de nacionalidad mexicana con domicilio matriz en Calzada de Guadalupe Lote 12 Int 7 Parque, Industrial Cuamatla, 54730 Cuautitlán Izcalli, Mex. Misma que no forma parte del grupo corporativo de Toyota México, por lo que Toyota México no será en ningún caso responsable del cumplimiento del presente Aviso de Privacidad por parte de la Agencia. Para cualquier duda o aclaración así como para el ejercicio de sus Derechos ARCO, favor de comunicarse al Centro de Atención al Cliente de la Agencia, en su teléfono: 55 5870 6690 ext. 1004 y 1011 por medio de su correo electrónico: ",
         "marks": []
       },
       {
