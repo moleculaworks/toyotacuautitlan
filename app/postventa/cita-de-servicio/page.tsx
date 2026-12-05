@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import CitaForm from '@/components/forms/CitaForm'
-import MarcoSolicitud from '@/components/forms/MarcoSolicitud'
+import MarcoSolicitud, { fotoDeEncabezado } from '@/components/forms/MarcoSolicitud'
 import type { Parametros } from '@/components/forms/PaginaSolicitud'
 import BotonContacto from '@/components/ui/BotonContacto'
 import { contactoDeDepartamento, datosContacto, departamentoPorClave, soloHorarioDeCitas } from '@/lib/contacto'
@@ -22,6 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
     descripcion:
       p?.seoDescripcion || 'Agenda tu cita de servicio en Toyota Cuautitlán. Mantenimiento, garantía, revisión y más.',
     imagenUrl: imagenParaCompartir(p),
+    recorteAbajo: !p?.seoImagen?.asset?.url, // la propia se recorta al centro, la foto de móvil desde abajo
     noIndex: p?.noIndex,
   })
 }
@@ -100,7 +101,7 @@ export default async function CitaPage({ searchParams }: { searchParams: Promise
   )
 
   return (
-    <MarcoSolicitud textos={textos} bajoIntro={contactoDirecto}>
+    <MarcoSolicitud textos={textos} bajoIntro={contactoDirecto} foto={fotoDeEncabezado(pagina)}>
       <CitaForm
         aviso={textos.formularioTexto}
         modelos={modelos}

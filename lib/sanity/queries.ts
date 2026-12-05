@@ -209,12 +209,18 @@ export async function getPaginaPromociones(): Promise<(PaginaSeo & Record<string
   }`)
 }
 
+// Páginas con formulario: además llevan la foto del encabezado (ver sanity/schemaTypes/camposFoto.ts).
+type PaginaConFoto = PaginaSeo & {
+  heroDesktop?: { asset?: { url?: string } }
+  heroMobile?: { asset?: { url?: string } }
+} & Record<string, unknown>
+
 // /cotizacion y /prueba-de-manejo: id 'paginaCotizacion' o 'paginaPruebaManejo' (documentos únicos).
 export async function getPaginaFormulario(
   id: 'paginaCotizacion' | 'paginaPruebaManejo',
-): Promise<(PaginaSeo & Record<string, unknown>) | null> {
+): Promise<PaginaConFoto | null> {
   return client.fetch(
-    groq`*[_id == $id][0] { titulo, introDestacado, intro, avisoAuto, seoDescripcion, noIndex, seoImagen { asset->{ url } } }`,
+    groq`*[_id == $id][0] { titulo, introDestacado, intro, avisoAuto, heroDesktop { asset->{ url } }, heroMobile { asset->{ url } }, seoDescripcion, noIndex, seoImagen { asset->{ url } } }`,
     { id },
   )
 }
@@ -225,9 +231,10 @@ export async function getPaginaPrivacidad(): Promise<(PaginaSeo & Record<string,
   }`)
 }
 
-export async function getPaginaCitaServicio(): Promise<(PaginaSeo & Record<string, unknown>) | null> {
+export async function getPaginaCitaServicio(): Promise<PaginaConFoto | null> {
   return client.fetch(groq`*[_type == "paginaCitaServicio" && _id == "paginaCitaServicio"][0] {
     titulo, introDestacado, intro, formularioTexto, serviciosTitulo, servicios,
+    heroDesktop { asset->{ url } }, heroMobile { asset->{ url } },
     seoDescripcion, noIndex, seoImagen { asset->{ url } }
   }`)
 }

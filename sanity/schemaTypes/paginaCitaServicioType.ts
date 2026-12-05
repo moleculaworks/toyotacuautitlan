@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { camposFotoEncabezado } from './camposFoto'
 import { noIndexField, seoImagenField } from './camposSeo'
 
 // Página /postventa/cita-de-servicio (documento único, sin lista: ver sanity/structure.ts), rehecha el 4 dic 2026.
@@ -14,6 +15,7 @@ export const paginaCitaServicioType = defineType({
   groups: [
     { name: 'textos', title: 'Textos de la página', default: true },
     { name: 'servicios', title: 'Servicios del taller' },
+    { name: 'foto', title: 'Foto del encabezado' },
     { name: 'seo', title: 'Google y compartir' },
   ],
   fields: [
@@ -64,6 +66,7 @@ export const paginaCitaServicioType = defineType({
       group: 'servicios',
       of: [defineArrayMember({ type: 'string' })],
     }),
+    ...camposFotoEncabezado('foto'),
     defineField({
       name: 'seoDescripcion',
       title: 'Descripción para Google y para compartir (máx. 160 caracteres)',

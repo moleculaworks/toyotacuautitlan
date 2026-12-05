@@ -1,4 +1,4 @@
-import MarcoSolicitud from '@/components/forms/MarcoSolicitud'
+import MarcoSolicitud, { type FotoEncabezado } from '@/components/forms/MarcoSolicitud'
 import SolicitudBloque, { type ModeloCotizacion } from '@/components/forms/SolicitudBloque'
 import { getConfiguracion, getModelosCotizacion, getPaginaFormulario } from '@/lib/sanity/queries'
 import { textosLegales, textosPrueba } from '@/lib/textos'
@@ -13,10 +13,12 @@ export default async function PaginaSolicitud({
   tipo,
   textos,
   params,
+  foto,
 }: {
   tipo: 'cotizacion' | 'prueba'
   textos: { titulo: string; introDestacado: string; intro: string }
   params: Parametros
+  foto?: FotoEncabezado
 }) {
   // El aviso del auto de prueba vive en "Página: Prueba de manejo" y lo usan las dos puertas.
   const [modelosSanity, configuracion, paginaPrueba] = await Promise.all([
@@ -28,7 +30,7 @@ export default async function PaginaSolicitud({
   const legales = textosLegales(configuracion)
 
   return (
-    <MarcoSolicitud textos={textos}>
+    <MarcoSolicitud textos={textos} foto={foto}>
       {/* `key`: si se llega desde otro botón estando ya en la página, el formulario toma la nueva selección. */}
       <SolicitudBloque
         key={`${tipo}-${uno(params.modelo)}-${uno(params.version)}`}

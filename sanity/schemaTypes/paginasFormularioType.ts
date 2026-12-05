@@ -1,8 +1,10 @@
 import { defineField, defineType } from 'sanity'
+import { camposFotoEncabezado } from './camposFoto'
 import { noIndexField, seoImagenField } from './camposSeo'
 
 // Páginas /cotizacion y /prueba-de-manejo (2 dic 2026): son un solo formulario con dos puertas. Aquí solo se editan el
-// título y la frase de entrada de cada una (y, en Prueba de manejo, el aviso del auto de prueba), más lo de Google y compartir. Cada campo vacío usa el texto de siempre
+// título y la frase de entrada de cada una (y, en Prueba de manejo, el aviso del auto de prueba), la foto del encabezado
+// y lo de Google y compartir. Cada campo vacío usa el texto de siempre
 // (lib/textos.ts). Las etiquetas del formulario viven en el código. Documentos únicos (sin lista, ver structure.ts).
 // Sin guion largo (—) en ningún texto.
 
@@ -13,6 +15,7 @@ const paginaFormulario = (name: string, title: string, ejemploTitulo: string, ex
     type: 'document',
     groups: [
       { name: 'textos', title: 'Textos de la página', default: true },
+      { name: 'foto', title: 'Foto del encabezado' },
       { name: 'seo', title: 'Google y compartir' },
     ],
     fields: [
@@ -20,6 +23,7 @@ const paginaFormulario = (name: string, title: string, ejemploTitulo: string, ex
       defineField({ name: 'introDestacado', title: 'Frase de entrada: inicio en negrita', type: 'string', group: 'textos' }),
       defineField({ name: 'intro', title: 'Frase de entrada: texto que sigue', type: 'text', rows: 3, group: 'textos' }),
       ...extra,
+      ...camposFotoEncabezado('foto'),
       defineField({
         name: 'seoDescripcion',
         title: 'Descripción para Google y para compartir (máx. 160 caracteres)',

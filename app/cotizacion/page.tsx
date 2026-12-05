@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { fotoDeEncabezado } from '@/components/forms/MarcoSolicitud'
 import PaginaSolicitud, { type Parametros } from '@/components/forms/PaginaSolicitud'
 import { getPaginaFormulario } from '@/lib/sanity/queries'
 import { imagenParaCompartir, metadataPagina } from '@/lib/seo'
@@ -13,11 +14,12 @@ export async function generateMetadata(): Promise<Metadata> {
     ruta: '/cotizacion',
     descripcion: p?.seoDescripcion || 'Cotiza tu Toyota en Toyota Cuautitlán. Elige modelo y versión y un asesor te contactará.',
     imagenUrl: imagenParaCompartir(p),
+    recorteAbajo: !p?.seoImagen?.asset?.url, // la propia se recorta al centro, la foto de móvil desde abajo
     noIndex: p?.noIndex,
   })
 }
 
 export default async function CotizacionPage({ searchParams }: { searchParams: Promise<Parametros> }) {
   const [params, pagina] = await Promise.all([searchParams, getPaginaFormulario('paginaCotizacion')])
-  return <PaginaSolicitud tipo="cotizacion" textos={textosCotizacion(pagina)} params={params} />
+  return <PaginaSolicitud tipo="cotizacion" textos={textosCotizacion(pagina)} params={params} foto={fotoDeEncabezado(pagina)} />
 }

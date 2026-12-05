@@ -12,11 +12,13 @@ type EntradaSeo = {
   ruta: string
   imagenUrl?: string | null
   noIndex?: boolean | null
+  // Fotos con lo importante abajo (encabezados de los formularios): se recorta desde abajo y no desde el centro.
+  recorteAbajo?: boolean
 }
 
 // Sanity recorta y convierte la imagen al pedirla: así cualquier proporción sale a 1200 × 630 y en JPG, que es
 // lo que mejor leen WhatsApp y Facebook.
-const paraCompartir = (url: string) => `${url}?w=1200&h=630&fit=crop&fm=jpg&q=80`
+const paraCompartir = (url: string, abajo?: boolean) => `${url}?w=1200&h=630&fit=crop${abajo ? '&crop=bottom' : ''}&fm=jpg&q=80`
 
 // Imagen para compartir de una página (21 nov 2026), en este orden: (1) la propia, si alguien subió una en el campo
 // "Imagen para compartir"; (2) el hero de MÓVIL de la página (4:3), que paraCompartir() recorta a 1200 × 630; (3) el
@@ -32,7 +34,7 @@ type PaginaConImagenes = {
 export const imagenParaCompartir = (p: PaginaConImagenes) =>
   p?.seoImagen?.asset?.url || p?.heroMobile?.asset?.url || p?.heroDesktop?.asset?.url || undefined
 
-export function metadataPagina({ titulo, descripcion, ruta, imagenUrl, noIndex }: EntradaSeo): Metadata {
+export function metadataPagina({ titulo, descripcion, ruta, imagenUrl, noIndex, recorteAbajo }: EntradaSeo): Metadata {
   return {
     title: titulo,
     description: descripcion,
@@ -48,7 +50,7 @@ export function metadataPagina({ titulo, descripcion, ruta, imagenUrl, noIndex }
         title: `${titulo} | Toyota Cuautitlán`,
         description: descripcion,
         url: `${SITE_URL}${ruta}`,
-        images: [{ url: paraCompartir(imagenUrl), width: 1200, height: 630, alt: titulo }],
+        images: [{ url: paraCompartir(imagenUrl, recorteAbajo), width: 1200, height: 630, alt: titulo }],
       },
     }),
   }
