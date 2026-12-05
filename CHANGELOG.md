@@ -5,6 +5,12 @@ Registro cronológico de cambios relevantes al proyecto. Complementa a `PROYECTO
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## 2026-12-04 — Raúl (Claude Sonnet 5.5) (158)
+
+### Documentado — cierre del 4 de diciembre
+
+- Solo documentación. Lista de pendientes puesta al día en `PROYECTO.md` (y su copia en Obsidian): Cita de servicio quedó hecha y verificada en producción; nada en curso. Se anotan: confirmar las citas por WhatsApp, probar en Safari / iPhone y el teléfono que cita el aviso de privacidad.
+
 ## 2026-12-04 — Raúl (Claude Sonnet 5.5) (157)
 
 ### Cambiado — Cita de servicio rehecha en `/postventa/cita-de-servicio`

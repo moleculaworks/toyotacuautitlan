@@ -44,9 +44,9 @@
 
 ## 🔲 Pendiente
 
-### PENDIENTES VIGENTES AL 3 DE DICIEMBRE DE 2026 (ÚNICA LISTA AL DÍA; léelo primero)
+### PENDIENTES VIGENTES AL 4 DE DICIEMBRE DE 2026 (ÚNICA LISTA AL DÍA; léelo primero)
 
-Actualizada al final del 3 de diciembre. `main` sincronizado (último código `d6eb85b`), sin ramas extra ni trabajo a medias, Sanity al día; solo quedan sin seguimiento `app/preview-borrador/` y `app/preview-iconos/`. Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista.
+Actualizada al final del 4 de diciembre. `main` sincronizado (último código `2e0b99e`, CHANGELOG 157; el 158 es solo documentación, el siguiente es el **159**), sin ramas extra ni trabajo a medias, Sanity al día; solo quedan sin seguimiento `app/preview-borrador/` y `app/preview-iconos/`. **Nada en curso:** lo siguiente lo decide Raúl (la recomendación es el destino de los envíos, punto 3). Los bloques de más abajo son historial: si dicen algo distinto, manda esta lista.
 
 **Hecho el 4 de diciembre (CHANGELOG 157):** **Cita de servicio rehecha** y publicada en `/postventa/cita-de-servicio` (menú, pie y botones de Precios de servicio conectados), avisos de error de los formularios corregidos y flecha propia en los desplegables.
 
@@ -55,7 +55,7 @@ Actualizada al final del 3 de diciembre. `main` sincronizado (último código `d
 **Hecho el 3 de diciembre (CHANGELOG 149 a 155):** etiqueta HORARIO en las tarjetas de contacto (150); línea de extensiones separada del botón (151); Refacciones rehecha con tarjeta de horario y contacto, entrega a domicilio con ícono nuevo y garantía de 1 año como primer punto (152, 153); **aviso de privacidad publicado** y enlazado en pie y formularios (154).
 
 **A. Revisión legal** (no bloquea).
-1. **Aviso de privacidad: PUBLICADO el 3 dic (CHANGELOG 154)** en `/aviso-de-privacidad`. Queda que lo revise quien lleve lo legal (no bloquea): menciona al IFAI y artículos de la ley anterior a marzo de 2025; pide autorización "expresa" y los formularios no tienen casilla; confirmar que `atencionaclientes@toyotacuautitlan.com.mx` recibe correo y que el domicilio está bien escrito; erratas ("deseé", "ESPECIFICOS", "ingresos Mensuales", falta un punto tras "datos de su automóvil"). Raúl decidió no agregar apartado de cookies; si se instala el Pixel de Meta, volver a revisarlo.
+1. **Aviso de privacidad: PUBLICADO el 3 dic (CHANGELOG 154)** en `/aviso-de-privacidad`. Queda que lo revise quien lleve lo legal (no bloquea): menciona al IFAI y artículos de la ley anterior a marzo de 2025; pide autorización "expresa" y los formularios no tienen casilla; confirmar que `atencionaclientes@toyotacuautitlan.com.mx` recibe correo y que el domicilio está bien escrito; el aviso manda llamar al 55 5870 6655 para el "Departamento de Relaciones con los Clientes" y quizá deba ser Atención a clientes, 55 5870 6690 ext. 1004 (no se cambió por ser texto legal); erratas ("deseé", "ESPECIFICOS", "ingresos Mensuales", falta un punto tras "datos de su automóvil"). Raúl decidió no agregar apartado de cookies; si se instala el Pixel de Meta, volver a revisarlo.
 2. ~~Cita de servicio~~: hecha (CHANGELOG 157).
 
 **B. Formularios (Cotización, Prueba de manejo, Cita de servicio, Promociones)**
@@ -64,14 +64,14 @@ Actualizada al final del 3 de diciembre. `main` sincronizado (último código `d
 5. **Antispam** (honeypot, límite por IP, captcha).
 6. **Medición** (UTM, `fbclid`/`gclid`, eventos en dataLayer, ID del Pixel de Meta, API de Conversiones). `origen` ya se captura, pero no se envía.
 7. **Financiamiento** (`/financiamiento/solicitud`) sin construir.
-8. Cita de servicio: confirmar que en el WhatsApp de Servicio sí se agendan citas.
+8. Cita de servicio: confirmar con la agencia que en el WhatsApp de Servicio (55 1291 6207) sí se agendan citas; la página lo invita a hacerlo (se le preguntó a Raúl el 4 dic, sin respuesta).
 
 **C. Botones sin destino**
 9. Planes y Arrendamientos: "Cotizar ahora" de las tarjetas y "Quiero asesoría" (dependen del punto 7).
 
 **D. Datos o confirmaciones de la agencia**
 10. Fecha de verificación de los datos de pago del Aviso a clientes (`pagoVerificadoEl`, vacía).
-11. **Probar las extensiones telefónicas** desde un iPhone y un Android (el botón las teclea solas; ajustar la pausa).
+11. **Probar las extensiones telefónicas** desde un iPhone y un Android (el botón las teclea solas; ajustar la pausa), incluida la 1004 de Atención a clientes.
 12. WhatsApp de Seminuevos (cuando exista, en su tarjeta del directorio de Contacto).
 13. Confirmar que la agencia puede cumplir "o te propondrá una opción similar" del aviso del auto de prueba (editable en "Página: Prueba de manejo").
 14. Primera promoción (hoy 0 en Sanity; imagen 1080 × 1080) y poner `USAR_MUESTRA = false` en `app/promociones/page.tsx`.
@@ -81,7 +81,7 @@ Actualizada al final del 3 de diciembre. `main` sincronizado (último código `d
 
 **F. Antes del lanzamiento**
 16. Dominio propio (y actualizar la URL del webhook de Sanity), reemplazar el WordPress, sitemap dinámico (omitir noindex y provisionales) y quitar `Disallow: /` de `app/robots.ts`.
-17. Pruebas en celulares reales y Core Web Vitals.
+17. Pruebas en celulares reales y Core Web Vitals. En particular, Cita de servicio y los desplegables de los formularios en Safari y iPhone (la flecha propia y la barra del taller no se han probado ahí).
 18. Seguridad: CSP primero en modo Report-Only, Dependabot, roles de Sanity como Editor, respaldos, permisos en Vercel; Sanity 6.
 
 **G. Mantenimiento periódico**
@@ -98,6 +98,7 @@ Actualizada al final del 3 de diciembre. `main` sincronizado (último código `d
 - **Modelos con dos motorizaciones** (Corolla, Yaris Sedán, Corolla Cross, Tacoma y la tarjeta de RAV4 PHEV en RAV4 HEV): foto, precio y características de versiones compartidas se cambian **en los dos documentos**.
 - **Contactos:** el directorio de "Página: Contacto" alimenta Seguros, Comonuevos y Refacciones: editar esas tarjetas, no borrarlas ni recrearlas.
 - **Precios:** solo en Sanity.
+- **Cita de servicio:** textos y lista del taller en "Página: Cita de servicio"; los números y el horario de citas salen de la tarjeta de Servicio del directorio de "Página: Contacto" (grupo de horario de citas).
 - **Refacciones:** textos, entrega y los 4 puntos en "Página: Refacciones"; horario, teléfonos y WhatsApp en "Página: Contacto", tarjeta de Refacciones.
 - **Aviso de privacidad:** "Página: Aviso de privacidad" (texto legal: solo la versión que entregue la agencia). En Configuración, "dirección del enlace" se deja vacía.
 
