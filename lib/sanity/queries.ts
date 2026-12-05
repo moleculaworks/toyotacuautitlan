@@ -17,6 +17,27 @@ export async function getModelos() {
   `)
 }
 
+// Página de Inicio (documento "Página: Inicio"). De la portada solo salen las diapositivas con sus dos imágenes.
+export async function getPaginaInicio() {
+  return client.fetch(groq`
+    *[_type == "paginaInicio" && _id == "paginaInicio"][0] {
+      "portada": portada[defined(imagenDesktop.asset) && defined(imagenMobile.asset)] {
+        _key, alt, enlace,
+        "desktop": imagenDesktop.asset->url,
+        "mobile": imagenMobile.asset->url
+      },
+      bienvenidaTitulo, bienvenidaDestacado, bienvenidaTexto,
+      modelosTitulo,
+      franjaTitulo,
+      planesTitulo, planesTexto, "planesImagen": planesImagen.asset->url,
+      servicioTitulo, servicioTexto, "servicioImagen": servicioImagen.asset->url,
+      comonuevosTitulo, comonuevosTexto, "comonuevosImagen": comonuevosImagen.asset->url,
+      resenasTitulo,
+      seoDescripcion, noIndex, seoImagen { asset->{ url } }
+    }
+  `)
+}
+
 // Formulario de cotización: modelos con sus versiones y precios (orden alfabético en la página).
 export async function getModelosCotizacion() {
   return client.fetch(groq`
@@ -24,15 +45,6 @@ export async function getModelosCotizacion() {
       nombre, "slug": slug.current, categoria, sinPruebaManejo, precioDesde,
       "imagen": imagenTarjeta.asset->url,
       "versiones": versiones[] { nombre, precio, "imagen": imagen.asset->url }
-    }
-  `)
-}
-
-export async function getModeloDestacados() {
-  return client.fetch(groq`
-    *[_type == "modelo" && destacado == true] | order(orden asc) [0...6] {
-      _id, nombre, slug, categoria, precioDesde, descripcionCorta,
-      imagenTarjeta { asset->{ url, metadata { lqip } } }
     }
   `)
 }

@@ -132,6 +132,8 @@ export const modeloType = defineType({
     defineField({
       name: 'destacado',
       title: '¿Mostrar en homepage?',
+      // Sin uso: Inicio sortea los modelos solo. Se oculta en vez de borrarlo porque varios documentos ya tienen el dato.
+      hidden: true,
       type: 'boolean',
       initialValue: false,
     }),

@@ -2,7 +2,11 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { Modelo } from '@/types'
 
-export default function ModeloCard({ modelo }: { modelo: Modelo }) {
+// `nivel`: h2 en el catálogo; h3 donde las tarjetas van bajo un título de sección (Inicio). Se ven igual.
+// `sinCategoria`: quita la etiqueta de categoría de encima de la foto (Inicio, donde se veía saturado).
+type Props = { modelo: Modelo; nivel?: 'h2' | 'h3'; sinCategoria?: boolean }
+
+export default function ModeloCard({ modelo, nivel: Titulo = 'h2', sinCategoria = false }: Props) {
   return (
     <Link
       href={`/modelos/${modelo.slug.current}`}
@@ -24,7 +28,7 @@ export default function ModeloCard({ modelo }: { modelo: Modelo }) {
             Sin imagen
           </div>
         )}
-        {modelo.categoria && (
+        {modelo.categoria && !sinCategoria && (
           <span className="absolute top-3 left-3 bg-white border border-[#AAA] text-[10px] font-semibold tracking-[2px] px-2 py-[3px] text-[#777] uppercase">
             {modelo.categoria}
           </span>
@@ -32,9 +36,9 @@ export default function ModeloCard({ modelo }: { modelo: Modelo }) {
       </div>
 
       <div className="p-4">
-        <h2 className="text-[clamp(20px,2.5vw,26px)] font-semibold tracking-[-.02em] leading-none text-foreground group-hover:text-toyota-red transition-colors">
+        <Titulo className="text-[clamp(20px,2.5vw,26px)] font-semibold tracking-[-.02em] leading-none text-foreground group-hover:text-toyota-red transition-colors">
           {modelo.nombre}
-        </h2>
+        </Titulo>
         {modelo.descripcionCorta && (
           <p className="mt-1 text-sm text-[#555] line-clamp-2">{modelo.descripcionCorta}</p>
         )}

@@ -1,6 +1,7 @@
 import { type SchemaTypeDefinition } from 'sanity'
 
 import { modeloType } from './modeloType'
+import { paginaInicioType } from './paginaInicioType'
 import { promocionType } from './promocionType'
 import { configuracionType } from './configuracionType'
 import { paginaFinanciamientoType } from './paginaFinanciamientoType'
@@ -20,6 +21,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     modeloType,
     promocionType,
     configuracionType,
+    paginaInicioType,
     paginaFinanciamientoType,
     tablaKilometradoType,
     tablaFrenosType,

@@ -116,3 +116,22 @@ export function serviciosTaller(p: Fuente): string[] {
 }
 export const textosCotizacion = (p: Fuente) => conRespaldo(TEXTOS_COTIZACION, p)
 export const textosPrueba = (p: Fuente) => conRespaldo(TEXTOS_PRUEBA, p)
+
+// Página de Inicio: documento "Página: Inicio". Los nombres de las llaves son los de los campos de Sanity.
+export const TEXTOS_INICIO = {
+  bienvenidaTitulo: 'Pasión por servir',
+  bienvenidaDestacado: 'En Toyota Cuautitlán estamos para atenderte.',
+  bienvenidaTexto:
+    'Conoce los modelos, maneja el que te interesa y arma tu plan de pago con un asesor que te escucha y resuelve tus dudas. Tómate el tiempo que necesites: queremos que elijas con toda confianza.',
+  modelosTitulo: 'Encuentra tu Toyota',
+  franjaTitulo: 'Te acompañamos en cada etapa',
+  planesTitulo: 'Un plan a tu medida',
+  planesTexto:
+    'Compra a crédito o elige un arrendamiento. Un asesor te ayuda a encontrar la opción que va contigo.',
+  servicioTitulo: 'Servicio y refacciones',
+  servicioTexto:
+    'Mantén tu Toyota como el primer día en nuestro taller, con técnicos de la marca y piezas originales.',
+  comonuevosTitulo: 'Comonuevos',
+  comonuevosTexto: 'Seminuevos Toyota certificados, con más de 160 puntos de inspección y el respaldo de la agencia.',
+  resenasTitulo: 'Nuestros clientes opinan',
+}

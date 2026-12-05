@@ -9,6 +9,10 @@ export const structure: StructureResolver = (S) =>
       S.divider(),
       // Páginas de sección: un solo documento por página (sin lista, no se pueden duplicar)
       S.listItem()
+        .title('Página: Inicio')
+        .id('paginaInicio')
+        .child(S.document().schemaType('paginaInicio').documentId('paginaInicio')),
+      S.listItem()
         .title('Página: Modelos (catálogo)')
         .id('paginaModelos')
         .child(S.document().schemaType('paginaModelos').documentId('paginaModelos')),
